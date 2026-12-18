@@ -21,7 +21,7 @@ tags:
 # Independent Adversarial Audit and Acceptance of the AIIM Geometry Benchmark
 
 **Project:** NTU AIIM (CommE5064) Group 4 — anatomy-conditioned mean cochlear dose prediction in Gamma Knife radiosurgery for vestibular schwannoma (`TCIA Vestibular-Schwannoma-SEG`, `n = 142`).  
-**Audited Baseline Pin:** Immutable commit `c0f56e3ff889205dd9f5c67a3bf53614ffcb31e9` (`2026-12-16 23:07:30 +0800`), evaluated against the frozen Phase 2 reference `9fbc3f49aceb18c04866cdb15043738222a94678` and initial geometry release `854686bde143c41d519ca27a014282895e28875c`.
+**Audited Baseline Pin:** Immutable commit `c0f56e3ff889205dd9f5c67a3bf53614ffcb31e9` (`2026-12-16 23:07:30 +0800`), evaluated against the frozen Dec 16 CNN/classical benchmark commit `9fbc3f49aceb18c04866cdb15043738222a94678` and initial geometry release `854686bde143c41d519ca27a014282895e28875c`.
 
 ---
 
@@ -34,7 +34,7 @@ Passing checks at one methodological level does not validate other levels. The b
 | **1. Source & Label Integrity (Gate A)** | **PASS** | `242/242` DICOM subjects reconciled with zero fallback series and `0` frame-of-reference or SOP-chain failures; `0` out-of-bounds dose queries across `142` clean cases; `0` `OR`-vs-`XOR` or Matplotlib-vs-`skimage` rasterization discrepancies; fresh `plastimatch 1.10.0` `MAE = 0.000003 Gy` (`max 0.000021 Gy`, cochlea Dice `1.000000`); pure `pydicom` PS3.3 `MAE = 0.000000 Gy` (`max 0.000001 Gy`); deduplicated `VS-SEG-236` `0.25 mm` sub-voxel overlap (`1,664` pts, `2.3454 Gy`) and raw-DICOM dual-ROI sensitivity `<= 0.00128 Gy`. | Two zero-voxel stray `RTSTRUCT` polygons exist in `v1`: `VS-SEG-009` (`0.0083 mm^2` `tv poly[6]`) and `VS-SEG-020` (`0.228 mm^2` `Cochlea poly[0]`). `VS-SEG-236` carries dual ROIs (`Cochlea_c \| Cochlea_d`). |
 | **2. Geometry Measurement Accuracy (Gate B)** | **PASS WITH `v1`-vs-`v2` CAVEAT** | `50/51` synthetic analytical, `IBSI-1` phantom (`10/10` after `ddof=1` covariance fix), DICOM PS3.3 (`S8a–e`), and negative-control (`N1–N6`, `S9a–c`) tests pass. Sample covariance (`ddof=1`) makes `TDIC / tv_pca1_mm` exact (`4.0000`). Full coherent spacing-aware `v2` Signed-EDT + IBSI feature extraction resolves `VS-SEG-009` (`min_dist_mm` `0.0420 -> 2.3916 mm`). | Un-widened coarse `0.5 x 0.5 x 1.0 mm` `S2_overlapping_spheres ovh_0mm` misses continuous lens tolerance by `-0.0204` (`0.1588` vs `0.1793`, passing at `0.25 mm` resolution). `YEKZ` voxel counting inflates small cochleas by `+7.09%`. Compare `v1` models only against `v1`, and `v2` against `v2`. |
 | **3. Numerical Reproducibility (Gate C)** | **PASS** | Live refits match `30/30` saved arrays in `classical_v2_oof_142.csv` and `phase2_master_oof_142.csv` within `1.537e-13 Gy`. Row-shuffled invariance is `0.000e+00 Gy`. Standalone NumPy/SciPy reconstruction from [geometry-baseline-fold-parameters-full.json](../evaluation/geometry-baseline-fold-parameters-full.json) reproduces all linear, `B2`, `B3`, and `G3_GPR` OOF predictions within `7.949e-14 Gy`. Clean-room Track A (`0.000e+00 Gy`) and Track B (`0.000e+00` across non-Plastimatch CSVs) match bit-exactly. | Two Fold-1 `ElasticNet` convergence warnings (`tol=1e-4`) shift `G2` by `0.000027 Gy` and vanish at `tol=1e-6, max_iter=50000`. Legacy `H_Hybrid_Falloff_ElasticNet` (`0.6163 Gy`) leaks in-sample `B3` residuals; use fold-contained `H_Hybrid_Falloff_ElasticNet_CrossFit` (`0.6132 Gy`). Classification uses strict `p > 4.0 Gy` (`0` boundary ties). |
-| **4. Unbiased Internal Evaluation (Gate D)** | **PASS WITH FINITE-SAMPLE CAVEATS** | Held-out Fold-0 `+100 Gy` target perturbation yields `0.000 Gy` diff across population curves and retrieval, verifying strict fold isolation. Inner-LOO tuned `Wu Nested-K` (`0.6570 Gy`), `Landers 1D SVDL` (`0.7303 Gy`), `Compact_4Feat` (`0.6468 Gy`), `Cum_5 vs Cum_4` (`0.6002` vs `0.7498 Gy`, `p = 0.000051`), and 7-test Holm-corrected LOGO (`Vol` drop `+0.0747 Gy`, `p_holm = 0.00267`) quantify mechanism rigorously. | On `n = 142` 5-fold CV, correlated training overlap yields wide `±0.095 Gy` 95% CIs (`Varoquaux 2018`). Under Holm correction, top tabular geometry models (`G2`, `G2b`, `G3`, `H_CrossFit`, `Nested_Cum_Selector_ENet`), `Wu Nested-K`, and Phase 2 CNNs are statistically indistinguishable. Fixed-subset `Cum_5` (`0.6002 Gy`) is mechanistic evidence rather than an unbiased outer benchmark (`Nested_Cum_Selector_ENet = 0.6350 Gy`). |
+| **4. Unbiased Internal Evaluation (Gate D)** | **PASS WITH FINITE-SAMPLE CAVEATS** | Held-out Fold-0 `+100 Gy` target perturbation yields `0.000 Gy` diff across population curves and retrieval, verifying strict fold isolation. Inner-LOO tuned `Wu Nested-K` (`0.6570 Gy`), `Landers 1D SVDL` (`0.7303 Gy`), `Compact_4Feat` (`0.6468 Gy`), `Cum_5 vs Cum_4` (`0.6002` vs `0.7498 Gy`, `p = 0.000051`), and 7-test Holm-corrected LOGO (`Vol` drop `+0.0747 Gy`, `p_holm = 0.00267`) quantify mechanism rigorously. | On `n = 142` 5-fold CV, correlated training overlap yields wide `±0.095 Gy` 95% CIs (`Varoquaux 2018`). Under Holm correction, top tabular geometry models (`G2`, `G2b`, `G3`, `H_CrossFit`, `Nested_Cum_Selector_ENet`), `Wu Nested-K`, and the 3D CNN / fusion models are statistically indistinguishable. Fixed-subset `Cum_5` (`0.6002 Gy`) is mechanistic evidence rather than an unbiased outer benchmark (`Nested_Cum_Selector_ENet = 0.6350 Gy`). |
 | **5. Clinical Interpretability & Packaging (Gate E)** | **PASS WITH SCOPE BOUNDARIES** | Repaired 15 malformed CSV lines and 9 citation/field errors in [geometry-baseline-literature-matrix.csv](../evaluation/geometry-baseline-literature-matrix.csv) (`38 x 19`, `0` NaN cells), fixed 4 dictionary entries, regenerated all 6 figures visually clean, and executed [notebooks/geometry_baseline_reproduction.ipynb](../notebooks/geometry_baseline_reproduction.ipynb) with `0` errors on `aiim`. | Models estimate historical institutional planned `Dmean` (`2012–2018` Leksell GammaPlan PFX practice). Predictions establish neither deliverable shot parameters nor minimum physically achievable sparing or clinical hearing outcomes. |
 
 ---
@@ -50,7 +50,7 @@ All four historical reference artifacts remain bit-for-bit identical to immutabl
 | [datasets/patient_feature_inventory_142.csv](../datasets/patient_feature_inventory_142.csv) | Frozen `v1` 142-pt feature & split table | `e5887d4b85564409feb1678fe6d1345559fe2ca402c6950d496c92c2f1c06ee9` | Unchanged (frozen) |
 | [datasets/cohort_ledger_242.csv](../datasets/cohort_ledger_242.csv) | Frozen 242-pt inclusion/exclusion ledger | `4da858b0e885b3f4eba09f5f08c3867f0c1efc14c04bb76c3882375306362581` | Unchanged (frozen) |
 | [evaluation/classical_v2_oof_142.csv](../evaluation/classical_v2_oof_142.csv) | Frozen Dec 16 classical OOF predictions | `db0e45d8aafa16c88c985c29f257b5db5582e08677c2dc5fc11e563019cd0494` | Unchanged (frozen) |
-| [evaluation/phase2/phase2_master_oof_142.csv](../evaluation/phase2/phase2_master_oof_142.csv) | Frozen Phase 2 50-model OOF predictions | `6710320e433584dddf3ca1b56cdf35957a738f13ffdb11a7a22966883cc60a2f` | Unchanged (frozen) |
+| [evaluation/phase2/phase2_master_oof_142.csv](../evaluation/phase2/phase2_master_oof_142.csv) | Frozen 50-model CNN & classical benchmark OOF predictions | `6710320e433584dddf3ca1b56cdf35957a738f13ffdb11a7a22966883cc60a2f` | Unchanged (frozen) |
 | `cochlea_voxel_pairs_142.npz` (external local cache) | Hash-verified 3D voxel `d(v)` + `dose(v)` cache | `f404f804bd1d130ed402b0d8625f129385a247bd5af2c80f05cdaeb995c9a025` | Regenerated & SHA-checked |
 
 ### 2.2 Pinned Environment & Clean-Room Reproduction
@@ -118,9 +118,9 @@ Across `51` automated verification checks ([geometry-audit-v2-measurement-valida
 
 | Model | Pool MAE (`Gy`) | 95% Boot CI | RMSE (`Gy`) | $R^2$ | AUROC `>4` | Sens / Spec `>4` | Audit Verification Status |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
-| `B0_Median` | `0.7584` | `[0.640, 0.893]` | `1.1071` | `-0.0736` | `0.4587` | `0.000 / 1.000` | `<= 1.54e-13 Gy` vs Phase 2 |
-| `B1a_Linear_DistOnly` | `0.7835` | `[0.689, 0.886]` | `1.0007` | `0.1230` | `0.7991` | `0.000 / 1.000` | `<= 1.54e-13 Gy` vs Phase 2 |
-| `B1_Linear_Dist_Rx` | `0.7908` | `[0.699, 0.890]` | `1.0017` | `0.1212` | `0.8133` | `0.000 / 1.000` | `<= 1.54e-13 Gy` vs Phase 2 |
+| `B0_Median` | `0.7584` | `[0.640, 0.893]` | `1.1071` | `-0.0736` | `0.4587` | `0.000 / 1.000` | `<= 1.54e-13 Gy` vs frozen OOF |
+| `B1a_Linear_DistOnly` | `0.7835` | `[0.689, 0.886]` | `1.0007` | `0.1230` | `0.7991` | `0.000 / 1.000` | `<= 1.54e-13 Gy` vs frozen OOF |
+| `B1_Linear_Dist_Rx` | `0.7908` | `[0.699, 0.890]` | `1.0017` | `0.1212` | `0.8133` | `0.000 / 1.000` | `<= 1.54e-13 Gy` vs frozen OOF |
 | `B2_Wang2020_OVH50` | `0.7493` | `[0.655, 0.853]` | `0.9691` | `0.1775` | `0.7981` | `0.115 / 0.966` | 10-start diff `<= 2.6e-4` (`<= 8.4e-5 Gy` pred) |
 | `B2b_Wang2020_OVH50_NormRx` | `0.7467` | `[0.652, 0.845]` | `0.9628` | `0.1880` | `0.8084` | `0.115 / 0.966` | 10-start diff `<= 1.6e-4` |
 | `B3_Falloff_Curve` | `0.7202` | `[0.624, 0.825]` | `0.9578` | `0.1964` | `0.8186` | `0.077 / 0.966` | `ub=[0]` active across 5 folds (`a=1.15`) |
@@ -145,11 +145,11 @@ Across `51` automated verification checks ([geometry-audit-v2-measurement-valida
 
 ---
 
-## 5. Impact on Phase 2 CNN, Transfer Learning, and Hybrid Conclusions
+## 5. Impact on 3D CNN, Transfer Learning, and Hybrid Conclusions
 
-Mapping audit findings onto [phase2_master_comparison_142.csv](../evaluation/phase2/phase2_master_comparison_142.csv) determines which earlier Phase 2 claims stand unchanged and which require sharper wording:
+Mapping audit findings onto [phase2_master_comparison_142.csv](../evaluation/phase2/phase2_master_comparison_142.csv) determines which earlier 3D CNN and fusion claims stand unchanged and which require sharper wording:
 
-| Phase 2 Model | Frozen `v1` MAE (`Gy`) | 95% CI (`Gy`) | $R^2$ | AUROC `>4` | Audit Interpretation |
+| Deep Learning / Fusion Model | Frozen `v1` MAE (`Gy`) | 95% CI (`Gy`) | $R^2$ | AUROC `>4` | Audit Interpretation |
 | :--- | :---: | :---: | :---: | :---: | :--- |
 | `Fuse_Eq_F4_D1Ens` | `0.5761` | `[0.491, 0.670]` | `0.4399` | `0.8979` | Post-hoc equal-weight ensemble (`p = 0.143` vs `G2`); small-sample CV gain unconfirmed vs tabular. |
 | `Fuse_Eq_ENet_D1Ens` | `0.5834` | `[0.494, 0.680]` | `0.4158` | `0.8853` | Same small-sample pairing qualification (`p = 0.166` vs `G2`). |
@@ -160,7 +160,7 @@ Mapping audit findings onto [phase2_master_comparison_142.csv](../evaluation/pha
 | `M2_1mm_med3d_official_frozen_ens3` | `0.6135` | `[0.525, 0.709]` | `0.3816` | `0.8521` | Frozen MedicalNet ties `G2b_ElasticNet_NormRx` (`0.6134 Gy`, `p = 0.786`). |
 | `D1_1mm_geom_s42` | `0.6219` | `[0.529, 0.730]` | `0.3169` | `0.8594` | Single-seed CNN sits directly between `G2` (`0.6167`) and `G3_GPR` (`0.6211 Gy`). |
 
-**Net assessment of Phase 2 findings:**
+**Net assessment of 3D CNN and fusion findings:**
 1. **Classical vs CNN parity remains valid:** Correcting `H_Hybrid` leakage yields `H_CrossFit = 0.6132 Gy`, matching `H1_1mm_geom_hybrid_s42` (`0.6131 Gy`) and `G2b` (`0.6134 Gy`). Even if `D1_1mm_geom_ens3seeds` (`0.6085 Gy`) or `Fuse_Eq_F4_D1Ens` (`0.5761 Gy`) achieves lower point MAE than coherent `v2` tabular regression (`0.6241–0.6327 Gy`), all single-cohort differences sit well inside `±0.095 Gy` 5-fold bootstrap error bars.
 2. **Matched definitions and targets are mandatory:** Because CNNs operate natively on rasterized MRI/mask tensors rather than raw `RTSTRUCT` vertices, `D1` is not susceptible to `VS-SEG-009`'s stray `0.0083 mm^2` polygon vertex bug, whereas frozen `v1` tabular `G2` is (`0.7937` vs `0.5385 Gy` error in `v2`). Any future neural-vs-classical benchmark should compare coherent `v2` voxel geometry (`G2b = 0.6263`, `G3 = 0.6241`) alongside frozen `v1`, on identical `0.25 mm` or `1.0 mm` targets.
 

@@ -11,12 +11,12 @@ Anatomy-conditioned prediction of mean cochlear radiation dose (`co_dmean_gy`) i
 | Directory | Contents |
 | :--- | :--- |
 | `src/` | Core reusable Python modules for DICOM-RT loading, geometry extraction, and modeling |
-| `scripts/` | Reproducible pipelines for Phase 1, Phase 2, and Gate A–E geometry baseline validation |
+| `scripts/` | Reproducible pipelines for initial feasibility, 3D CNN/transfer-learning, and Gate A–E geometry baseline validation |
 | `tests/` | Automated unit and integration checks |
-| `notebooks/` | Interactive Jupyter notebooks (`geometry_baseline_reproduction.ipynb`, Phase 1 & Phase 2 notebooks) |
+| `notebooks/` | Interactive Jupyter notebooks (`geometry_baseline_reproduction.ipynb`, initial exploratory & CNN/fusion validation notebooks) |
 | `datasets/` | Frozen `v1` (`patient_feature_inventory_142.csv`), coherent `v2` (`geometry_features_v2_coherent_edt_ibsi_142.csv`), `242`-cohort ledger, and validated feature dictionaries |
 | `evaluation/` | Out-of-fold predictions, paired statistics, solver diagnostics, manifest checksums, and literature matrix |
-| `visualization/` | Phase 1, Phase 2, and Geometry Baseline figures (`PNG`) plus Mermaid workflow diagrams (`.mmd`) |
+| `visualization/` | Exploratory, 3D CNN/transfer-learning, and Geometry Baseline figures (`PNG`) plus Mermaid workflow diagrams (`.mmd`) |
 | `docs/` | [Independent Audit & Acceptance](docs/geometry-baseline-independent-audit-and-acceptance.md), [Methodology & Validation](docs/geometry-baseline-methodology-and-validation.md), [Reproduction Instructions](docs/geometry-baseline-reproduction-instructions.md), and dataset SOTA PDF |
 | `audit_logs/` | Historical Dec 1 DICOM/RT precheck logs and JSON records |
 
