@@ -1,0 +1,40 @@
+--- vs_gk_1 (VS-SEG-001) common: ['cochlea', 'tv', 'vol2016']
+  cochlea   raw=   0.19  tfm1fwd=   0.33  tfm1inv=   0.00  tfm2fwd=   0.00  tfm2inv=   0.33   |A|=177 |B|=177
+  tv        raw=   0.19  tfm1fwd=   0.31  tfm1inv=   0.00  tfm2fwd=   0.00  tfm2inv=   0.31   |A|=1093 |B|=1093
+  vol2016   raw=   0.20  tfm1fwd=   0.35  tfm1inv=   0.00  tfm2fwd=   0.00  tfm2inv=   0.35   |A|=712 |B|=712
+--- vs_gk_2 (VS-SEG-002) common: ['cochlea', 'tv']
+  cochlea   raw=   0.22  tfm1fwd=   0.41  tfm1inv=   0.00  tfm2fwd=   0.00  tfm2inv=   0.41   |A|=110 |B|=110
+  tv        raw=   0.22  tfm1fwd=   0.42  tfm1inv=   0.00  tfm2fwd=   0.00  tfm2inv=   0.42   |A|=571 |B|=571
+--- vs_gk_5 (VS-SEG-005) common: ['cochlea', 'tv', 'vol2015', 'vol2016']
+  cochlea   raw=   0.56  tfm1fwd=   0.79  tfm1inv=   0.00  tfm2fwd=   0.00  tfm2inv=   0.79   |A|=162 |B|=162
+  tv        raw=   0.56  tfm1fwd=   0.86  tfm1inv=   0.00  tfm2fwd=   0.00  tfm2inv=   0.86   |A|=753 |B|=753
+  vol2015   raw=   0.56  tfm1fwd=   1.11  tfm1inv=   0.00  tfm2fwd=   0.00  tfm2inv=   1.11   |A|=606 |B|=606
+  vol2016   raw=   0.40  tfm1fwd=   0.62  tfm1inv=   0.00  tfm2fwd=   0.00  tfm2inv=   0.62   |A|=6360 |B|=6360
+--- vs_gk_20 (VS-SEG-020) common: ['cochlea', 'rt an']
+  cochlea   raw=   0.11  tfm1fwd=   0.21  tfm1inv=   0.00  tfm2fwd=   0.00  tfm2inv=   0.21   |A|=875 |B|=875
+  rt an     raw=   0.13  tfm1fwd=   0.24  tfm1inv=   0.00  tfm2fwd=   0.00  tfm2inv=   0.24   |A|=573 |B|=573
+--- vs_gk_63 (VS-SEG-063) common: ['cochlea', 'men', 'vol 2y']
+  cochlea   raw=   0.10  tfm1fwd=   0.15  tfm1inv=   0.00  tfm2fwd=   0.00  tfm2inv=   0.15   |A|=371 |B|=371
+  men       raw=   0.10  tfm1fwd=   0.20  tfm1inv=   0.00  tfm2fwd=   0.00  tfm2inv=   0.20   |A|=346 |B|=346
+  vol 2y    raw=   0.13  tfm1fwd=   0.19  tfm1inv=   0.00  tfm2fwd=   0.00  tfm2inv=   0.19   |A|=397 |B|=397
+--- vs_gk_73 (VS-SEG-073) common: ['cochlea', 'men']
+  cochlea   raw=   0.14  tfm1fwd=   0.27  tfm1inv=   0.00  tfm2fwd=   0.00  tfm2inv=   0.27   |A|=94 |B|=94
+  men       raw=   0.20  tfm1fwd=   0.39  tfm1inv=   0.00  tfm2fwd=   0.00  tfm2inv=   0.39   |A|=503 |B|=503
+--- vs_gk_100 (VS-SEG-100) common: ['an']
+  an        raw=   0.60  tfm1fwd=   1.06  tfm1inv=   0.00  tfm2fwd=   0.00  tfm2inv=   1.06   |A|=935 |B|=935
+--- vs_gk_177 (VS-SEG-177) common: ['6m', 'modiolus', 'tv']
+  6m        raw=   0.16  tfm1fwd=   0.26  tfm1inv=   0.00  tfm2fwd=   0.00  tfm2inv=   0.26   |A|=1377 |B|=1377
+  modiolus  raw=   0.15  tfm1fwd=   0.30  tfm1inv=   0.00  tfm2fwd=   0.00  tfm2inv=   0.30   |A|=24 |B|=24
+  tv        raw=   0.17  tfm1fwd=   0.28  tfm1inv=   0.00  tfm2fwd=   0.00  tfm2inv=   0.28   |A|=1240 |B|=1240
+--- vs_gk_181 (VS-SEG-181) common: ['modiolus', 'tv']
+  modiolus  raw=   0.12  tfm1fwd=   0.24  tfm1inv=   0.00  tfm2fwd=   0.00  tfm2inv=   0.24   |A|=27 |B|=27
+  tv        raw=   0.14  tfm1fwd=   0.27  tfm1inv=   0.00  tfm2fwd=   0.00  tfm2inv=   0.27   |A|=796 |B|=796
+--- vs_gk_222 (VS-SEG-222) common: ['cochlea', 'tv']
+  cochlea   raw=   0.06  tfm1fwd=   0.12  tfm1inv=   0.00  tfm2fwd=   0.00  tfm2inv=   0.12   |A|=220 |B|=220
+  tv        raw=   0.09  tfm1fwd=   0.18  tfm1inv=   0.00  tfm2fwd=   0.00  tfm2inv=   0.18   |A|=294 |B|=294
+--- vs_gk_236 (VS-SEG-236) common: ['cochlea_c', 'cochlea_d', 'test', 'tv']
+  cochlea_c raw=   0.24  tfm1fwd=   0.48  tfm1inv=   0.00  tfm2fwd=   0.00  tfm2inv=   0.48   |A|=191 |B|=191
+  cochlea_d raw=   0.24  tfm1fwd=   0.48  tfm1inv=   0.00  tfm2fwd=   0.00  tfm2inv=   0.48   |A|=282 |B|=282
+  test      raw=   0.28  tfm1fwd=   0.55  tfm1inv=   0.00  tfm2fwd=   0.00  tfm2inv=   0.55   |A|=431 |B|=431
+  tv        raw=   0.28  tfm1fwd=   0.55  tfm1inv=   0.00  tfm2fwd=   0.00  tfm2inv=   0.55   |A|=421 |B|=421
+TFM_EXIT:0

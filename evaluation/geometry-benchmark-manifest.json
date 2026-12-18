@@ -1,0 +1,92 @@
+{
+  "benchmark_version": "frozen_v1_clean142_20261216",
+  "audit_version": "audit_v2_20261217",
+  "historical_reference_commit": "9fbc3f49aceb18c04866cdb15043738222a94678",
+  "audited_reference_commit": "c0f56e3ff889205dd9f5c67a3bf53614ffcb31e9",
+  "n_patients": 142,
+  "n_folds": 5,
+  "fold_counts": {
+    "0": 29,
+    "1": 29,
+    "2": 28,
+    "3": 28,
+    "4": 28
+  },
+  "rx_counts_gy": {
+    "12.0": 22,
+    "13.0": 120
+  },
+  "n_exceed_4gy": 26,
+  "threshold_operator": "strict > 4.0 Gy",
+  "target_col": "co_dmean_gy",
+  "f_dist": [
+    "min_dist_mm",
+    "rx_gy"
+  ],
+  "f_geom": [
+    "rx_gy",
+    "min_dist_mm",
+    "log_min_dist_mm",
+    "dth_mean_mm",
+    "dth_p10_mm",
+    "dth_p90_mm",
+    "dth_std_mm",
+    "ovh_1mm",
+    "ovh_2mm",
+    "ovh_3mm",
+    "ovh_5mm",
+    "ovh_auc_10mm",
+    "log_tv_vol_cc",
+    "cochlea_vol_cc",
+    "tv_elongation",
+    "tv_extent_toward_coch_mm",
+    "rel_ml_mm",
+    "rel_ap_mm",
+    "rel_si_mm"
+  ],
+  "dth_falloff_cols": [
+    "dth_p10_mm",
+    "dth_p25_mm",
+    "dth_p50_mm",
+    "dth_p75_mm",
+    "dth_p90_mm"
+  ],
+  "nonnegative_clipping": true,
+  "canonical_inputs_sha256": {
+    "datasets/patient_feature_inventory_142.csv": "e5887d4b85564409feb1678fe6d1345559fe2ca402c6950d496c92c2f1c06ee9",
+    "evaluation/classical_v2_oof_142.csv": "db0e45d8aafa16c88c985c29f257b5db5582e08677c2dc5fc11e563019cd0494",
+    "evaluation/phase2/phase2_master_oof_142.csv": "6710320e433584dddf3ca1b56cdf35957a738f13ffdb11a7a22966883cc60a2f"
+  },
+  "verified_inputs_sha256": {
+    "datasets/patient_feature_inventory_142.csv": "e5887d4b85564409feb1678fe6d1345559fe2ca402c6950d496c92c2f1c06ee9",
+    "evaluation/classical_v2_oof_142.csv": "db0e45d8aafa16c88c985c29f257b5db5582e08677c2dc5fc11e563019cd0494",
+    "evaluation/phase2/phase2_master_oof_142.csv": "6710320e433584dddf3ca1b56cdf35957a738f13ffdb11a7a22966883cc60a2f"
+  },
+  "gate_c_checks": {
+    "historical_30_of_30_max_diff_gy": 1.5365486660812167e-13,
+    "shuffled_row_max_diff_gy": 0.0,
+    "standalone_json_recon_max_diff_gy": {
+      "B0_Median": 0.0,
+      "B1a_Linear_DistOnly": 0.0,
+      "B1_Linear_Dist_Rx": 8.881784197001252e-16,
+      "B2_Wang2020_OVH50": 0.0,
+      "B2b_Wang2020_OVH50_NormRx": 0.0,
+      "B3_Falloff_Curve": 0.0,
+      "G1_Ridge_Geom": 2.220446049250313e-15,
+      "G2_ElasticNet_Geom": 4.440892098500626e-16,
+      "G2b_ElasticNet_NormRx": 8.881784197001252e-16,
+      "G3_GPR_Geom": 7.949196856316121e-14,
+      "H_Hybrid_Falloff_ElasticNet": 8.881784197001252e-16,
+      "H_Hybrid_Falloff_ElasticNet_CrossFit": 8.881784197001252e-16,
+      "G2b_ElasticNet_NormRx_GyScorer": 8.881784197001252e-16
+    }
+  },
+  "environment": {
+    "python": "3.11.17",
+    "numpy": "2.3.0",
+    "pandas": "3.0.6",
+    "scipy": "1.17.1",
+    "scikit_learn": "1.9.1",
+    "lightgbm": "4.7.0"
+  }
+}

@@ -1,0 +1,3 @@
+model,n_train_per_fold,mae_gy,rmse_gy,r2,auroc
+ElasticNet_Matched85,~85 (no val fold),0.6214,0.8885,0.3085,0.8528
+ElasticNet_FullOuter114,~114 (all non-test),0.6167,0.8534,0.3622,0.8591

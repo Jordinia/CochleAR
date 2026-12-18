@@ -1,0 +1,13 @@
+flowchart TD
+  DX[Diagnosis: hrT2 + ceT1 MRI<br/>observation vs surgery vs SRS] --> PS[Stereotactic setup<br/>frame + fiducials]
+  PS --> MK[Planning MRI fused<br/>ceT1 reference, tfm to hrT2]
+  MK --> CT[Consensus contouring<br/>tumor + cochlea, in GammaPlan]
+  CT --> SH[Shot placement<br/>isocenters, 4mm collimator sectors]
+  SH --> OPT[IPO / manual weight tuning<br/>coverage vs cochlea constraint]
+  OPT --> PHY{Physicist QA<br/>Rx, GI, OAR check}
+  PHY -->|approve| RX[Single-fraction delivery]
+  PHY -->|reject| OPT
+  RX --> FU[Follow-up MRI + hearing<br/>years]
+  OUR[Our model sits here:<br/>plan-support dose prediction<br/>between CT and OPT - research only]:::ours
+  CT -.-> OUR
+  classDef ours stroke-dasharray: 5 5,stroke:#c60

@@ -1,0 +1,7 @@
+channel,mean_delta_mae_when_zeroed_gy,median_delta_mae_gy,frac_worsened
+TV_mask,0.2,0.0055,0.5845
+CO_SDM,0.0785,0.0063,0.5282
+TV_SDM,0.0346,0.0074,0.5282
+CO_mask,0.0084,0.0008,0.507
+T2_MRI,0.0,0.0,0.0
+T1_MRI,0.0,0.0,0.0

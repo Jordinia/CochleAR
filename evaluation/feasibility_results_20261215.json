@@ -1,0 +1,319 @@
+{
+  "tertile_cutoffs_mm": [
+    1.6147,
+    2.703
+  ],
+  "falloff_params_per_fold": [
+    [
+      1.149999999998683,
+      1.2767636629605645,
+      0.21468501413547184,
+      0.007915841638030897
+    ],
+    [
+      1.14999999999352,
+      1.1334748887426975,
+      0.20658513762080444,
+      0.00253492311158395
+    ],
+    [
+      1.1499999999999493,
+      1.278702493278463,
+      0.21047329547819194,
+      0.0010000000001462884
+    ],
+    [
+      1.1499999999999997,
+      1.0865200906399106,
+      0.2041234602606358,
+      0.0010000001102504516
+    ],
+    [
+      1.1499999999986326,
+      1.233168404513993,
+      0.22672082654990172,
+      0.014038202710549315
+    ]
+  ],
+  "ridge_mean_std_coefs": {
+    "rx_gy": 0.1889,
+    "min_dist_mm": -0.0588,
+    "log_min_dist_mm": -0.0948,
+    "dth_mean_mm": -0.1571,
+    "dth_p10_mm": -0.6327,
+    "dth_p90_mm": 1.1923,
+    "dth_std_mm": -0.033,
+    "ovh_1mm": 0.266,
+    "ovh_2mm": -0.1279,
+    "ovh_3mm": 0.3122,
+    "ovh_5mm": -0.0251,
+    "ovh_auc_10mm": 0.6259,
+    "log_tv_vol_cc": 0.6716,
+    "cochlea_vol_cc": -0.1378,
+    "tv_elongation": -0.0977,
+    "tv_extent_toward_coch_mm": -0.0574,
+    "rel_ml_mm": 0.0844,
+    "rel_ap_mm": 0.109,
+    "rel_si_mm": 0.1031
+  },
+  "mri_ablation_ridge_mae_diff_gy": -0.0093,
+  "mri_ablation_ridge_ci95": [
+    -0.0611,
+    0.0431
+  ],
+  "mri_ablation_ridge_wilcoxon_p": 0.6726158067181642,
+  "uncertainty_calibration": [
+    {
+      "method": "GPR Analytic 2-sided 90%",
+      "coverage": 0.8873,
+      "upper_bound_coverage": 0.9225,
+      "mean_width_or_margin_gy": 2.6777,
+      "near_cov": 0.7234,
+      "far_cov": 1.0
+    },
+    {
+      "method": "GPR Analytic 1-sided Upper 90%",
+      "coverage": 0.8803,
+      "upper_bound_coverage": 0.8803,
+      "mean_width_or_margin_gy": 1.0432,
+      "near_cov": 0.7234,
+      "far_cov": 1.0
+    },
+    {
+      "method": "Cross-Conformal Ridge 2-sided 90%",
+      "coverage": 0.9085,
+      "upper_bound_coverage": 0.9366,
+      "mean_width_or_margin_gy": 2.9558,
+      "near_cov": 0.7872,
+      "far_cov": 1.0
+    },
+    {
+      "method": "Cross-Conformal Ridge 1-sided Upper 90%",
+      "coverage": 0.9155,
+      "upper_bound_coverage": 0.9155,
+      "mean_width_or_margin_gy": 1.3459,
+      "near_cov": 0.8511,
+      "far_cov": 0.9787
+    },
+    {
+      "method": "Cross-Conformal GPR 2-sided 90%",
+      "coverage": 0.9155,
+      "upper_bound_coverage": 0.9437,
+      "mean_width_or_margin_gy": 3.0885,
+      "near_cov": 0.7872,
+      "far_cov": 1.0
+    },
+    {
+      "method": "Cross-Conformal GPR 1-sided Upper 90%",
+      "coverage": 0.9085,
+      "upper_bound_coverage": 0.9085,
+      "mean_width_or_margin_gy": 1.2747,
+      "near_cov": 0.7872,
+      "far_cov": 1.0
+    },
+    {
+      "method": "Cross-Conformal Hybrid 2-sided 90%",
+      "coverage": 0.9085,
+      "upper_bound_coverage": 0.9366,
+      "mean_width_or_margin_gy": 3.0141,
+      "near_cov": 0.7872,
+      "far_cov": 1.0
+    },
+    {
+      "method": "Cross-Conformal Hybrid 1-sided Upper 90%",
+      "coverage": 0.9014,
+      "upper_bound_coverage": 0.9014,
+      "mean_width_or_margin_gy": 1.2531,
+      "near_cov": 0.8298,
+      "far_cov": 0.9787
+    }
+  ],
+  "top_correlations": [
+    {
+      "feature": "centroid_dist_mm",
+      "spearman_rho": 0.162,
+      "spearman_p": 0.05407496252217055,
+      "pearson_r": 0.0436
+    },
+    {
+      "feature": "cochlea_vol_cc",
+      "spearman_rho": -0.0471,
+      "spearman_p": 0.5777294896954074,
+      "pearson_r": -0.0629
+    },
+    {
+      "feature": "dth_mean_mm",
+      "spearman_rho": -0.3199,
+      "spearman_p": 0.0001040775266169782,
+      "pearson_r": -0.3587
+    },
+    {
+      "feature": "dth_p10_mm",
+      "spearman_rho": -0.343,
+      "spearman_p": 2.9368561025255177e-05,
+      "pearson_r": -0.3693
+    },
+    {
+      "feature": "dth_p50_mm",
+      "spearman_rho": -0.3199,
+      "spearman_p": 0.00010419248509497185,
+      "pearson_r": -0.3556
+    },
+    {
+      "feature": "dth_p90_mm",
+      "spearman_rho": -0.2886,
+      "spearman_p": 0.0004966665921185787,
+      "pearson_r": -0.3492
+    },
+    {
+      "feature": "dth_std_mm",
+      "spearman_rho": -0.063,
+      "spearman_p": 0.45658122225329484,
+      "pearson_r": -0.1585
+    },
+    {
+      "feature": "inv_ovh_5mm",
+      "spearman_rho": 0.0161,
+      "spearman_p": 0.8493932587595897,
+      "pearson_r": 0.0045
+    },
+    {
+      "feature": "is_3T",
+      "spearman_rho": -0.0841,
+      "spearman_p": 0.3196641528239911,
+      "pearson_r": -0.034
+    },
+    {
+      "feature": "is_ciss",
+      "spearman_rho": 0.0403,
+      "spearman_p": 0.6341380424298327,
+      "pearson_r": 0.0059
+    },
+    {
+      "feature": "log_min_dist_mm",
+      "spearman_rho": -0.3475,
+      "spearman_p": 2.2606275951987094e-05,
+      "pearson_r": -0.436
+    },
+    {
+      "feature": "log_tv_vol_cc",
+      "spearman_rho": 0.3593,
+      "spearman_p": 1.1285927472852452e-05,
+      "pearson_r": 0.2434
+    },
+    {
+      "feature": "min_dist_mm",
+      "spearman_rho": -0.3475,
+      "spearman_p": 2.2606275951987094e-05,
+      "pearson_r": -0.3662
+    },
+    {
+      "feature": "ovh_1mm",
+      "spearman_rho": 0.2625,
+      "spearman_p": 0.0015975502388535171,
+      "pearson_r": 0.4098
+    },
+    {
+      "feature": "ovh_2mm",
+      "spearman_rho": 0.2906,
+      "spearman_p": 0.000451414399846368,
+      "pearson_r": 0.4353
+    },
+    {
+      "feature": "ovh_3mm",
+      "spearman_rho": 0.3392,
+      "spearman_p": 3.629773081483741e-05,
+      "pearson_r": 0.4501
+    },
+    {
+      "feature": "ovh_5mm",
+      "spearman_rho": 0.2822,
+      "spearman_p": 0.0006661854354423399,
+      "pearson_r": 0.3304
+    },
+    {
+      "feature": "ovh_auc_10mm",
+      "spearman_rho": 0.3198,
+      "spearman_p": 0.00010437666524586814,
+      "pearson_r": 0.3673
+    },
+    {
+      "feature": "rel_ap_mm",
+      "spearman_rho": -0.1504,
+      "spearman_p": 0.07401916696814048,
+      "pearson_r": 0.0242
+    },
+    {
+      "feature": "rel_ml_mm",
+      "spearman_rho": 0.118,
+      "spearman_p": 0.16176588820764337,
+      "pearson_r": 0.0325
+    },
+    {
+      "feature": "rel_si_mm",
+      "spearman_rho": 0.0218,
+      "spearman_p": 0.7963972206896712,
+      "pearson_r": 0.0477
+    },
+    {
+      "feature": "rx_gy",
+      "spearman_rho": -0.0313,
+      "spearman_p": 0.7112246928839434,
+      "pearson_r": 0.0619
+    },
+    {
+      "feature": "t1_slice_mm",
+      "spearman_rho": -0.0352,
+      "spearman_p": 0.6778979616641324,
+      "pearson_r": -0.0617
+    },
+    {
+      "feature": "t1_tv_zmean",
+      "spearman_rho": -0.2302,
+      "spearman_p": 0.005860371342369564,
+      "pearson_r": -0.2351
+    },
+    {
+      "feature": "t1_tv_zstd",
+      "spearman_rho": -0.008,
+      "spearman_p": 0.9250449694668594,
+      "pearson_r": -0.0306
+    },
+    {
+      "feature": "t2_co_zmean",
+      "spearman_rho": -0.2615,
+      "spearman_p": 0.001667234427925231,
+      "pearson_r": -0.2724
+    },
+    {
+      "feature": "t2_co_zstd",
+      "spearman_rho": -0.0969,
+      "spearman_p": 0.2514545538115876,
+      "pearson_r": -0.049
+    },
+    {
+      "feature": "t2_tv_zmean",
+      "spearman_rho": -0.0591,
+      "spearman_p": 0.4845726590439151,
+      "pearson_r": -0.1181
+    },
+    {
+      "feature": "tv_elongation",
+      "spearman_rho": -0.0211,
+      "spearman_p": 0.8028628656034829,
+      "pearson_r": -0.0718
+    },
+    {
+      "feature": "tv_extent_toward_coch_mm",
+      "spearman_rho": 0.3751,
+      "spearman_p": 4.238980993547433e-06,
+      "pearson_r": 0.3013
+    },
+    {
+      "feature": "tv_vol_cc",
+      "spearman_rho": 0.3593,
+      "spearman_p": 1.1285927472852452e-05,
+      "pearson_r": 0.2221
+    }
+  ]
+}

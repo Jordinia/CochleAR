@@ -1,0 +1,14 @@
+VS-SEG-001 {'pr': 0.0, 'mean': 7.0552, 'max': 27.246, 'analysed': 22550}
+VS-SEG-002 {'pr': 0.9993, 'mean': 0.1801, 'max': 1.473, 'analysed': 35682}
+VS-SEG-005 {'pr': 1.0, 'mean': 0.2732, 'max': 0.65, 'analysed': 60268}
+VS-SEG-011 {'pr': 0.9995, 'mean': 0.4001, 'max': 1.332, 'analysed': 192906}
+VS-SEG-020 {'pr': 0.9951, 'mean': 0.2025, 'max': 2.058, 'analysed': 12279}
+VS-SEG-036 {'pr': 1.0, 'mean': 0.1238, 'max': 0.959, 'analysed': 86541}
+VS-SEG-038 {'pr': 1.0, 'mean': 0.2725, 'max': 0.824, 'analysed': 228230}
+VS-SEG-063 {'pr': 1.0, 'mean': 0.1212, 'max': 0.962, 'analysed': 15445}
+VS-SEG-091 {'pr': 0.9955, 'mean': 0.2066, 'max': 2.444, 'analysed': 56346}
+VS-SEG-174 {'pr': 0.9927, 'mean': 0.2913, 'max': 3.046, 'analysed': 39488}
+VS-SEG-222 {'pr': 0.9999, 'mean': 0.2121, 'max': 1.015, 'analysed': 6943}
+VS-SEG-236 {'pr': 1.0, 'mean': 0.4807, 'max': 0.938, 'analysed': 21222}
+n=12 identity PR med 1.0000; native pair PR min 0.0000 med 0.9997; shift4 PR med 0.6258; scale105 PR med 0.9921
+EXIT:0

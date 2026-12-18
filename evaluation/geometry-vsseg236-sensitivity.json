@@ -1,0 +1,496 @@
+{
+  "raw_dicom_features": {
+    "v1": {
+      "Union": {
+        "co_dmean_gy": 2.361622103832253,
+        "co_dmax_gy": 4.586651528301276,
+        "co_vox": 227,
+        "cochlea_vol_cc": 0.057281684875488285,
+        "min_dist_mm": 1.8789450126131348,
+        "log_min_dist_mm": 1.057423911973218,
+        "dth_min_mm": 1.9508225488131732,
+        "dth_p10_mm": 2.8348672384614533,
+        "dth_p25_mm": 3.4891720312527505,
+        "dth_p50_mm": 4.092158781798696,
+        "dth_p75_mm": 4.688672732764129,
+        "dth_p90_mm": 5.198235759924725,
+        "dth_max_mm": 5.798331222210142,
+        "dth_mean_mm": 4.063131609947312,
+        "dth_std_mm": 0.8661305709768714,
+        "ovh_1mm": 0.0,
+        "ovh_2mm": 0.004405286343612335,
+        "ovh_3mm": 0.11894273127753303,
+        "ovh_4mm": 0.4713656387665198,
+        "ovh_5mm": 0.8370044052863436,
+        "ovh_7mm": 1.0,
+        "ovh_10mm": 1.0,
+        "ovh_auc_10mm": 0.5936868390052688,
+        "laterality": "Right",
+        "laterality_R": 1,
+        "centroid_dist_mm": 12.193798330318888,
+        "rel_ml_mm": 8.218202177988363,
+        "rel_ap_mm": -8.942377922740786,
+        "rel_si_mm": -1.0880017321094897,
+        "tv_extent_toward_coch_mm": 8.927134325178661,
+        "tv_proj_span_mm": 15.125985596230652,
+        "tv_lateral_lobe_frac": 0.4760061919504644
+      },
+      "Cochlea_c": {
+        "co_dmean_gy": 2.2601877994179636,
+        "co_dmax_gy": 4.171886094990208,
+        "co_vox": 174,
+        "cochlea_vol_cc": 0.043907546997070314,
+        "min_dist_mm": 2.173727568919426,
+        "log_min_dist_mm": 1.1549067863219524,
+        "dth_min_mm": 2.2900492747506522,
+        "dth_p10_mm": 3.1491954840078145,
+        "dth_p25_mm": 3.6609484251255986,
+        "dth_p50_mm": 4.306774746875428,
+        "dth_p75_mm": 4.882205378376938,
+        "dth_p90_mm": 5.328578718761274,
+        "dth_max_mm": 5.798331222210142,
+        "dth_mean_mm": 4.241620756648954,
+        "dth_std_mm": 0.8144646004528403,
+        "ovh_1mm": 0.0,
+        "ovh_2mm": 0.0,
+        "ovh_3mm": 0.06896551724137931,
+        "ovh_4mm": 0.39655172413793105,
+        "ovh_5mm": 0.7873563218390804,
+        "ovh_7mm": 1.0,
+        "ovh_10mm": 1.0,
+        "ovh_auc_10mm": 0.5758379243351045,
+        "laterality": "Right",
+        "laterality_R": 1,
+        "centroid_dist_mm": 12.505121453944529,
+        "rel_ml_mm": 8.482273104090673,
+        "rel_ap_mm": -9.150654390007727,
+        "rel_si_mm": -0.8334445393402277,
+        "tv_extent_toward_coch_mm": 8.965066108579864,
+        "tv_proj_span_mm": 15.193246327761653,
+        "tv_lateral_lobe_frac": 0.4760061919504644
+      },
+      "Cochlea_d": {
+        "co_dmean_gy": 2.528297459746135,
+        "co_dmax_gy": 4.586651528301276,
+        "co_vox": 162,
+        "cochlea_vol_cc": 0.04087944030761719,
+        "min_dist_mm": 1.8789450126131348,
+        "log_min_dist_mm": 1.057423911973218,
+        "dth_min_mm": 1.9508225488131732,
+        "dth_p10_mm": 2.7464948680073524,
+        "dth_p25_mm": 3.210372583672465,
+        "dth_p50_mm": 3.8254762006640277,
+        "dth_p75_mm": 4.309814066917249,
+        "dth_p90_mm": 4.780504990314286,
+        "dth_max_mm": 5.259595374686441,
+        "dth_mean_mm": 3.76049287091874,
+        "dth_std_mm": 0.7646811479485099,
+        "ovh_1mm": 0.0,
+        "ovh_2mm": 0.006172839506172839,
+        "ovh_3mm": 0.16666666666666666,
+        "ovh_4mm": 0.6049382716049383,
+        "ovh_5mm": 0.9506172839506173,
+        "ovh_7mm": 1.0,
+        "ovh_10mm": 1.0,
+        "ovh_auc_10mm": 0.623950712908126,
+        "laterality": "Right",
+        "laterality_R": 1,
+        "centroid_dist_mm": 11.86516384665807,
+        "rel_ml_mm": 8.06006884153085,
+        "rel_ap_mm": -8.625430890732897,
+        "rel_si_mm": -1.191362802430902,
+        "tv_extent_toward_coch_mm": 8.925734615689498,
+        "tv_proj_span_mm": 15.10490465454907,
+        "tv_lateral_lobe_frac": 0.4760061919504644
+      }
+    },
+    "v2": {
+      "Union": {
+        "co_dmean_gy": 2.361622103832253,
+        "co_dmax_gy": 4.586651528301276,
+        "co_vox": 227,
+        "cochlea_vol_cc": 0.05442180633544922,
+        "min_dist_mm": 2.0913947223720406,
+        "log_min_dist_mm": 1.483776947526876,
+        "dth_min_mm": 2.0913947223720406,
+        "dth_p10_mm": 2.934704331276612,
+        "dth_p25_mm": 3.6078527634175983,
+        "dth_p50_mm": 4.222817050014199,
+        "dth_p75_mm": 4.824781723224151,
+        "dth_p90_mm": 5.353673454555088,
+        "dth_max_mm": 5.9064592596858,
+        "dth_mean_mm": 4.188109710582479,
+        "dth_std_mm": 0.8732529473655698,
+        "ovh_1mm": 0.0,
+        "ovh_2mm": 0.0,
+        "ovh_3mm": 0.11894273127753303,
+        "ovh_4mm": 0.4052863436123348,
+        "ovh_5mm": 0.7929515418502202,
+        "ovh_7mm": 1.0,
+        "ovh_10mm": 1.0,
+        "ovh_auc_10mm": 0.5811890289417522,
+        "laterality": "Right",
+        "laterality_R": 1,
+        "centroid_dist_mm": 12.193798330318888,
+        "rel_ml_mm": 8.218202177988363,
+        "rel_ap_mm": -8.942377922740786,
+        "rel_si_mm": -1.0880017321094897,
+        "tv_extent_toward_coch_mm": 8.927134325178661,
+        "tv_proj_span_mm": 15.125985596230652,
+        "tv_lateral_lobe_frac": 0.4760061919504644
+      },
+      "Cochlea_c": {
+        "co_dmean_gy": 2.2601877994179636,
+        "co_dmax_gy": 4.171886094990208,
+        "co_vox": 174,
+        "cochlea_vol_cc": 0.04116332530975342,
+        "min_dist_mm": 2.391601363120143,
+        "log_min_dist_mm": 1.6062028428071993,
+        "dth_min_mm": 2.391601363120143,
+        "dth_p10_mm": 3.247076730595688,
+        "dth_p25_mm": 3.781453781311536,
+        "dth_p50_mm": 4.386461340399607,
+        "dth_p75_mm": 5.012886226547786,
+        "dth_p90_mm": 5.462546704963377,
+        "dth_max_mm": 5.9064592596858,
+        "dth_mean_mm": 4.367719424013133,
+        "dth_std_mm": 0.8241882634476483,
+        "ovh_1mm": 0.0,
+        "ovh_2mm": 0.0,
+        "ovh_3mm": 0.06896551724137931,
+        "ovh_4mm": 0.3275862068965517,
+        "ovh_5mm": 0.735632183908046,
+        "ovh_7mm": 1.0,
+        "ovh_10mm": 1.0,
+        "ovh_auc_10mm": 0.5632280575986867,
+        "laterality": "Right",
+        "laterality_R": 1,
+        "centroid_dist_mm": 12.505121453944529,
+        "rel_ml_mm": 8.482273104090673,
+        "rel_ap_mm": -9.150654390007727,
+        "rel_si_mm": -0.8334445393402277,
+        "tv_extent_toward_coch_mm": 8.965066108579864,
+        "tv_proj_span_mm": 15.193246327761653,
+        "tv_lateral_lobe_frac": 0.4760061919504644
+      },
+      "Cochlea_d": {
+        "co_dmean_gy": 2.528297459746135,
+        "co_dmax_gy": 4.586651528301276,
+        "co_vox": 162,
+        "cochlea_vol_cc": 0.03827190399169922,
+        "min_dist_mm": 2.0913947223720406,
+        "log_min_dist_mm": 1.483776947526876,
+        "dth_min_mm": 2.0913947223720406,
+        "dth_p10_mm": 2.87109375,
+        "dth_p25_mm": 3.306785404575577,
+        "dth_p50_mm": 3.9633637169864944,
+        "dth_p75_mm": 4.4595369358119115,
+        "dth_p90_mm": 4.911176989666339,
+        "dth_max_mm": 5.353673454555088,
+        "dth_mean_mm": 3.88690631322505,
+        "dth_std_mm": 0.7728964303308051,
+        "ovh_1mm": 0.0,
+        "ovh_2mm": 0.0,
+        "ovh_3mm": 0.16666666666666666,
+        "ovh_4mm": 0.5308641975308642,
+        "ovh_5mm": 0.9135802469135802,
+        "ovh_7mm": 1.0,
+        "ovh_10mm": 1.0,
+        "ovh_auc_10mm": 0.611309368677495,
+        "laterality": "Right",
+        "laterality_R": 1,
+        "centroid_dist_mm": 11.86516384665807,
+        "rel_ml_mm": 8.06006884153085,
+        "rel_ap_mm": -8.625430890732897,
+        "rel_si_mm": -1.191362802430902,
+        "tv_extent_toward_coch_mm": 8.925734615689498,
+        "tv_proj_span_mm": 15.10490465454907,
+        "tv_lateral_lobe_frac": 0.4760061919504644
+      }
+    }
+  },
+  "v1_models": {
+    "B1_Linear_Dist_Rx": {
+      "Union": {
+        "cohort_oof_mae_gy": 0.7908317837472347,
+        "cohort_mae_delta_vs_union_gy": 0.0,
+        "vs236_pred_gy": 3.28470092079164,
+        "vs236_actual_gy": 2.361622103832253
+      },
+      "Cochlea_c": {
+        "cohort_oof_mae_gy": 0.791228118899387,
+        "cohort_mae_delta_vs_union_gy": 0.0003963351521523162,
+        "vs236_pred_gy": 3.228585744256663,
+        "vs236_actual_gy": 2.2601877994179636
+      },
+      "Cochlea_d": {
+        "cohort_oof_mae_gy": 0.7900941468223082,
+        "cohort_mae_delta_vs_union_gy": -0.0007376369249265657,
+        "vs236_pred_gy": 3.28470092079164,
+        "vs236_actual_gy": 2.528297459746135
+      }
+    },
+    "B2_Wang2020_OVH50": {
+      "Union": {
+        "cohort_oof_mae_gy": 0.7492579753604459,
+        "cohort_mae_delta_vs_union_gy": 0.0,
+        "vs236_pred_gy": 3.035376012516718,
+        "vs236_actual_gy": 2.361622103832253
+      },
+      "Cochlea_c": {
+        "cohort_oof_mae_gy": 0.7496536824683234,
+        "cohort_mae_delta_vs_union_gy": 0.0003957071078775076,
+        "vs236_pred_gy": 2.990370877677884,
+        "vs236_actual_gy": 2.2601877994179636
+      },
+      "Cochlea_d": {
+        "cohort_oof_mae_gy": 0.7486246839677567,
+        "cohort_mae_delta_vs_union_gy": -0.0006332913926891948,
+        "vs236_pred_gy": 3.100588866135326,
+        "vs236_actual_gy": 2.528297459746135
+      }
+    },
+    "B3_Falloff_Curve": {
+      "Union": {
+        "cohort_oof_mae_gy": 0.7201704960682889,
+        "cohort_mae_delta_vs_union_gy": 0.0,
+        "vs236_pred_gy": 2.866557128723144,
+        "vs236_actual_gy": 2.361622103832253
+      },
+      "Cochlea_c": {
+        "cohort_oof_mae_gy": 0.7206838236330083,
+        "cohort_mae_delta_vs_union_gy": 0.0005133275647194457,
+        "vs236_pred_gy": 2.826759118081428,
+        "vs236_actual_gy": 2.2601877994179636
+      },
+      "Cochlea_d": {
+        "cohort_oof_mae_gy": 0.7192051299232542,
+        "cohort_mae_delta_vs_union_gy": -0.0009653661450346185,
+        "vs236_pred_gy": 2.9055214399035596,
+        "vs236_actual_gy": 2.528297459746135
+      }
+    },
+    "G1_Ridge_Geom": {
+      "Union": {
+        "cohort_oof_mae_gy": 0.6331168752019167,
+        "cohort_mae_delta_vs_union_gy": 0.0,
+        "vs236_pred_gy": 2.690139479044264,
+        "vs236_actual_gy": 2.361622103832253
+      },
+      "Cochlea_c": {
+        "cohort_oof_mae_gy": 0.6342553969069599,
+        "cohort_mae_delta_vs_union_gy": 0.0011385217050431384,
+        "vs236_pred_gy": 2.6963746613876887,
+        "vs236_actual_gy": 2.2601877994179636
+      },
+      "Cochlea_d": {
+        "cohort_oof_mae_gy": 0.6335536044070607,
+        "cohort_mae_delta_vs_union_gy": 0.00043672920514392644,
+        "vs236_pred_gy": 2.8612751662370397,
+        "vs236_actual_gy": 2.528297459746135
+      }
+    },
+    "G2_ElasticNet_Geom": {
+      "Union": {
+        "cohort_oof_mae_gy": 0.6167121703017902,
+        "cohort_mae_delta_vs_union_gy": 0.0,
+        "vs236_pred_gy": 2.6895728009109523,
+        "vs236_actual_gy": 2.361622103832253
+      },
+      "Cochlea_c": {
+        "cohort_oof_mae_gy": 0.6165271687191259,
+        "cohort_mae_delta_vs_union_gy": -0.00018500158266421263,
+        "vs236_pred_gy": 2.6937427179175044,
+        "vs236_actual_gy": 2.2601877994179636
+      },
+      "Cochlea_d": {
+        "cohort_oof_mae_gy": 0.6162903739530021,
+        "cohort_mae_delta_vs_union_gy": -0.0004217963487880283,
+        "vs236_pred_gy": 2.8531607062880675,
+        "vs236_actual_gy": 2.528297459746135
+      }
+    },
+    "G2b_ElasticNet_NormRx": {
+      "Union": {
+        "cohort_oof_mae_gy": 0.6134091947748154,
+        "cohort_mae_delta_vs_union_gy": 0.0,
+        "vs236_pred_gy": 2.6970807062749036,
+        "vs236_actual_gy": 2.361622103832253
+      },
+      "Cochlea_c": {
+        "cohort_oof_mae_gy": 0.6141669624732795,
+        "cohort_mae_delta_vs_union_gy": 0.0007577676984641402,
+        "vs236_pred_gy": 2.6894215974497775,
+        "vs236_actual_gy": 2.2601877994179636
+      },
+      "Cochlea_d": {
+        "cohort_oof_mae_gy": 0.6137399944195226,
+        "cohort_mae_delta_vs_union_gy": 0.0003307996447072803,
+        "vs236_pred_gy": 2.8437463813371564,
+        "vs236_actual_gy": 2.528297459746135
+      }
+    },
+    "G3_GPR_Geom": {
+      "Union": {
+        "cohort_oof_mae_gy": 0.6211006051404508,
+        "cohort_mae_delta_vs_union_gy": 0.0,
+        "vs236_pred_gy": 2.795350710620984,
+        "vs236_actual_gy": 2.361622103832253
+      },
+      "Cochlea_c": {
+        "cohort_oof_mae_gy": 0.621915722668122,
+        "cohort_mae_delta_vs_union_gy": 0.0008151175276711609,
+        "vs236_pred_gy": 2.8751595348914822,
+        "vs236_actual_gy": 2.2601877994179636
+      },
+      "Cochlea_d": {
+        "cohort_oof_mae_gy": 0.6210974858372958,
+        "cohort_mae_delta_vs_union_gy": -3.1193031549969774e-06,
+        "vs236_pred_gy": 2.9882961241752324,
+        "vs236_actual_gy": 2.528297459746135
+      }
+    }
+  },
+  "v2_models": {
+    "B1_Linear_Dist_Rx": {
+      "Union": {
+        "cohort_oof_mae_gy": 0.7935994018082416,
+        "cohort_mae_delta_vs_union_gy": 0.0,
+        "vs236_pred_gy": 3.301980549899491,
+        "vs236_actual_gy": 2.361622103832253
+      },
+      "Cochlea_c": {
+        "cohort_oof_mae_gy": 0.7939628836636778,
+        "cohort_mae_delta_vs_union_gy": 0.0003634818554362207,
+        "vs236_pred_gy": 3.243862326671809,
+        "vs236_actual_gy": 2.2601877994179636
+      },
+      "Cochlea_d": {
+        "cohort_oof_mae_gy": 0.7928570464333118,
+        "cohort_mae_delta_vs_union_gy": -0.0007423553749298373,
+        "vs236_pred_gy": 3.301980549899491,
+        "vs236_actual_gy": 2.528297459746135
+      }
+    },
+    "B2_Wang2020_OVH50": {
+      "Union": {
+        "cohort_oof_mae_gy": 0.7531963943087412,
+        "cohort_mae_delta_vs_union_gy": 0.0,
+        "vs236_pred_gy": 3.0494524598341273,
+        "vs236_actual_gy": 2.361622103832253
+      },
+      "Cochlea_c": {
+        "cohort_oof_mae_gy": 0.7536423787809967,
+        "cohort_mae_delta_vs_union_gy": 0.00044598447225552285,
+        "vs236_pred_gy": 3.0144150605355753,
+        "vs236_actual_gy": 2.2601877994179636
+      },
+      "Cochlea_d": {
+        "cohort_oof_mae_gy": 0.7525268021853068,
+        "cohort_mae_delta_vs_union_gy": -0.000669592123434426,
+        "vs236_pred_gy": 3.112835627203296,
+        "vs236_actual_gy": 2.528297459746135
+      }
+    },
+    "B3_Falloff_Curve": {
+      "Union": {
+        "cohort_oof_mae_gy": 0.731678257270908,
+        "cohort_mae_delta_vs_union_gy": 0.0,
+        "vs236_pred_gy": 2.878860042989932,
+        "vs236_actual_gy": 2.361622103832253
+      },
+      "Cochlea_c": {
+        "cohort_oof_mae_gy": 0.7322017749516638,
+        "cohort_mae_delta_vs_union_gy": 0.0005235176807558695,
+        "vs236_pred_gy": 2.842805475683744,
+        "vs236_actual_gy": 2.2601877994179636
+      },
+      "Cochlea_d": {
+        "cohort_oof_mae_gy": 0.7306770644422503,
+        "cohort_mae_delta_vs_union_gy": -0.0010011928286576266,
+        "vs236_pred_gy": 2.9133599407471813,
+        "vs236_actual_gy": 2.528297459746135
+      }
+    },
+    "G1_Ridge_Geom": {
+      "Union": {
+        "cohort_oof_mae_gy": 0.6454613008981844,
+        "cohort_mae_delta_vs_union_gy": 0.0,
+        "vs236_pred_gy": 2.794631287209044,
+        "vs236_actual_gy": 2.361622103832253
+      },
+      "Cochlea_c": {
+        "cohort_oof_mae_gy": 0.6462042094944691,
+        "cohort_mae_delta_vs_union_gy": 0.0007429085962846749,
+        "vs236_pred_gy": 2.7687811059798024,
+        "vs236_actual_gy": 2.2601877994179636
+      },
+      "Cochlea_d": {
+        "cohort_oof_mae_gy": 0.6449130353677224,
+        "cohort_mae_delta_vs_union_gy": -0.0005482655304620554,
+        "vs236_pred_gy": 2.9336215967431167,
+        "vs236_actual_gy": 2.528297459746135
+      }
+    },
+    "G2_ElasticNet_Geom": {
+      "Union": {
+        "cohort_oof_mae_gy": 0.6326787224400616,
+        "cohort_mae_delta_vs_union_gy": 0.0,
+        "vs236_pred_gy": 2.7949497673632018,
+        "vs236_actual_gy": 2.361622103832253
+      },
+      "Cochlea_c": {
+        "cohort_oof_mae_gy": 0.6339589892286536,
+        "cohort_mae_delta_vs_union_gy": 0.0012802667885919439,
+        "vs236_pred_gy": 2.772698157954818,
+        "vs236_actual_gy": 2.2601877994179636
+      },
+      "Cochlea_d": {
+        "cohort_oof_mae_gy": 0.6328870600725713,
+        "cohort_mae_delta_vs_union_gy": 0.00020833763250971415,
+        "vs236_pred_gy": 2.9241706236460034,
+        "vs236_actual_gy": 2.528297459746135
+      }
+    },
+    "G2b_ElasticNet_NormRx": {
+      "Union": {
+        "cohort_oof_mae_gy": 0.6262726795028931,
+        "cohort_mae_delta_vs_union_gy": 0.0,
+        "vs236_pred_gy": 2.806218729768477,
+        "vs236_actual_gy": 2.361622103832253
+      },
+      "Cochlea_c": {
+        "cohort_oof_mae_gy": 0.6271540685411526,
+        "cohort_mae_delta_vs_union_gy": 0.0008813890382595169,
+        "vs236_pred_gy": 2.7678926173424117,
+        "vs236_actual_gy": 2.2601877994179636
+      },
+      "Cochlea_d": {
+        "cohort_oof_mae_gy": 0.626528774722393,
+        "cohort_mae_delta_vs_union_gy": 0.00025609521949987446,
+        "vs236_pred_gy": 2.9058191113776384,
+        "vs236_actual_gy": 2.528297459746135
+      }
+    },
+    "G3_GPR_Geom": {
+      "Union": {
+        "cohort_oof_mae_gy": 0.6241348391792562,
+        "cohort_mae_delta_vs_union_gy": 0.0,
+        "vs236_pred_gy": 2.856775045939428,
+        "vs236_actual_gy": 2.361622103832253
+      },
+      "Cochlea_c": {
+        "cohort_oof_mae_gy": 0.6242948708592548,
+        "cohort_mae_delta_vs_union_gy": 0.0001600316799986734,
+        "vs236_pred_gy": 2.9258497310251426,
+        "vs236_actual_gy": 2.2601877994179636
+      },
+      "Cochlea_d": {
+        "cohort_oof_mae_gy": 0.6239006938665225,
+        "cohort_mae_delta_vs_union_gy": -0.0002341453127336912,
+        "vs236_pred_gy": 3.042840220073628,
+        "vs236_actual_gy": 2.528297459746135
+      }
+    }
+  }
+}

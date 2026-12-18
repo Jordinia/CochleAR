@@ -1,0 +1,6 @@
+model,t1_trained_vs_t1_target_mae_gy,t1_trained_vs_sub025_target_mae_gy,sub025_trained_vs_sub025_target_mae_gy,mae_diff_matched_minus_t1_gy
+B1_Linear_Dist_Rx,0.79083,0.78294,0.78393,-0.0069
+G2_ElasticNet_Geom,0.61669,0.61159,0.61244,-0.00425
+G2b_ElasticNet_NormRx,0.6134,0.6087,0.6094,-0.004
+G3_GPR_Geom,0.6211,0.61482,0.61537,-0.00573
+H_Hybrid_Falloff_ElasticNet_CrossFit,0.61317,0.60794,0.60836,-0.0048

@@ -1,0 +1,2180 @@
+{
+ "VS-SEG-001": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1-copy",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-002": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '12', 'A:TV')]",
+  "fg": "['12']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-003": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:AN')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-004": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:tv')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-005": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-006": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-007": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:tv')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-008": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '12', 'A:tumour')]",
+  "fg": "['12']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-009": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '12', 'A:tv')]",
+  "fg": "['12']",
+  "label": "Plan2",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-010": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '12', 'A:tv')]",
+  "fg": "['12']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-011": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:tv')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-012": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-013": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-014": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-015": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:AN')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-016": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-017": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:an')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-018": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan2",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-019": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-020": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:Rt AN')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-021": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-022": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-023": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-024": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-025": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-026": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-027": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:AN')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-028": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:AN')]",
+  "fg": "['13']",
+  "label": "Plan2",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-029": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-030": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '12', 'A:TV')]",
+  "fg": "['12']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-031": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan2",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-032": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:AN')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-033": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-034": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-035": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-036": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:AN')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-037": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-038": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-040": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-041": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:AN')]",
+  "fg": "['13']",
+  "label": "Plan2",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-042": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:AN')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-043": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-044": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-045": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-046": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-047": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:AN')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-048": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:AN')]",
+  "fg": "['13']",
+  "label": "Plan2",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-049": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-050": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-051": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-052": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-053": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-054": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1-copy",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-055": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:AN')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-056": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-057": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:AN')]",
+  "fg": "['13']",
+  "label": "Plan2",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-058": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:AN')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-059": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:AN')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-060": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:AN')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-061": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:AN')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-062": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:AN')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-063": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:Men')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-064": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:AN')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-065": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-066": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:AN')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-067": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:AN')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-068": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:AN')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-069": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:AN')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-070": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:AN')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-071": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:AN')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-072": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:AN')]",
+  "fg": "['13']",
+  "label": "Plan2",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-073": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '15', 'A:Men')]",
+  "fg": "['15']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-074": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-075": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-076": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '12', 'A:TV')]",
+  "fg": "['12']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-077": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-078": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:AN')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-079": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-080": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-081": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-082": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-083": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:AN')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-084": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:AN')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-085": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '12', 'A:TV')]",
+  "fg": "['12']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-086": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '12', 'A:TV')]",
+  "fg": "['12']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-087": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan2",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-088": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-089": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:AN')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-090": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-091": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-092": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:AN')]",
+  "fg": "['13']",
+  "label": "plan2",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-093": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:AN')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-094": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:AN')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-095": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:AN')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-096": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-098": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:AN')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-099": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:AN')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-100": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:AN')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-101": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:AN')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-102": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:AN')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-103": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-104": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-105": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-106": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:AN')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-107": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:AN')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-108": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:AN')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-109": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:AN')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-110": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-111": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan2",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-112": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '12', 'A:TV')]",
+  "fg": "['12']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-113": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:AN')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-114": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-115": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-116": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-117": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-118": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-119": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-120": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:AN')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-121": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:AN')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-122": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-123": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-124": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-125": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-126": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-127": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:AN')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-128": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:AN')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-129": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-131": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-132": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:AN')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-133": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:AN')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-134": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-135": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-136": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-137": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-138": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-139": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-140": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '12', 'A:TV')]",
+  "fg": "['12']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-141": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-142": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:AN')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-143": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:AN')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-144": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-145": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '12', 'A:TV')]",
+  "fg": "['12']",
+  "label": "Plan2",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-146": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:AN')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-147": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:AN')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-148": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:AN')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-149": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-150": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:AN')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-151": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:AN')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-152": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:AN')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-153": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-154": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-155": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-156": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:AN')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-157": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:AN')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-158": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:AN')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-159": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TvT1')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-161": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:AN')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-162": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-163": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1-copy",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-164": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-165": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:AN')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-166": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:AN')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-167": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:AN')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-169": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:AN')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-170": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:AN')]",
+  "fg": "['13']",
+  "label": "Plan1-copy",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-171": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:AN')]",
+  "fg": "['13']",
+  "label": "Plan2-Alx-train",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-172": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-173": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan IP",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-174": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:AN'), ('SITE', 'TARGET', '15', 'B:Men')]",
+  "fg": "['13', '15', '15', '13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-175": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:AN')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-176": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:AN')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-177": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '12', 'A:VS R K3 GR1')]",
+  "fg": "['12']",
+  "label": "Plan3",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-178": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan2-Alx_train",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-179": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:AN')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-180": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-181": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan2",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-182": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-183": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan2",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-184": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-185": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan2",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-186": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-187": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '12', 'A:TV')]",
+  "fg": "['12']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-188": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan2-test",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-189": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '12', 'A:TV')]",
+  "fg": "['12']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-190": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan2",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-191": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-192": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '12', 'A:TV')]",
+  "fg": "['12']",
+  "label": "Plan2test",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-193": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-194": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-195": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '12', 'A:TV')]",
+  "fg": "['12']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-196": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan2",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-197": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-198": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-199": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:AN')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-200": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:AN')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-201": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:AN')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-202": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-203": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-204": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-205": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-206": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '12', 'A:TV')]",
+  "fg": "['12']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-207": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '12', 'A:TV')]",
+  "fg": "['12']",
+  "label": "Plan2-test",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-209": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:AN')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-210": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '12', 'A:TV')]",
+  "fg": "['12']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-211": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:AN')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-212": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '12', 'A:AN')]",
+  "fg": "['12']",
+  "label": "Plan2",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-213": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-214": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1-copy",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-215": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '12', 'A:TV')]",
+  "fg": "['12']",
+  "label": "Plan3",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-216": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-217": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-218": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-220": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '11', 'A:TV')]",
+  "fg": "['11']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-221": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-222": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '100', 'A:TV')]",
+  "fg": "['100']",
+  "label": "Plan2",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-223": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:AN')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-224": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-225": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-226": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-228": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-229": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan2",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-230": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-231": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-232": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-233": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '12', 'A:TV')]",
+  "fg": "['12']",
+  "label": "Plan1-copy",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-234": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '12', 'A:TV')]",
+  "fg": "['12']",
+  "label": "Plan2",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-235": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1-coreg",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-236": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-237": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-238": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '12', 'A:TV')]",
+  "fg": "['12']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-239": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:AN')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-240": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:AN')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-241": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '12', 'A:TV')]",
+  "fg": "['12']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-242": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-243": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan2test",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-244": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:AN')]",
+  "fg": "['13']",
+  "label": "Plan1-copy",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-245": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '12', 'A:vs')]",
+  "fg": "['12']",
+  "label": "Plan2",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-246": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '12', 'A:TV')]",
+  "fg": "['12']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-247": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '12', 'A:TV')]",
+  "fg": "['12']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-248": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan2",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-249": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '13', 'A:TV')]",
+  "fg": "['13']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ },
+ "VS-SEG-250": {
+  "rx_dose_0008_0056": "",
+  "dose_comment": "Dose algorithm: TMR 10",
+  "dst": "PLAN",
+  "dr": "[('SITE', 'TARGET', '12', 'A:TV')]",
+  "fg": "['12']",
+  "label": "Plan1",
+  "rx_struct_0008_0056": ""
+ }
+}

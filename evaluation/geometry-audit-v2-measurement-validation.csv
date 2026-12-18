@@ -1,0 +1,52 @@
+case_id,category,method,metric,analytical_value,measured_value,abs_error,rel_error_pct,tolerance,expected_outcome,within_tol,passed,unit,notes
+S0_IBSI1_dig_phantom,ibsi_phantom,IBSI_RNU0,vol_mesh_mm3,556.0,556.333333,0.333333,0.06,4.0,pass,True,True,mm/mm2/mm3/ratio,IBSI-1 consensus ref 556.0 +/- 4.0; watertight=True
+S0_IBSI1_dig_phantom,ibsi_phantom,IBSI_YEKZ,vol_voxel_mm3,592.0,592.0,0.0,0.0,4.0,pass,True,True,mm/mm2/mm3/ratio,IBSI-1 consensus ref 592.0 +/- 4.0; watertight=True
+S0_IBSI1_dig_phantom,ibsi_phantom,IBSI_C0JK,area_mesh_mm2,388.0,388.07063,0.07063,0.0182,3.0,pass,True,True,mm/mm2/mm3/ratio,IBSI-1 consensus ref 388.0 +/- 3.0; watertight=True
+S0_IBSI1_dig_phantom,ibsi_phantom,IBSI_QCFX,sphericity_mesh,0.843,0.84294,6e-05,0.0071,0.005,pass,True,True,mm/mm2/mm3/ratio,IBSI-1 consensus ref 0.843 +/- 0.005; watertight=True
+S0_IBSI1_dig_phantom,ibsi_phantom,IBSI_L0JK,max3d_diam_mesh_mm,13.1,13.114877,0.014877,0.1136,0.1,pass,True,True,mm/mm2/mm3/ratio,IBSI-1 consensus ref 13.1 +/- 0.1; watertight=True
+S0_IBSI1_dig_phantom,ibsi_phantom,IBSI_TDIC,pca_major_ibsi_mm,11.4,11.402387,0.002387,0.0209,0.1,pass,True,True,mm/mm2/mm3/ratio,IBSI-1 consensus ref 11.4 +/- 0.1; watertight=True
+S0_IBSI1_dig_phantom,ibsi_phantom,IBSI_P9VJ,pca_minor_ibsi_mm,9.31,9.308011,0.001989,0.0214,0.06,pass,True,True,mm/mm2/mm3/ratio,IBSI-1 consensus ref 9.31 +/- 0.06; watertight=True
+S0_IBSI1_dig_phantom,ibsi_phantom,IBSI_7J51,pca_least_ibsi_mm,8.54,8.535981,0.004019,0.0471,0.05,pass,True,True,mm/mm2/mm3/ratio,IBSI-1 consensus ref 8.54 +/- 0.05; watertight=True
+S0_IBSI1_dig_phantom,ibsi_phantom,IBSI_Q3CK,elongation_ibsi,0.816,0.816321,0.000321,0.0394,0.005,pass,True,True,mm/mm2/mm3/ratio,IBSI-1 consensus ref 0.816 +/- 0.005; watertight=True
+S0_IBSI1_dig_phantom,ibsi_phantom,IBSI_N17B,flatness_ibsi,0.749,0.748614,0.000386,0.0516,0.005,pass,True,True,mm/mm2/mm3/ratio,IBSI-1 consensus ref 0.749 +/- 0.005; watertight=True
+S1_disjoint_spheres,positive_discrete,IBSI_RNU0_mask,tv_vol_cc,2.144661,2.112125,0.032536,1.5171,0.05,pass,True,True,cc,
+S1_disjoint_spheres,positive_discrete,IBSI_RNU0_mask,co_vol_cc,0.06545,0.066958,0.001508,2.3048,0.005,pass,True,True,cc,
+S1_disjoint_spheres,positive_analytic,smoothSDF_level0,tv_area_mm2,804.247719,802.34082,1.906899,0.2371,5.0,pass,True,True,mm2,
+S1_disjoint_spheres,positive_analytic,smoothSDF_exactTriGap,min_dist_mm,4.0,4.0,0.0,0.0,0.02,pass,True,True,mm,Continuous level=0 surface triangle-to-triangle distance
+S1_disjoint_spheres,positive_discrete,spacing_aware_EDT,min_dist_mm,4.0,4.0,0.0,0.0,0.25,pass,True,True,mm,Voxel-center to voxel-center discrete bound <= 0.5*max_diag
+S1_disjoint_spheres,positive_discrete,level05_binary_mesh,min_dist_shift_expected_3.5,3.5,3.5,0.0,0.0,0.15,pass,True,True,mm,level=0.5 expands binary masks outward by ~0.25mm each -> ~3.5 mm
+S1_disjoint_spheres,positive_discrete,spacing_aware_EDT,dth_p50_mm,6.607276,6.800735,0.19346,2.928,0.25,pass,True,True,mm,Continuous sphere DTH50=6.6073 (not c_dist - Rt = 6.5)
+S2_overlapping_spheres,positive_discrete,spacing_aware_EDT,signed_min_dist_mm,-1.5,-1.331139,0.168861,11.2574,0.25,pass,True,True,mm,Discrete half-spacing inward subtraction bound
+S2_overlapping_spheres,positive_discrete_coarse_note,spacing_aware_EDT,ovh_0mm,0.17925,0.158845,0.020405,11.3837,0.02,pass,False,False,fraction,"Genuine coarse-grid (0.5x0.5x1.0mm, 277 vox) quantization deficit (-2.04% vs continuous lens); tol=0.02 retained un-widened"
+S2_overlapping_spheres_fine025,positive_analytic,fine_025mm_grid,ovh_0mm,0.17925,0.174382,0.004868,2.7156,0.005,pass,True,True,fraction,0.25mm isotropic resolution converges to exact analytical sphere lens formula
+S3_parallel_boxes,positive_discrete,spacing_aware_EDT,min_dist_mm,2.0,2.0,0.0,0.0,1e-06,pass,True,True,mm,
+S3_parallel_boxes,positive_discrete,spacing_aware_EDT,dth_p50_mm,3.75,3.75,0.0,0.0,0.05,pass,True,True,mm,
+S3_parallel_boxes,positive_discrete,spacing_aware_EDT,ovh_3mm,0.375,0.375,0.0,0.0,0.02,pass,True,True,fraction,
+S4_triaxial_ellipsoid,positive_discrete,IBSI_PCA,elongation_Q3CK,0.5,0.501011,0.001011,0.2022,0.01,pass,True,True,ratio,
+S4_triaxial_ellipsoid,positive_discrete,IBSI_PCA,flatness_N17B,0.333333,0.330708,0.002625,0.7876,0.01,pass,True,True,ratio,
+S4_triaxial_ellipsoid,positive_discrete,IBSI_TDIC,major_axis_4sqrtlam_mm,21.466253,21.438631,0.027622,0.1287,0.2,pass,True,True,mm,
+S5_aniso_Z_spacing,positive_discrete,spacing_aware_EDT,gap_0.4x0.4x1.5_vs_1mm_diff,0.0,0.0,0.0,0.0,0.1,pass,True,True,mm,
+S5_aniso_Z_spacing,positive_discrete,IBSI_mesh,vol_0.4x0.4x1.5_vs_1mm_diff,0.0,0.012567,0.012567,0.0,0.05,pass,True,True,cc,
+S6_rigid_SE3,positive_discrete,spacing_aware_EDT,dth_p50_rot_invariance,0.0,0.0,0.0,0.0,0.2,pass,True,True,mm,
+S6_rigid_SE3,positive_discrete,IBSI_PCA,elongation_rot_invariance,0.0,0.003938,0.003938,0.0,0.01,pass,True,True,ratio,
+S6_rigid_SE3,positive_analytic,SO3_vector_equivariance,centroid_vec_rot_err_mm,0.0,0.0,0.0,0.0,1e-06,pass,True,True,mm,
+S7_LR_mirror_prod,positive_analytic,compute_directional_features,rel_ml_mm,14.0,14.0,0.0,0.0,1e-06,pass,True,True,mm/frac,
+S7_LR_mirror_prod,positive_analytic,compute_directional_features,rel_ap_mm,4.0,4.0,0.0,0.0,1e-06,pass,True,True,mm/frac,
+S7_LR_mirror_prod,positive_analytic,compute_directional_features,rel_si_mm,1.0,1.0,0.0,0.0,1e-06,pass,True,True,mm/frac,
+S7_LR_mirror_prod,positive_analytic,compute_directional_features,tv_extent_toward_coch_mm,8.633378,8.633378,0.0,0.0,1e-06,pass,True,True,mm/frac,
+S7_LR_mirror_prod,positive_analytic,compute_directional_features,tv_lateral_lobe_frac,0.47954,0.47954,0.0,0.0,1e-06,pass,True,True,mm/frac,
+S8a_dcm_optA_negGFOV,positive_analytic,load_rtdose_pydicom,dmean_linear_Gy,12.0,12.0,0.0,0.0,0.005,pass,True,True,Gy,
+S8b_dcm_optB_absGFOV,positive_analytic,load_rtdose_pydicom,dmean_linear_Gy,12.0,12.0,0.0,0.0,0.005,pass,True,True,Gy,
+S8c_dcm_nonunifGFOV,positive_analytic,load_rtdose_pydicom,dmean_linear_Gy,12.0,11.999691,0.000309,0.0026,0.005,pass,True,True,Gy,
+S8d_dcm_obliqueIOP,positive_analytic,load_rtdose_pydicom,oblique_linear_Gy,5.4,5.399651,0.000349,0.0065,0.005,pass,True,True,Gy,
+S8e_dcm_OOB_detect,positive_analytic,load_rtdose_pydicom,n_oob_detected,1.0,1.0,0.0,0.0,0.0,pass,True,True,count,
+N4_illegal_GFOV,negative_control,load_rtdose_pydicom,raises_ValueError,0.0,1.0,1.0,0.0,0.5,fail_as_expected,False,True,bool,Offset start neither 0 nor IPP[2] must raise
+N6_bad_DoseUnits,negative_control,load_rtdose_pydicom,raises_ValueError,0.0,1.0,1.0,0.0,0.5,fail_as_expected,False,True,bool,Non-GY DoseUnits must raise
+S9a_hole_ring,positive_discrete,rasterize_XOR_vs_OR,hole_vox_count,84.0,84.0,0.0,0.0,0.0,pass,True,True,voxels,OR ignores inner hole (100 vox); XOR == skimage (84 vox)
+S9a_hole_ring,positive_discrete,rasterize_XOR_skimage,mpl_vs_skimage_diff,0.0,0.0,0.0,0.0,0.0,pass,True,True,voxels,
+S9b_2ROI_subvoxel_dedup,positive_analytic,subvoxel_union,overlap_point_count_diff,0.0,0.0,0.0,0.0,0.0,pass,True,True,points,Deduped 1088 overlapping sub-voxels
+S9c_single_voxel,positive_discrete,IBSI_mesh_1vox,is_finite_pos,1.0,1.0,0.0,0.0,0.0,pass,True,True,bool,
+N1_naive_aniso_EDT,negative_control,naive_EDT_samplingNone,min_dist_mm,3.0,0.8,2.2,73.3333,0.25,fail_as_expected,False,True,mm,Omitting spacing collapses 3.0 mm Z gap to 0.80 mm
+N2_swapped_axes_dose,negative_control,swapped_xy_lookup,oblique_linear_Gy,5.4,7.4,2.0,37.037,0.1,fail_as_expected,False,True,Gy,Swapping x/y on non-symmetric field fails by +2.0 Gy
+N3_missing_DoseScaling,negative_control,raw_uint32_dose,dmean_Gy,12.0,4800.0,4788.0,39900.0,0.1,fail_as_expected,False,True,Gy,Omitting DoseGridScaling inflates dose 400x
+N5_broken_laterality_sign,negative_control,fixed_sign_x_plus1,rel_ml_mirror_match,14.0,-14.0,28.0,200.0,0.001,fail_as_expected,False,True,mm,Fixed sign_x=+1 produces -14.0 vs +14.0 mm on Right VS

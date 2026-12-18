@@ -1,0 +1,12 @@
+flowchart LR
+  RAW[48,582 DICOM<br/>27 GB] --> INV[inventory.json<br/>242 pts DONE]
+  RAW --> MR[MR series<br/>T1 fl3d / T2 ci3d]
+  SUP[contours.json 484<br/>tfm 484 DONE] --> RAST
+  INV --> RAST[rasterize masks<br/>LPS polys Sunderland]
+  MR --> GRID[common grid<br/>T1 space 0.4mm]
+  SUP -.tfm T2->T1.-> GRID
+  DOSE[RTDOSE T1-space<br/>Gy scaling] --> GRID
+  RAST --> GRID
+  GRID --> SDM[physical SDM<br/>TV, cochlea]
+  GRID --> QC[QC gates<br/>Rx recovery, support IoU]
+  QC --> TEN[arm tensors<br/>channels per config]

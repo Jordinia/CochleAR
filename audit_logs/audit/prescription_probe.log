@@ -1,0 +1,11 @@
+RT files: 1452
+read failures: 0
+modalities: {'RTDOSE': 484, 'RTPLAN': 484, 'RTSTRUCT': 484}
+patients: 242 | with TargetPrescriptionDose (DoseReferenceSequence): 242
+Rx values: [('100', 1), ('15', 2), ('13', 210), ('12', 29), ('11', 1)]
+DR structure types: Counter({'SITE': 243})
+DR ref types: Counter({'TARGET': 243})
+RTSTRUCT PrescriptionDose populated: 0
+RTDOSE PrescriptionDose populated: 0
+sample: {"rx_dose_0008_0056": "", "dose_comment": "Dose algorithm: TMR 10", "dst": "PLAN", "dr": "[('SITE', 'TARGET', '13', 'A:TV')]", "fg": "['13']", "label": "Plan1-copy", "rx_struct_0008_0056": ""}
+PROBE_EXIT:0

@@ -1,0 +1,2496 @@
+{
+"A_native": [
+{
+"n": 2292,
+"d95": 0.01,
+"dmean": 0.06,
+"dmax": 0.22,
+"patient": "VS-SEG-001",
+"alias": "tv",
+"comax": 0.02,
+"comean": 0.02
+},
+{
+"n": 762,
+"d95": 0.04,
+"dmean": 0.06,
+"dmax": 0.23,
+"patient": "VS-SEG-002",
+"alias": "tv",
+"comax": 0.04,
+"comean": 0.03
+},
+{
+"n": 1712,
+"d95": 5.62,
+"dmean": 15.77,
+"dmax": 25.81,
+"patient": "VS-SEG-003",
+"alias": "an",
+"comax": 2.54,
+"comean": 2.1
+},
+{
+"n": 479,
+"d95": 1.79,
+"dmean": 5.75,
+"dmax": 18.33,
+"patient": "VS-SEG-004",
+"alias": "tv",
+"comax": 10.36,
+"comean": 3.91
+},
+{
+"n": 1309,
+"d95": 0.04,
+"dmean": 0.06,
+"dmax": 0.12,
+"patient": "VS-SEG-005",
+"alias": "tv",
+"comax": 0.08,
+"comean": 0.06
+},
+{
+"n": 2261,
+"d95": 0.27,
+"dmean": 0.43,
+"dmax": 0.67,
+"patient": "VS-SEG-006",
+"alias": "tv",
+"comax": 0.33,
+"comean": 0.29
+},
+{
+"n": 3514,
+"d95": 0.15,
+"dmean": 0.27,
+"dmax": 0.53,
+"patient": "VS-SEG-007",
+"alias": "tv",
+"comax": 0.25,
+"comean": 0.22
+},
+{
+"n": 2162,
+"d95": 1.9,
+"dmean": 4.83,
+"dmax": 23.33,
+"patient": "VS-SEG-009",
+"alias": "tv",
+"comax": 23.24,
+"comean": 21.08
+},
+{
+"n": 5133,
+"d95": 0.4,
+"dmean": 0.61,
+"dmax": 1.17,
+"patient": "VS-SEG-010",
+"alias": "tv",
+"comax": 0.37,
+"comean": 0.32
+},
+{
+"n": 3470,
+"d95": 2.04,
+"dmean": 4.59,
+"dmax": 21.9,
+"patient": "VS-SEG-011",
+"alias": "tv",
+"comax": 20.2,
+"comean": 15.13
+},
+{
+"n": 1023,
+"d95": 0.03,
+"dmean": 0.05,
+"dmax": 0.1,
+"patient": "VS-SEG-012",
+"alias": "tv",
+"comax": 0.05,
+"comean": 0.04
+},
+{
+"n": 474,
+"d95": 0.02,
+"dmean": 0.02,
+"dmax": 0.03,
+"patient": "VS-SEG-013",
+"alias": "tv",
+"comax": 0.02,
+"comean": 0.02
+},
+{
+"n": 798,
+"d95": 0.03,
+"dmean": 0.04,
+"dmax": 0.09,
+"patient": "VS-SEG-014",
+"alias": "tv",
+"comax": 0.04,
+"comean": 0.03
+},
+{
+"n": 836,
+"d95": 0.09,
+"dmean": 0.12,
+"dmax": 0.19,
+"patient": "VS-SEG-015",
+"alias": "an",
+"comax": 0.1,
+"comean": 0.09
+},
+{
+"n": 555,
+"d95": 8.18,
+"dmean": 16.98,
+"dmax": 27.92,
+"patient": "VS-SEG-016",
+"alias": "tv",
+"comax": 4.15,
+"comean": 2.8
+},
+{
+"n": 3827,
+"d95": 1.92,
+"dmean": 3.71,
+"dmax": 17.69,
+"patient": "VS-SEG-017",
+"alias": "an",
+"comax": 21.39,
+"comean": 19.02
+},
+{
+"n": 45,
+"d95": 6.51,
+"dmean": 12.08,
+"dmax": 20.17,
+"patient": "VS-SEG-018",
+"alias": "tv",
+"comax": 3.37,
+"comean": 1.89
+},
+{
+"n": 4420,
+"d95": 0.46,
+"dmean": 0.73,
+"dmax": 1.27,
+"patient": "VS-SEG-019",
+"alias": "tv",
+"comax": 0.44,
+"comean": 0.37
+},
+{
+"n": 2647,
+"d95": 0.27,
+"dmean": 0.44,
+"dmax": 0.69,
+"patient": "VS-SEG-021",
+"alias": "tv",
+"comax": 0.27,
+"comean": 0.2
+},
+{
+"n": 340,
+"d95": 0.01,
+"dmean": 0.02,
+"dmax": 0.06,
+"patient": "VS-SEG-022",
+"alias": "tv",
+"comax": 0.06,
+"comean": 0.04
+},
+{
+"n": 562,
+"d95": 4.03,
+"dmean": 14.66,
+"dmax": 24.01,
+"patient": "VS-SEG-023",
+"alias": "tv",
+"comax": 1.77,
+"comean": 1.21
+},
+{
+"n": 2139,
+"d95": 6.94,
+"dmean": 14.77,
+"dmax": 23.66,
+"patient": "VS-SEG-024",
+"alias": "tv",
+"comax": 10.87,
+"comean": 7.61
+},
+{
+"n": 557,
+"d95": 0.02,
+"dmean": 0.04,
+"dmax": 0.09,
+"patient": "VS-SEG-025",
+"alias": "tv",
+"comax": 0.03,
+"comean": 0.03
+},
+{
+"n": 1458,
+"d95": 0.1,
+"dmean": 0.19,
+"dmax": 0.42,
+"patient": "VS-SEG-026",
+"alias": "tv",
+"comax": 0.12,
+"comean": 0.1
+},
+{
+"n": 878,
+"d95": 4.67,
+"dmean": 12.38,
+"dmax": 24.12,
+"patient": "VS-SEG-027",
+"alias": "an",
+"comax": 6.31,
+"comean": 3.36
+},
+{
+"n": 289,
+"d95": 7.46,
+"dmean": 15.09,
+"dmax": 25.32,
+"patient": "VS-SEG-028",
+"alias": "an",
+"comax": 10.0,
+"comean": 4.13
+},
+{
+"n": 6220,
+"d95": 0.19,
+"dmean": 0.4,
+"dmax": 0.75,
+"patient": "VS-SEG-029",
+"alias": "tv",
+"comax": 0.2,
+"comean": 0.18
+},
+{
+"n": 5149,
+"d95": 8.85,
+"dmean": 15.1,
+"dmax": 25.9,
+"patient": "VS-SEG-030",
+"alias": "tv",
+"comax": 6.01,
+"comean": 5.03
+},
+{
+"n": 224,
+"d95": 0.95,
+"dmean": 1.94,
+"dmax": 6.2,
+"patient": "VS-SEG-031",
+"alias": "tv",
+"comax": 0.93,
+"comean": 0.65
+},
+{
+"n": 2395,
+"d95": 0.13,
+"dmean": 0.24,
+"dmax": 0.38,
+"patient": "VS-SEG-032",
+"alias": "an",
+"comax": 0.13,
+"comean": 0.12
+},
+{
+"n": 288,
+"d95": 7.95,
+"dmean": 16.41,
+"dmax": 24.85,
+"patient": "VS-SEG-034",
+"alias": "tv",
+"comax": 4.49,
+"comean": 3.74
+},
+{
+"n": 1141,
+"d95": 0.1,
+"dmean": 0.2,
+"dmax": 0.55,
+"patient": "VS-SEG-035",
+"alias": "tv",
+"comax": 0.15,
+"comean": 0.1
+},
+{
+"n": 1689,
+"d95": 2.36,
+"dmean": 5.95,
+"dmax": 20.36,
+"patient": "VS-SEG-036",
+"alias": "an",
+"comax": 24.62,
+"comean": 20.2
+},
+{
+"n": 1386,
+"d95": 3.47,
+"dmean": 10.65,
+"dmax": 28.95,
+"patient": "VS-SEG-037",
+"alias": "tv",
+"comax": 9.47,
+"comean": 6.3
+},
+{
+"n": 4320,
+"d95": 10.32,
+"dmean": 17.36,
+"dmax": 27.5,
+"patient": "VS-SEG-038",
+"alias": "tv",
+"comax": 5.94,
+"comean": 4.82
+},
+{
+"n": 1206,
+"d95": 0.03,
+"dmean": 0.06,
+"dmax": 0.23,
+"patient": "VS-SEG-040",
+"alias": "tv",
+"comax": 0.07,
+"comean": 0.06
+},
+{
+"n": 332,
+"d95": 0.02,
+"dmean": 0.04,
+"dmax": 0.2,
+"patient": "VS-SEG-043",
+"alias": "tv",
+"comax": 0.12,
+"comean": 0.05
+},
+{
+"n": 1183,
+"d95": 0.04,
+"dmean": 0.07,
+"dmax": 0.25,
+"patient": "VS-SEG-045",
+"alias": "tv",
+"comax": 0.05,
+"comean": 0.05
+},
+{
+"n": 943,
+"d95": 4.34,
+"dmean": 12.9,
+"dmax": 27.9,
+"patient": "VS-SEG-046",
+"alias": "tv",
+"comax": 11.1,
+"comean": 5.9
+},
+{
+"n": 5131,
+"d95": 0.23,
+"dmean": 0.38,
+"dmax": 0.65,
+"patient": "VS-SEG-047",
+"alias": "an",
+"comax": 0.29,
+"comean": 0.22
+},
+{
+"n": 1316,
+"d95": 0.03,
+"dmean": 0.06,
+"dmax": 0.37,
+"patient": "VS-SEG-048",
+"alias": "an",
+"comax": 0.08,
+"comean": 0.04
+},
+{
+"n": 1232,
+"d95": 5.65,
+"dmean": 15.05,
+"dmax": 28.43,
+"patient": "VS-SEG-049",
+"alias": "tv",
+"comax": 7.92,
+"comean": 4.94
+},
+{
+"n": 2927,
+"d95": 0.3,
+"dmean": 0.55,
+"dmax": 0.94,
+"patient": "VS-SEG-050",
+"alias": "tv",
+"comax": 0.41,
+"comean": 0.34
+},
+{
+"n": 282,
+"d95": 0.04,
+"dmean": 0.07,
+"dmax": 0.2,
+"patient": "VS-SEG-051",
+"alias": "tv",
+"comax": 0.08,
+"comean": 0.05
+},
+{
+"n": 1524,
+"d95": 1.12,
+"dmean": 2.09,
+"dmax": 7.77,
+"patient": "VS-SEG-052",
+"alias": "tv",
+"comax": 23.64,
+"comean": 16.54
+},
+{
+"n": 454,
+"d95": 0.01,
+"dmean": 0.01,
+"dmax": 0.02,
+"patient": "VS-SEG-053",
+"alias": "tv",
+"comax": 0.01,
+"comean": 0.01
+},
+{
+"n": 930,
+"d95": 4.63,
+"dmean": 11.98,
+"dmax": 26.42,
+"patient": "VS-SEG-054",
+"alias": "tv",
+"comax": 13.9,
+"comean": 8.45
+},
+{
+"n": 827,
+"d95": 2.38,
+"dmean": 6.1,
+"dmax": 22.48,
+"patient": "VS-SEG-055",
+"alias": "an",
+"comax": 12.97,
+"comean": 7.47
+},
+{
+"n": 3352,
+"d95": 2.91,
+"dmean": 7.81,
+"dmax": 26.53,
+"patient": "VS-SEG-056",
+"alias": "tv",
+"comax": 12.92,
+"comean": 7.58
+},
+{
+"n": 260,
+"d95": 0.02,
+"dmean": 0.05,
+"dmax": 0.21,
+"patient": "VS-SEG-063",
+"alias": "vol 2y",
+"comax": 0.06,
+"comean": 0.03
+},
+{
+"n": 1589,
+"d95": 0.04,
+"dmean": 0.08,
+"dmax": 0.23,
+"patient": "VS-SEG-064",
+"alias": "an",
+"comax": 0.05,
+"comean": 0.05
+},
+{
+"n": 273,
+"d95": 0.01,
+"dmean": 0.01,
+"dmax": 0.02,
+"patient": "VS-SEG-065",
+"alias": "tv",
+"comax": 0.01,
+"comean": 0.01
+},
+{
+"n": 1377,
+"d95": 0.1,
+"dmean": 0.19,
+"dmax": 0.33,
+"patient": "VS-SEG-069",
+"alias": "an",
+"comax": 0.17,
+"comean": 0.11
+},
+{
+"n": 2735,
+"d95": 0.21,
+"dmean": 0.33,
+"dmax": 0.59,
+"patient": "VS-SEG-071",
+"alias": "an",
+"comax": 0.19,
+"comean": 0.15
+},
+{
+"n": 11076,
+"d95": 0.44,
+"dmean": 0.82,
+"dmax": 1.74,
+"patient": "VS-SEG-076",
+"alias": "tv",
+"comax": 0.53,
+"comean": 0.46
+},
+{
+"n": 126,
+"d95": 0.01,
+"dmean": 0.01,
+"dmax": 0.02,
+"patient": "VS-SEG-077",
+"alias": "tv",
+"comax": 0.05,
+"comean": 0.02
+},
+{
+"n": 2623,
+"d95": 3.06,
+"dmean": 6.85,
+"dmax": 23.26,
+"patient": "VS-SEG-078",
+"alias": "an",
+"comax": 22.65,
+"comean": 19.22
+},
+{
+"n": 6593,
+"d95": 2.06,
+"dmean": 7.34,
+"dmax": 30.17,
+"patient": "VS-SEG-081",
+"alias": "tv",
+"comax": 24.84,
+"comean": 21.97
+},
+{
+"n": 2613,
+"d95": 0.79,
+"dmean": 1.92,
+"dmax": 5.07,
+"patient": "VS-SEG-083",
+"alias": "an",
+"comax": 15.69,
+"comean": 10.21
+},
+{
+"n": 345,
+"d95": 0.02,
+"dmean": 0.03,
+"dmax": 0.17,
+"patient": "VS-SEG-084",
+"alias": "an",
+"comax": 0.04,
+"comean": 0.02
+},
+{
+"n": 166,
+"d95": 0.0,
+"dmean": 0.01,
+"dmax": 0.03,
+"patient": "VS-SEG-085",
+"alias": "tv",
+"comax": 0.05,
+"comean": 0.03
+},
+{
+"n": 456,
+"d95": 0.01,
+"dmean": 0.02,
+"dmax": 0.05,
+"patient": "VS-SEG-086",
+"alias": "tv",
+"comax": 0.02,
+"comean": 0.01
+},
+{
+"n": 758,
+"d95": 1.05,
+"dmean": 2.86,
+"dmax": 15.26,
+"patient": "VS-SEG-087",
+"alias": "tv",
+"comax": 13.39,
+"comean": 8.84
+},
+{
+"n": 2157,
+"d95": 0.13,
+"dmean": 0.22,
+"dmax": 0.35,
+"patient": "VS-SEG-088",
+"alias": "tv",
+"comax": 0.2,
+"comean": 0.14
+},
+{
+"n": 1122,
+"d95": 0.06,
+"dmean": 0.1,
+"dmax": 0.31,
+"patient": "VS-SEG-091",
+"alias": "tv",
+"comax": 0.07,
+"comean": 0.06
+},
+{
+"n": 114,
+"d95": 0.52,
+"dmean": 1.21,
+"dmax": 4.64,
+"patient": "VS-SEG-093",
+"alias": "an",
+"comax": 0.69,
+"comean": 0.46
+},
+{
+"n": 431,
+"d95": 5.1,
+"dmean": 12.78,
+"dmax": 23.46,
+"patient": "VS-SEG-094",
+"alias": "an",
+"comax": 16.64,
+"comean": 7.84
+},
+{
+"n": 943,
+"d95": 5.2,
+"dmean": 12.55,
+"dmax": 24.75,
+"patient": "VS-SEG-095",
+"alias": "an",
+"comax": 11.09,
+"comean": 6.27
+},
+{
+"n": 138,
+"d95": 0.01,
+"dmean": 0.01,
+"dmax": 0.02,
+"patient": "VS-SEG-101",
+"alias": "an",
+"comax": 0.04,
+"comean": 0.02
+},
+{
+"n": 669,
+"d95": 0.44,
+"dmean": 0.77,
+"dmax": 1.74,
+"patient": "VS-SEG-106",
+"alias": "an",
+"comax": 6.93,
+"comean": 3.92
+},
+{
+"n": 2374,
+"d95": 0.21,
+"dmean": 0.33,
+"dmax": 0.59,
+"patient": "VS-SEG-107",
+"alias": "an",
+"comax": 0.25,
+"comean": 0.21
+},
+{
+"n": 3239,
+"d95": 0.54,
+"dmean": 1.56,
+"dmax": 3.65,
+"patient": "VS-SEG-110",
+"alias": "tv",
+"comax": 4.93,
+"comean": 3.14
+},
+{
+"n": 101,
+"d95": 0.04,
+"dmean": 0.11,
+"dmax": 0.23,
+"patient": "VS-SEG-112",
+"alias": "tv",
+"comax": 0.2,
+"comean": 0.13
+},
+{
+"n": 375,
+"d95": 0.01,
+"dmean": 0.02,
+"dmax": 0.06,
+"patient": "VS-SEG-113",
+"alias": "an",
+"comax": 0.01,
+"comean": 0.01
+},
+{
+"n": 947,
+"d95": 0.26,
+"dmean": 0.62,
+"dmax": 1.73,
+"patient": "VS-SEG-115",
+"alias": "tv",
+"comax": 6.11,
+"comean": 3.7
+},
+{
+"n": 638,
+"d95": 0.03,
+"dmean": 0.06,
+"dmax": 0.29,
+"patient": "VS-SEG-116",
+"alias": "tv",
+"comax": 0.12,
+"comean": 0.07
+},
+{
+"n": 892,
+"d95": 7.04,
+"dmean": 15.56,
+"dmax": 30.21,
+"patient": "VS-SEG-124",
+"alias": "tv",
+"comax": 7.42,
+"comean": 5.08
+},
+{
+"n": 1676,
+"d95": 0.7,
+"dmean": 1.95,
+"dmax": 9.47,
+"patient": "VS-SEG-125",
+"alias": "tv",
+"comax": 17.75,
+"comean": 9.63
+},
+{
+"n": 3177,
+"d95": 0.15,
+"dmean": 0.28,
+"dmax": 0.49,
+"patient": "VS-SEG-127",
+"alias": "an",
+"comax": 0.16,
+"comean": 0.13
+},
+{
+"n": 328,
+"d95": 0.02,
+"dmean": 0.03,
+"dmax": 0.16,
+"patient": "VS-SEG-128",
+"alias": "an",
+"comax": 0.06,
+"comean": 0.04
+},
+{
+"n": 935,
+"d95": 0.02,
+"dmean": 0.05,
+"dmax": 0.32,
+"patient": "VS-SEG-131",
+"alias": "tv",
+"comax": 0.04,
+"comean": 0.03
+},
+{
+"n": 785,
+"d95": 0.03,
+"dmean": 0.06,
+"dmax": 0.21,
+"patient": "VS-SEG-133",
+"alias": "an",
+"comax": 0.04,
+"comean": 0.03
+},
+{
+"n": 411,
+"d95": 3.45,
+"dmean": 12.06,
+"dmax": 28.51,
+"patient": "VS-SEG-139",
+"alias": "tv",
+"comax": 14.17,
+"comean": 7.12
+},
+{
+"n": 4510,
+"d95": 1.41,
+"dmean": 3.54,
+"dmax": 18.0,
+"patient": "VS-SEG-140",
+"alias": "tv",
+"comax": 26.08,
+"comean": 22.81
+},
+{
+"n": 69,
+"d95": 0.05,
+"dmean": 0.08,
+"dmax": 0.27,
+"patient": "VS-SEG-141",
+"alias": "tv",
+"comax": 0.13,
+"comean": 0.05
+},
+{
+"n": 1012,
+"d95": 0.76,
+"dmean": 2.96,
+"dmax": 18.32,
+"patient": "VS-SEG-143",
+"alias": "an",
+"comax": 17.82,
+"comean": 12.08
+},
+{
+"n": 697,
+"d95": 0.71,
+"dmean": 4.46,
+"dmax": 19.53,
+"patient": "VS-SEG-145",
+"alias": "tv",
+"comax": 19.27,
+"comean": 15.31
+},
+{
+"n": 832,
+"d95": 0.03,
+"dmean": 0.05,
+"dmax": 0.14,
+"patient": "VS-SEG-146",
+"alias": "an",
+"comax": 0.16,
+"comean": 0.09
+},
+{
+"n": 292,
+"d95": 4.15,
+"dmean": 11.85,
+"dmax": 24.96,
+"patient": "VS-SEG-148",
+"alias": "an",
+"comax": 4.85,
+"comean": 2.25
+},
+{
+"n": 4011,
+"d95": 0.39,
+"dmean": 0.65,
+"dmax": 1.18,
+"patient": "VS-SEG-149",
+"alias": "tv",
+"comax": 0.38,
+"comean": 0.31
+},
+{
+"n": 1265,
+"d95": 0.02,
+"dmean": 0.03,
+"dmax": 0.1,
+"patient": "VS-SEG-154",
+"alias": "tv",
+"comax": 0.03,
+"comean": 0.03
+},
+{
+"n": 260,
+"d95": 0.01,
+"dmean": 0.01,
+"dmax": 0.02,
+"patient": "VS-SEG-155",
+"alias": "tv",
+"comax": 0.01,
+"comean": 0.01
+},
+{
+"n": 4150,
+"d95": 1.81,
+"dmean": 4.56,
+"dmax": 21.89,
+"patient": "VS-SEG-156",
+"alias": "an",
+"comax": 23.81,
+"comean": 22.44
+},
+{
+"n": 2188,
+"d95": 0.58,
+"dmean": 0.93,
+"dmax": 1.69,
+"patient": "VS-SEG-158",
+"alias": "an",
+"comax": 0.35,
+"comean": 0.29
+},
+{
+"n": 394,
+"d95": 0.05,
+"dmean": 0.1,
+"dmax": 0.16,
+"patient": "VS-SEG-162",
+"alias": "tv",
+"comax": 0.14,
+"comean": 0.13
+},
+{
+"n": 169,
+"d95": 0.02,
+"dmean": 0.03,
+"dmax": 0.09,
+"patient": "VS-SEG-163",
+"alias": "tv",
+"comax": 0.08,
+"comean": 0.04
+},
+{
+"n": 381,
+"d95": 5.21,
+"dmean": 15.1,
+"dmax": 24.26,
+"patient": "VS-SEG-165",
+"alias": "an",
+"comax": 3.18,
+"comean": 1.88
+},
+{
+"n": 1457,
+"d95": 0.17,
+"dmean": 0.29,
+"dmax": 0.42,
+"patient": "VS-SEG-167",
+"alias": "an",
+"comax": 0.23,
+"comean": 0.16
+},
+{
+"n": 542,
+"d95": 0.03,
+"dmean": 0.04,
+"dmax": 0.1,
+"patient": "VS-SEG-169",
+"alias": "an",
+"comax": 0.1,
+"comean": 0.06
+},
+{
+"n": 162,
+"d95": 0.01,
+"dmean": 0.02,
+"dmax": 0.05,
+"patient": "VS-SEG-170",
+"alias": "an",
+"comax": 0.05,
+"comean": 0.02
+},
+{
+"n": 2108,
+"d95": 1.23,
+"dmean": 2.42,
+"dmax": 15.25,
+"patient": "VS-SEG-172",
+"alias": "tv",
+"comax": 13.34,
+"comean": 9.05
+},
+{
+"n": 3798,
+"d95": 0.33,
+"dmean": 0.48,
+"dmax": 0.77,
+"patient": "VS-SEG-173",
+"alias": "tv",
+"comax": 0.39,
+"comean": 0.33
+},
+{
+"n": 419,
+"d95": 0.02,
+"dmean": 0.04,
+"dmax": 0.15,
+"patient": "VS-SEG-175",
+"alias": "an",
+"comax": 0.04,
+"comean": 0.03
+},
+{
+"n": 641,
+"d95": 6.53,
+"dmean": 13.72,
+"dmax": 25.54,
+"patient": "VS-SEG-176",
+"alias": "an",
+"comax": 10.34,
+"comean": 6.63
+},
+{
+"n": 1721,
+"d95": 4.66,
+"dmean": 11.2,
+"dmax": 24.9,
+"patient": "VS-SEG-179",
+"alias": "an",
+"comax": 12.18,
+"comean": 9.84
+},
+{
+"n": 121,
+"d95": 0.01,
+"dmean": 0.01,
+"dmax": 0.01,
+"patient": "VS-SEG-182",
+"alias": "tv",
+"comax": 0.03,
+"comean": 0.02
+},
+{
+"n": 454,
+"d95": 0.02,
+"dmean": 0.02,
+"dmax": 0.05,
+"patient": "VS-SEG-185",
+"alias": "tv",
+"comax": 0.05,
+"comean": 0.03
+},
+{
+"n": 2671,
+"d95": 0.09,
+"dmean": 0.13,
+"dmax": 0.23,
+"patient": "VS-SEG-187",
+"alias": "tv",
+"comax": 0.18,
+"comean": 0.14
+},
+{
+"n": 2015,
+"d95": 0.17,
+"dmean": 0.24,
+"dmax": 0.38,
+"patient": "VS-SEG-188",
+"alias": "tv",
+"comax": 0.19,
+"comean": 0.18
+},
+{
+"n": 683,
+"d95": 1.57,
+"dmean": 5.37,
+"dmax": 22.76,
+"patient": "VS-SEG-189",
+"alias": "tv",
+"comax": 22.52,
+"comean": 17.63
+},
+{
+"n": 421,
+"d95": 0.02,
+"dmean": 0.03,
+"dmax": 0.07,
+"patient": "VS-SEG-191",
+"alias": "tv",
+"comax": 0.05,
+"comean": 0.03
+},
+{
+"n": 3730,
+"d95": 0.25,
+"dmean": 0.42,
+"dmax": 0.86,
+"patient": "VS-SEG-194",
+"alias": "tv",
+"comax": 0.39,
+"comean": 0.33
+},
+{
+"n": 98,
+"d95": 3.07,
+"dmean": 10.13,
+"dmax": 21.57,
+"patient": "VS-SEG-195",
+"alias": "tv",
+"comax": 7.08,
+"comean": 3.07
+},
+{
+"n": 885,
+"d95": 1.77,
+"dmean": 9.91,
+"dmax": 28.51,
+"patient": "VS-SEG-198",
+"alias": "tv",
+"comax": 1.36,
+"comean": 1.04
+},
+{
+"n": 2548,
+"d95": 0.14,
+"dmean": 0.23,
+"dmax": 0.51,
+"patient": "VS-SEG-199",
+"alias": "an",
+"comax": 0.16,
+"comean": 0.14
+},
+{
+"n": 409,
+"d95": 0.02,
+"dmean": 0.03,
+"dmax": 0.05,
+"patient": "VS-SEG-200",
+"alias": "an",
+"comax": 0.04,
+"comean": 0.03
+},
+{
+"n": 597,
+"d95": 7.92,
+"dmean": 15.87,
+"dmax": 25.44,
+"patient": "VS-SEG-201",
+"alias": "an",
+"comax": 3.82,
+"comean": 2.76
+},
+{
+"n": 2044,
+"d95": 0.27,
+"dmean": 0.42,
+"dmax": 0.71,
+"patient": "VS-SEG-202",
+"alias": "tv",
+"comax": 0.27,
+"comean": 0.23
+},
+{
+"n": 310,
+"d95": 0.01,
+"dmean": 0.02,
+"dmax": 0.05,
+"patient": "VS-SEG-205",
+"alias": "tv",
+"comax": 0.05,
+"comean": 0.03
+},
+{
+"n": 2503,
+"d95": 0.06,
+"dmean": 0.17,
+"dmax": 0.56,
+"patient": "VS-SEG-207",
+"alias": "tv",
+"comax": 0.2,
+"comean": 0.15
+},
+{
+"n": 3543,
+"d95": 0.3,
+"dmean": 0.5,
+"dmax": 0.87,
+"patient": "VS-SEG-210",
+"alias": "tv",
+"comax": 0.37,
+"comean": 0.31
+},
+{
+"n": 808,
+"d95": 6.85,
+"dmean": 15.95,
+"dmax": 25.63,
+"patient": "VS-SEG-211",
+"alias": "an",
+"comax": 1.96,
+"comean": 1.35
+},
+{
+"n": 1728,
+"d95": 0.03,
+"dmean": 0.06,
+"dmax": 0.18,
+"patient": "VS-SEG-212",
+"alias": "an",
+"comax": 0.13,
+"comean": 0.07
+},
+{
+"n": 309,
+"d95": 3.45,
+"dmean": 13.16,
+"dmax": 26.95,
+"patient": "VS-SEG-213",
+"alias": "tv",
+"comax": 11.61,
+"comean": 5.47
+},
+{
+"n": 530,
+"d95": 0.05,
+"dmean": 0.08,
+"dmax": 0.16,
+"patient": "VS-SEG-215",
+"alias": "tv",
+"comax": 0.11,
+"comean": 0.05
+},
+{
+"n": 355,
+"d95": 5.73,
+"dmean": 13.86,
+"dmax": 21.91,
+"patient": "VS-SEG-216",
+"alias": "tv",
+"comax": 6.1,
+"comean": 4.67
+},
+{
+"n": 3515,
+"d95": 0.15,
+"dmean": 0.29,
+"dmax": 0.61,
+"patient": "VS-SEG-217",
+"alias": "tv",
+"comax": 0.15,
+"comean": 0.13
+},
+{
+"n": 395,
+"d95": 1.42,
+"dmean": 6.59,
+"dmax": 24.65,
+"patient": "VS-SEG-221",
+"alias": "tv",
+"comax": 19.19,
+"comean": 12.19
+},
+{
+"n": 212,
+"d95": 0.08,
+"dmean": 0.13,
+"dmax": 0.27,
+"patient": "VS-SEG-222",
+"alias": "tv",
+"comax": 0.28,
+"comean": 0.2
+},
+{
+"n": 344,
+"d95": 0.02,
+"dmean": 0.02,
+"dmax": 0.07,
+"patient": "VS-SEG-224",
+"alias": "tv",
+"comax": 0.03,
+"comean": 0.02
+},
+{
+"n": 1267,
+"d95": 1.03,
+"dmean": 4.54,
+"dmax": 21.46,
+"patient": "VS-SEG-226",
+"alias": "tv",
+"comax": 18.94,
+"comean": 13.78
+},
+{
+"n": 186,
+"d95": 0.35,
+"dmean": 1.23,
+"dmax": 2.62,
+"patient": "VS-SEG-229",
+"alias": "tv",
+"comax": 0.26,
+"comean": 0.2
+},
+{
+"n": 189,
+"d95": 0.33,
+"dmean": 0.52,
+"dmax": 0.78,
+"patient": "VS-SEG-230",
+"alias": "tv",
+"comax": 0.35,
+"comean": 0.28
+},
+{
+"n": 728,
+"d95": 0.02,
+"dmean": 0.02,
+"dmax": 0.04,
+"patient": "VS-SEG-232",
+"alias": "tv",
+"comax": 0.02,
+"comean": 0.02
+},
+{
+"n": 4820,
+"d95": 0.33,
+"dmean": 0.57,
+"dmax": 1.01,
+"patient": "VS-SEG-233",
+"alias": "tv",
+"comax": 0.33,
+"comean": 0.24
+},
+{
+"n": 7168,
+"d95": 0.41,
+"dmean": 0.62,
+"dmax": 1.15,
+"patient": "VS-SEG-234",
+"alias": "tv",
+"comax": 0.4,
+"comean": 0.34
+},
+{
+"n": 372,
+"d95": 0.85,
+"dmean": 3.35,
+"dmax": 18.38,
+"patient": "VS-SEG-235",
+"alias": "tv",
+"comax": 21.4,
+"comean": 11.67
+},
+{
+"n": 432,
+"d95": 0.01,
+"dmean": 0.02,
+"dmax": 0.09,
+"patient": "VS-SEG-236",
+"alias": "tv",
+"comax": null,
+"comean": null
+},
+{
+"n": 334,
+"d95": 0.01,
+"dmean": 0.01,
+"dmax": 0.02,
+"patient": "VS-SEG-239",
+"alias": "an",
+"comax": 0.01,
+"comean": 0.01
+},
+{
+"n": 2769,
+"d95": 9.21,
+"dmean": 14.86,
+"dmax": 22.63,
+"patient": "VS-SEG-241",
+"alias": "tv",
+"comax": 5.53,
+"comean": 3.91
+},
+{
+"n": 482,
+"d95": 0.02,
+"dmean": 0.04,
+"dmax": 0.17,
+"patient": "VS-SEG-243",
+"alias": "tv",
+"comax": 0.06,
+"comean": 0.05
+},
+{
+"n": 3884,
+"d95": 0.2,
+"dmean": 0.36,
+"dmax": 0.67,
+"patient": "VS-SEG-246",
+"alias": "tv",
+"comax": 0.23,
+"comean": 0.19
+}
+],
+"B_shifted": [
+{
+"n": 2292,
+"d95": 0.11,
+"dmean": 0.19,
+"dmax": 0.38,
+"patient": "VS-SEG-001",
+"alias": "tv",
+"comax": 0.55,
+"comean": 0.46
+},
+{
+"n": 762,
+"d95": 0.49,
+"dmean": 0.99,
+"dmax": 2.41,
+"patient": "VS-SEG-002",
+"alias": "tv",
+"comax": 0.32,
+"comean": 0.27
+},
+{
+"n": 1712,
+"d95": 2.98,
+"dmean": 7.66,
+"dmax": 22.62,
+"patient": "VS-SEG-003",
+"alias": "an",
+"comax": 22.43,
+"comean": 17.5
+},
+{
+"n": 479,
+"d95": 2.68,
+"dmean": 12.84,
+"dmax": 23.95,
+"patient": "VS-SEG-004",
+"alias": "tv",
+"comax": 1.65,
+"comean": 1.14
+},
+{
+"n": 1309,
+"d95": 0.61,
+"dmean": 1.15,
+"dmax": 2.3,
+"patient": "VS-SEG-005",
+"alias": "tv",
+"comax": 0.86,
+"comean": 0.68
+},
+{
+"n": 2261,
+"d95": 2.4,
+"dmean": 6.06,
+"dmax": 24.99,
+"patient": "VS-SEG-006",
+"alias": "tv",
+"comax": 2.58,
+"comean": 2.17
+},
+{
+"n": 3514,
+"d95": 0.99,
+"dmean": 1.91,
+"dmax": 5.07,
+"patient": "VS-SEG-007",
+"alias": "tv",
+"comax": 1.0,
+"comean": 0.84
+},
+{
+"n": 2162,
+"d95": 0.81,
+"dmean": 1.57,
+"dmax": 14.54,
+"patient": "VS-SEG-009",
+"alias": "tv",
+"comax": 16.0,
+"comean": 12.44
+},
+{
+"n": 5133,
+"d95": 3.47,
+"dmean": 9.27,
+"dmax": 23.46,
+"patient": "VS-SEG-010",
+"alias": "tv",
+"comax": 3.78,
+"comean": 2.98
+},
+{
+"n": 3470,
+"d95": 1.82,
+"dmean": 3.98,
+"dmax": 21.59,
+"patient": "VS-SEG-011",
+"alias": "tv",
+"comax": 20.2,
+"comean": 15.98
+},
+{
+"n": 1023,
+"d95": 0.23,
+"dmean": 0.41,
+"dmax": 0.76,
+"patient": "VS-SEG-012",
+"alias": "tv",
+"comax": 0.27,
+"comean": 0.23
+},
+{
+"n": 474,
+"d95": 0.22,
+"dmean": 0.48,
+"dmax": 1.0,
+"patient": "VS-SEG-013",
+"alias": "tv",
+"comax": 0.3,
+"comean": 0.21
+},
+{
+"n": 798,
+"d95": 0.16,
+"dmean": 0.27,
+"dmax": 0.5,
+"patient": "VS-SEG-014",
+"alias": "tv",
+"comax": 0.15,
+"comean": 0.12
+},
+{
+"n": 555,
+"d95": 0.94,
+"dmean": 2.14,
+"dmax": 14.45,
+"patient": "VS-SEG-016",
+"alias": "tv",
+"comax": 25.81,
+"comean": 16.8
+},
+{
+"n": 45,
+"d95": 0.08,
+"dmean": 0.09,
+"dmax": 0.11,
+"patient": "VS-SEG-018",
+"alias": "tv",
+"comax": 0.17,
+"comean": 0.15
+},
+{
+"n": 4420,
+"d95": 2.08,
+"dmean": 3.61,
+"dmax": 10.69,
+"patient": "VS-SEG-019",
+"alias": "tv",
+"comax": 2.12,
+"comean": 1.81
+},
+{
+"n": 2647,
+"d95": 1.36,
+"dmean": 2.15,
+"dmax": 5.38,
+"patient": "VS-SEG-021",
+"alias": "tv",
+"comax": 1.26,
+"comean": 1.1
+},
+{
+"n": 340,
+"d95": 1.23,
+"dmean": 4.81,
+"dmax": 19.11,
+"patient": "VS-SEG-022",
+"alias": "tv",
+"comax": 1.0,
+"comean": 0.66
+},
+{
+"n": 562,
+"d95": 7.4,
+"dmean": 15.06,
+"dmax": 24.01,
+"patient": "VS-SEG-023",
+"alias": "tv",
+"comax": 3.26,
+"comean": 2.37
+},
+{
+"n": 2139,
+"d95": 1.0,
+"dmean": 1.6,
+"dmax": 3.45,
+"patient": "VS-SEG-024",
+"alias": "tv",
+"comax": 5.44,
+"comean": 3.89
+},
+{
+"n": 557,
+"d95": 0.87,
+"dmean": 2.63,
+"dmax": 10.65,
+"patient": "VS-SEG-025",
+"alias": "tv",
+"comax": 0.99,
+"comean": 0.68
+},
+{
+"n": 1458,
+"d95": 2.2,
+"dmean": 5.63,
+"dmax": 20.67,
+"patient": "VS-SEG-026",
+"alias": "tv",
+"comax": 1.74,
+"comean": 1.41
+},
+{
+"n": 6220,
+"d95": 1.28,
+"dmean": 2.37,
+"dmax": 6.95,
+"patient": "VS-SEG-029",
+"alias": "tv",
+"comax": 1.25,
+"comean": 1.02
+},
+{
+"n": 5149,
+"d95": 4.68,
+"dmean": 12.49,
+"dmax": 25.71,
+"patient": "VS-SEG-030",
+"alias": "tv",
+"comax": 12.78,
+"comean": 10.27
+},
+{
+"n": 224,
+"d95": 0.39,
+"dmean": 0.61,
+"dmax": 1.1,
+"patient": "VS-SEG-031",
+"alias": "tv",
+"comax": 1.84,
+"comean": 1.31
+},
+{
+"n": 2395,
+"d95": 1.47,
+"dmean": 3.73,
+"dmax": 15.23,
+"patient": "VS-SEG-032",
+"alias": "an",
+"comax": 1.48,
+"comean": 1.24
+},
+{
+"n": 288,
+"d95": 0.34,
+"dmean": 0.65,
+"dmax": 1.55,
+"patient": "VS-SEG-034",
+"alias": "tv",
+"comax": 2.92,
+"comean": 2.29
+},
+{
+"n": 1141,
+"d95": 1.51,
+"dmean": 3.49,
+"dmax": 12.94,
+"patient": "VS-SEG-035",
+"alias": "tv",
+"comax": 1.39,
+"comean": 1.05
+},
+{
+"n": 1689,
+"d95": 2.23,
+"dmean": 5.86,
+"dmax": 20.22,
+"patient": "VS-SEG-036",
+"alias": "an",
+"comax": 23.78,
+"comean": 18.29
+},
+{
+"n": 1386,
+"d95": 0.7,
+"dmean": 1.51,
+"dmax": 7.64,
+"patient": "VS-SEG-037",
+"alias": "tv",
+"comax": 15.19,
+"comean": 8.55
+},
+{
+"n": 4320,
+"d95": 10.32,
+"dmean": 17.36,
+"dmax": 27.5,
+"patient": "VS-SEG-038",
+"alias": "tv",
+"comax": 5.94,
+"comean": 4.82
+},
+{
+"n": 1206,
+"d95": 0.68,
+"dmean": 1.26,
+"dmax": 2.8,
+"patient": "VS-SEG-040",
+"alias": "tv",
+"comax": 1.3,
+"comean": 0.99
+},
+{
+"n": 332,
+"d95": 0.88,
+"dmean": 1.68,
+"dmax": 3.61,
+"patient": "VS-SEG-043",
+"alias": "tv",
+"comax": 0.6,
+"comean": 0.4
+},
+{
+"n": 1183,
+"d95": 0.9,
+"dmean": 1.83,
+"dmax": 4.57,
+"patient": "VS-SEG-045",
+"alias": "tv",
+"comax": 0.79,
+"comean": 0.59
+},
+{
+"n": 943,
+"d95": 0.57,
+"dmean": 1.12,
+"dmax": 4.84,
+"patient": "VS-SEG-046",
+"alias": "tv",
+"comax": 14.58,
+"comean": 6.2
+},
+{
+"n": 5131,
+"d95": 1.43,
+"dmean": 2.87,
+"dmax": 10.1,
+"patient": "VS-SEG-047",
+"alias": "an",
+"comax": 1.23,
+"comean": 1.04
+},
+{
+"n": 1232,
+"d95": 0.6,
+"dmean": 1.43,
+"dmax": 4.85,
+"patient": "VS-SEG-049",
+"alias": "tv",
+"comax": 16.51,
+"comean": 9.97
+},
+{
+"n": 2927,
+"d95": 3.81,
+"dmean": 10.11,
+"dmax": 26.12,
+"patient": "VS-SEG-050",
+"alias": "tv",
+"comax": 4.9,
+"comean": 3.74
+},
+{
+"n": 282,
+"d95": 0.29,
+"dmean": 0.57,
+"dmax": 1.11,
+"patient": "VS-SEG-051",
+"alias": "tv",
+"comax": 0.41,
+"comean": 0.3
+},
+{
+"n": 1524,
+"d95": 0.58,
+"dmean": 1.0,
+"dmax": 2.14,
+"patient": "VS-SEG-052",
+"alias": "tv",
+"comax": 7.44,
+"comean": 4.77
+},
+{
+"n": 454,
+"d95": 0.27,
+"dmean": 0.48,
+"dmax": 0.87,
+"patient": "VS-SEG-053",
+"alias": "tv",
+"comax": 0.41,
+"comean": 0.31
+},
+{
+"n": 930,
+"d95": 0.43,
+"dmean": 0.85,
+"dmax": 1.93,
+"patient": "VS-SEG-054",
+"alias": "tv",
+"comax": 8.17,
+"comean": 5.07
+},
+{
+"n": 827,
+"d95": 0.59,
+"dmean": 1.06,
+"dmax": 2.66,
+"patient": "VS-SEG-055",
+"alias": "an",
+"comax": 6.01,
+"comean": 3.95
+},
+{
+"n": 3352,
+"d95": 0.51,
+"dmean": 1.24,
+"dmax": 10.52,
+"patient": "VS-SEG-056",
+"alias": "tv",
+"comax": 19.61,
+"comean": 9.29
+},
+{
+"n": 260,
+"d95": 2.55,
+"dmean": 6.28,
+"dmax": 17.99,
+"patient": "VS-SEG-063",
+"alias": "vol 2y",
+"comax": 2.14,
+"comean": 1.51
+},
+{
+"n": 273,
+"d95": 0.54,
+"dmean": 0.83,
+"dmax": 1.51,
+"patient": "VS-SEG-065",
+"alias": "tv",
+"comax": 0.69,
+"comean": 0.48
+},
+{
+"n": 1377,
+"d95": 0.85,
+"dmean": 1.37,
+"dmax": 2.94,
+"patient": "VS-SEG-069",
+"alias": "an",
+"comax": 0.7,
+"comean": 0.6
+},
+{
+"n": 2735,
+"d95": 2.63,
+"dmean": 6.4,
+"dmax": 22.33,
+"patient": "VS-SEG-071",
+"alias": "an",
+"comax": 1.71,
+"comean": 1.41
+},
+{
+"n": 11076,
+"d95": 3.19,
+"dmean": 10.36,
+"dmax": 27.13,
+"patient": "VS-SEG-076",
+"alias": "tv",
+"comax": 2.96,
+"comean": 2.51
+},
+{
+"n": 126,
+"d95": 0.28,
+"dmean": 0.49,
+"dmax": 0.93,
+"patient": "VS-SEG-077",
+"alias": "tv",
+"comax": 0.46,
+"comean": 0.32
+},
+{
+"n": 6593,
+"d95": 1.49,
+"dmean": 4.62,
+"dmax": 24.42,
+"patient": "VS-SEG-081",
+"alias": "tv",
+"comax": 22.22,
+"comean": 18.0
+},
+{
+"n": 2613,
+"d95": 1.39,
+"dmean": 3.63,
+"dmax": 16.39,
+"patient": "VS-SEG-083",
+"alias": "an",
+"comax": 22.53,
+"comean": 19.42
+},
+{
+"n": 345,
+"d95": 0.66,
+"dmean": 0.99,
+"dmax": 1.73,
+"patient": "VS-SEG-084",
+"alias": "an",
+"comax": 0.62,
+"comean": 0.47
+},
+{
+"n": 166,
+"d95": 0.2,
+"dmean": 0.28,
+"dmax": 0.39,
+"patient": "VS-SEG-085",
+"alias": "tv",
+"comax": 0.45,
+"comean": 0.32
+},
+{
+"n": 456,
+"d95": 0.36,
+"dmean": 0.63,
+"dmax": 1.37,
+"patient": "VS-SEG-086",
+"alias": "tv",
+"comax": 0.53,
+"comean": 0.34
+},
+{
+"n": 758,
+"d95": 0.76,
+"dmean": 1.88,
+"dmax": 6.5,
+"patient": "VS-SEG-087",
+"alias": "tv",
+"comax": 12.73,
+"comean": 7.67
+},
+{
+"n": 2157,
+"d95": 0.72,
+"dmean": 1.23,
+"dmax": 2.46,
+"patient": "VS-SEG-088",
+"alias": "tv",
+"comax": 0.63,
+"comean": 0.55
+},
+{
+"n": 1122,
+"d95": 0.6,
+"dmean": 1.07,
+"dmax": 2.18,
+"patient": "VS-SEG-091",
+"alias": "tv",
+"comax": 0.7,
+"comean": 0.57
+},
+{
+"n": 3239,
+"d95": 1.33,
+"dmean": 3.96,
+"dmax": 20.51,
+"patient": "VS-SEG-110",
+"alias": "tv",
+"comax": 20.08,
+"comean": 14.12
+},
+{
+"n": 101,
+"d95": 0.04,
+"dmean": 0.08,
+"dmax": 0.22,
+"patient": "VS-SEG-112",
+"alias": "tv",
+"comax": 0.15,
+"comean": 0.08
+},
+{
+"n": 947,
+"d95": 0.54,
+"dmean": 1.41,
+"dmax": 7.17,
+"patient": "VS-SEG-115",
+"alias": "tv",
+"comax": 19.4,
+"comean": 12.05
+},
+{
+"n": 638,
+"d95": 2.03,
+"dmean": 4.44,
+"dmax": 16.34,
+"patient": "VS-SEG-116",
+"alias": "tv",
+"comax": 2.47,
+"comean": 1.93
+},
+{
+"n": 892,
+"d95": 2.29,
+"dmean": 7.22,
+"dmax": 27.04,
+"patient": "VS-SEG-124",
+"alias": "tv",
+"comax": 27.54,
+"comean": 19.0
+},
+{
+"n": 1676,
+"d95": 0.4,
+"dmean": 1.18,
+"dmax": 2.74,
+"patient": "VS-SEG-125",
+"alias": "tv",
+"comax": 4.56,
+"comean": 2.78
+},
+{
+"n": 935,
+"d95": 0.3,
+"dmean": 0.51,
+"dmax": 0.99,
+"patient": "VS-SEG-131",
+"alias": "tv",
+"comax": 0.73,
+"comean": 0.58
+},
+{
+"n": 411,
+"d95": 0.48,
+"dmean": 0.91,
+"dmax": 2.59,
+"patient": "VS-SEG-139",
+"alias": "tv",
+"comax": 5.88,
+"comean": 3.37
+},
+{
+"n": 4510,
+"d95": 1.02,
+"dmean": 2.25,
+"dmax": 13.98,
+"patient": "VS-SEG-140",
+"alias": "tv",
+"comax": 22.05,
+"comean": 19.06
+},
+{
+"n": 69,
+"d95": 0.02,
+"dmean": 0.02,
+"dmax": 0.03,
+"patient": "VS-SEG-141",
+"alias": "tv",
+"comax": 0.04,
+"comean": 0.03
+},
+{
+"n": 697,
+"d95": 0.19,
+"dmean": 0.28,
+"dmax": 0.5,
+"patient": "VS-SEG-145",
+"alias": "tv",
+"comax": 0.6,
+"comean": 0.5
+},
+{
+"n": 4011,
+"d95": 5.67,
+"dmean": 15.16,
+"dmax": 29.16,
+"patient": "VS-SEG-149",
+"alias": "tv",
+"comax": 4.59,
+"comean": 3.63
+},
+{
+"n": 1265,
+"d95": 0.3,
+"dmean": 0.58,
+"dmax": 1.22,
+"patient": "VS-SEG-154",
+"alias": "tv",
+"comax": 0.36,
+"comean": 0.28
+},
+{
+"n": 260,
+"d95": 0.2,
+"dmean": 0.38,
+"dmax": 0.86,
+"patient": "VS-SEG-155",
+"alias": "tv",
+"comax": 0.28,
+"comean": 0.18
+},
+{
+"n": 394,
+"d95": 0.45,
+"dmean": 0.81,
+"dmax": 1.65,
+"patient": "VS-SEG-162",
+"alias": "tv",
+"comax": 0.56,
+"comean": 0.43
+},
+{
+"n": 169,
+"d95": 0.88,
+"dmean": 1.86,
+"dmax": 4.78,
+"patient": "VS-SEG-163",
+"alias": "tv",
+"comax": 1.35,
+"comean": 1.01
+},
+{
+"n": 2108,
+"d95": 0.91,
+"dmean": 1.62,
+"dmax": 8.82,
+"patient": "VS-SEG-172",
+"alias": "tv",
+"comax": 12.51,
+"comean": 7.39
+},
+{
+"n": 3798,
+"d95": 6.5,
+"dmean": 15.39,
+"dmax": 28.55,
+"patient": "VS-SEG-173",
+"alias": "tv",
+"comax": 5.89,
+"comean": 4.42
+},
+{
+"n": 121,
+"d95": 0.19,
+"dmean": 0.31,
+"dmax": 0.65,
+"patient": "VS-SEG-182",
+"alias": "tv",
+"comax": 0.26,
+"comean": 0.19
+},
+{
+"n": 454,
+"d95": 0.62,
+"dmean": 1.33,
+"dmax": 3.88,
+"patient": "VS-SEG-185",
+"alias": "tv",
+"comax": 1.35,
+"comean": 0.97
+},
+{
+"n": 2671,
+"d95": 0.52,
+"dmean": 0.92,
+"dmax": 2.27,
+"patient": "VS-SEG-187",
+"alias": "tv",
+"comax": 0.79,
+"comean": 0.65
+},
+{
+"n": 2015,
+"d95": 1.7,
+"dmean": 3.57,
+"dmax": 14.74,
+"patient": "VS-SEG-188",
+"alias": "tv",
+"comax": 2.15,
+"comean": 1.81
+},
+{
+"n": 683,
+"d95": 0.23,
+"dmean": 0.36,
+"dmax": 0.64,
+"patient": "VS-SEG-189",
+"alias": "tv",
+"comax": 0.83,
+"comean": 0.76
+},
+{
+"n": 421,
+"d95": 0.11,
+"dmean": 0.19,
+"dmax": 0.37,
+"patient": "VS-SEG-191",
+"alias": "tv",
+"comax": 0.15,
+"comean": 0.11
+},
+{
+"n": 3730,
+"d95": 2.42,
+"dmean": 5.37,
+"dmax": 25.24,
+"patient": "VS-SEG-194",
+"alias": "tv",
+"comax": 2.65,
+"comean": 2.22
+},
+{
+"n": 98,
+"d95": 0.09,
+"dmean": 0.15,
+"dmax": 0.27,
+"patient": "VS-SEG-195",
+"alias": "tv",
+"comax": 0.35,
+"comean": 0.3
+},
+{
+"n": 885,
+"d95": 1.3,
+"dmean": 5.86,
+"dmax": 22.66,
+"patient": "VS-SEG-198",
+"alias": "tv",
+"comax": 24.01,
+"comean": 18.64
+},
+{
+"n": 2044,
+"d95": 4.45,
+"dmean": 11.32,
+"dmax": 25.21,
+"patient": "VS-SEG-202",
+"alias": "tv",
+"comax": 2.52,
+"comean": 2.07
+},
+{
+"n": 310,
+"d95": 0.58,
+"dmean": 1.06,
+"dmax": 2.29,
+"patient": "VS-SEG-205",
+"alias": "tv",
+"comax": 0.92,
+"comean": 0.64
+},
+{
+"n": 2503,
+"d95": 0.5,
+"dmean": 0.92,
+"dmax": 1.99,
+"patient": "VS-SEG-207",
+"alias": "tv",
+"comax": 0.7,
+"comean": 0.57
+},
+{
+"n": 3543,
+"d95": 3.02,
+"dmean": 7.8,
+"dmax": 22.4,
+"patient": "VS-SEG-210",
+"alias": "tv",
+"comax": 4.94,
+"comean": 3.66
+},
+{
+"n": 309,
+"d95": 0.23,
+"dmean": 0.41,
+"dmax": 0.88,
+"patient": "VS-SEG-213",
+"alias": "tv",
+"comax": 1.29,
+"comean": 0.92
+},
+{
+"n": 530,
+"d95": 0.29,
+"dmean": 0.45,
+"dmax": 0.82,
+"patient": "VS-SEG-215",
+"alias": "tv",
+"comax": 0.42,
+"comean": 0.31
+},
+{
+"n": 355,
+"d95": 0.37,
+"dmean": 0.67,
+"dmax": 1.59,
+"patient": "VS-SEG-216",
+"alias": "tv",
+"comax": 3.36,
+"comean": 2.42
+},
+{
+"n": 3515,
+"d95": 1.21,
+"dmean": 2.51,
+"dmax": 10.51,
+"patient": "VS-SEG-217",
+"alias": "tv",
+"comax": 1.43,
+"comean": 1.22
+},
+{
+"n": 395,
+"d95": 0.19,
+"dmean": 0.38,
+"dmax": 0.81,
+"patient": "VS-SEG-221",
+"alias": "tv",
+"comax": 1.46,
+"comean": 1.16
+},
+{
+"n": 212,
+"d95": 2.31,
+"dmean": 3.19,
+"dmax": 4.73,
+"patient": "VS-SEG-222",
+"alias": "tv",
+"comax": 3.64,
+"comean": 2.69
+},
+{
+"n": 344,
+"d95": 0.13,
+"dmean": 0.2,
+"dmax": 0.47,
+"patient": "VS-SEG-224",
+"alias": "tv",
+"comax": 0.15,
+"comean": 0.13
+},
+{
+"n": 1267,
+"d95": 0.39,
+"dmean": 0.95,
+"dmax": 2.68,
+"patient": "VS-SEG-226",
+"alias": "tv",
+"comax": 12.41,
+"comean": 8.53
+},
+{
+"n": 186,
+"d95": 0.6,
+"dmean": 1.33,
+"dmax": 7.61,
+"patient": "VS-SEG-229",
+"alias": "tv",
+"comax": 17.33,
+"comean": 11.13
+},
+{
+"n": 189,
+"d95": 4.49,
+"dmean": 14.42,
+"dmax": 27.14,
+"patient": "VS-SEG-230",
+"alias": "tv",
+"comax": 6.09,
+"comean": 3.76
+},
+{
+"n": 728,
+"d95": 0.61,
+"dmean": 1.22,
+"dmax": 3.3,
+"patient": "VS-SEG-232",
+"alias": "tv",
+"comax": 0.96,
+"comean": 0.78
+},
+{
+"n": 4820,
+"d95": 2.87,
+"dmean": 7.11,
+"dmax": 21.07,
+"patient": "VS-SEG-233",
+"alias": "tv",
+"comax": 2.5,
+"comean": 2.23
+},
+{
+"n": 7168,
+"d95": 1.55,
+"dmean": 2.45,
+"dmax": 6.06,
+"patient": "VS-SEG-234",
+"alias": "tv",
+"comax": 1.21,
+"comean": 1.04
+},
+{
+"n": 372,
+"d95": 0.15,
+"dmean": 0.29,
+"dmax": 0.59,
+"patient": "VS-SEG-235",
+"alias": "tv",
+"comax": 0.75,
+"comean": 0.6
+},
+{
+"n": 432,
+"d95": 0.06,
+"dmean": 0.11,
+"dmax": 0.27,
+"patient": "VS-SEG-236",
+"alias": "tv",
+"comax": null,
+"comean": null
+},
+{
+"n": 2769,
+"d95": 0.42,
+"dmean": 0.86,
+"dmax": 2.41,
+"patient": "VS-SEG-241",
+"alias": "tv",
+"comax": 6.33,
+"comean": 3.82
+},
+{
+"n": 482,
+"d95": 2.65,
+"dmean": 6.63,
+"dmax": 20.27,
+"patient": "VS-SEG-243",
+"alias": "tv",
+"comax": 2.5,
+"comean": 1.8
+},
+{
+"n": 3884,
+"d95": 2.48,
+"dmean": 5.93,
+"dmax": 22.26,
+"patient": "VS-SEG-246",
+"alias": "tv",
+"comax": 2.6,
+"comean": 2.09
+}
+]
+}

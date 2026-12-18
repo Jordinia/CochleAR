@@ -1,0 +1,136 @@
+   tumor mask from plastimatch ROI "TV": 25336 vox (6.4 mm3)
+   tumor mask from plastimatch ROI "Vol 2y": 14409 vox (3.6 mm3)
+VS-SEG-038: T1 (120, 512, 512) dmax=27.5Gy ROIs=['*Skull', 'Cochlea', 'TV', 'Vol 2y']
+data/audit/viewer_overlays/VS-SEG-038_overlay.png written
+   tumor mask from plastimatch ROI "TV": 3392 vox (0.6 mm3)
+VS-SEG-023: T1 (160, 512, 512) dmax=23.6Gy ROIs=['*Skull', 'Cochlea', 'TV']
+data/audit/viewer_overlays/VS-SEG-023_overlay.png written
+   tumor mask from plastimatch ROI "TV": 6678 vox (1.7 mm3)
+VS-SEG-091: T1 (120, 512, 512) dmax=27.1Gy ROIs=['*Skull', 'Cochlea', 'TV']
+data/audit/viewer_overlays/VS-SEG-091_overlay.png written
+   tumor mask from plastimatch ROI "TV": 2827 vox (0.7 mm3)
+VS-SEG-243: T1 (120, 512, 512) dmax=23.8Gy ROIs=['*Skull', 'Cochlea', 'TV']
+data/audit/viewer_overlays/VS-SEG-243_overlay.png written
+   tumor mask from plastimatch ROI "AN": 3594 vox (0.9 mm3)
+VS-SEG-201: T1 (120, 512, 512) dmax=25.2Gy ROIs=['*Skull', 'AN', 'cochlea']
+data/audit/viewer_overlays/VS-SEG-201_overlay.png written
+{"patient": "VS-SEG-001", "pre_off": 54.3, "resid_mm": 105.29, "d95": 0.0, "dmean": 0.0, "dmax": 10.7, "co_mean": 0.0, "co_max": 0.0}
+{"patient": "VS-SEG-002", "pre_off": 41.0, "resid_mm": 0.82, "d95": 11.42, "dmean": 16.3, "dmax": 25.5}
+{"patient": "VS-SEG-003", "pre_off": 16.8, "resid_mm": 0.82, "d95": 12.92, "dmean": 17.48, "dmax": 25.7}
+{"patient": "VS-SEG-004", "pre_off": 13.0, "resid_mm": 0.82, "d95": 12.45, "dmean": 16.94, "dmax": 24.7}
+{"patient": "VS-SEG-005", "pre_off": 48.4, "resid_mm": 0.82, "d95": 12.49, "dmean": 17.8, "dmax": 28.8, "co_mean": 3.04, "co_max": 5.18}
+{"patient": "VS-SEG-006", "pre_off": 47.8, "resid_mm": 0.82, "d95": 12.9, "dmean": 17.93, "dmax": 25.4, "co_mean": 2.98, "co_max": 4.88}
+{"patient": "VS-SEG-007", "pre_off": 45.3, "resid_mm": 0.0, "d95": 13.17, "dmean": 17.5, "dmax": 24.2}
+SKIP VS-SEG-008 no tv or dose
+{"patient": "VS-SEG-009", "pre_off": 11.7, "resid_mm": 0.0, "d95": 11.77, "dmean": 15.67, "dmax": 23.7}
+{"patient": "VS-SEG-010", "pre_off": 49.1, "resid_mm": 0.82, "d95": 11.85, "dmean": 15.84, "dmax": 23.2}
+{"patient": "VS-SEG-011", "pre_off": 2.3, "resid_mm": 0.0, "d95": 12.95, "dmean": 17.37, "dmax": 25.1}
+{"patient": "VS-SEG-012", "pre_off": 39.7, "resid_mm": 0.0, "d95": 13.02, "dmean": 18.39, "dmax": 29.5}
+{"patient": "VS-SEG-013", "pre_off": 50.1, "resid_mm": 0.0, "d95": 12.99, "dmean": 17.07, "dmax": 24.2}
+{"patient": "VS-SEG-014", "pre_off": 32.7, "resid_mm": 0.0, "d95": 12.87, "dmean": 18.37, "dmax": 30.0}
+{"patient": "VS-SEG-016", "pre_off": 14.1, "resid_mm": 0.82, "d95": 12.13, "dmean": 18.73, "dmax": 27.7, "co_mean": 2.37, "co_max": 3.34}
+{"patient": "VS-SEG-018", "pre_off": 31.5, "resid_mm": 0.0, "d95": 12.34, "dmean": 15.83, "dmax": 20.3, "co_mean": 1.98, "co_max": 4.3}
+{"patient": "VS-SEG-019", "pre_off": 39.3, "resid_mm": 3.11, "d95": 11.9, "dmean": 17.69, "dmax": 29.0, "co_mean": 3.81, "co_max": 5.45}
+{"patient": "VS-SEG-021", "pre_off": 38.4, "resid_mm": 0.0, "d95": 13.16, "dmean": 17.94, "dmax": 25.7, "co_mean": 4.07, "co_max": 5.56}
+{"patient": "VS-SEG-022", "pre_off": 55.7, "resid_mm": 0.0, "d95": 12.25, "dmean": 16.61, "dmax": 24.6, "co_mean": 2.69, "co_max": 5.87}
+{"patient": "VS-SEG-023", "pre_off": 3.7, "resid_mm": 0.0, "d95": 12.56, "dmean": 16.77, "dmax": 23.6, "co_mean": 2.4, "co_max": 4.18}
+{"patient": "VS-SEG-024", "pre_off": 25.1, "resid_mm": 0.0, "d95": 12.9, "dmean": 17.06, "dmax": 23.5, "co_mean": 4.7, "co_max": 7.51}
+{"patient": "VS-SEG-025", "pre_off": 54.0, "resid_mm": 1.16, "d95": 11.93, "dmean": 17.13, "dmax": 25.3, "co_mean": 2.11, "co_max": 4.69}
+{"patient": "VS-SEG-026", "pre_off": 47.7, "resid_mm": 3.11, "d95": 10.74, "dmean": 18.45, "dmax": 28.9, "co_mean": 2.09, "co_max": 2.85}
+{"patient": "VS-SEG-029", "pre_off": 46.4, "resid_mm": 4.56, "d95": 3.46, "dmean": 12.06, "dmax": 24.7, "co_mean": 10.23, "co_max": 16.08}
+{"patient": "VS-SEG-030", "pre_off": 7.8, "resid_mm": 3.79, "d95": 10.63, "dmean": 15.54, "dmax": 25.8, "co_mean": 3.7, "co_max": 6.01}
+{"patient": "VS-SEG-031", "pre_off": 32.0, "resid_mm": 0.0, "d95": 12.01, "dmean": 17.21, "dmax": 27.4, "co_mean": 2.64, "co_max": 5.02}
+{"patient": "VS-SEG-032", "pre_off": 54.7, "resid_mm": 0.0, "d95": 13.1, "dmean": 18.0, "dmax": 25.8, "co_mean": 3.01, "co_max": 4.02}
+{"patient": "VS-SEG-034", "pre_off": 22.5, "resid_mm": 0.0, "d95": 12.73, "dmean": 17.24, "dmax": 24.9, "co_mean": 3.77, "co_max": 7.13}
+{"patient": "VS-SEG-035", "pre_off": 35.6, "resid_mm": 3.22, "d95": 9.66, "dmean": 17.55, "dmax": 30.3, "co_mean": 2.04, "co_max": 3.25}
+{"patient": "VS-SEG-036", "pre_off": 0.7, "resid_mm": 0.82, "d95": 12.85, "dmean": 17.51, "dmax": 24.6, "co_mean": 3.4, "co_max": 4.81}
+{"patient": "VS-SEG-037", "pre_off": 17.2, "resid_mm": 0.82, "d95": 12.77, "dmean": 18.36, "dmax": 28.7, "co_mean": 2.43, "co_max": 3.68}
+{"patient": "VS-SEG-038", "pre_off": 0.4, "resid_mm": 3.0, "d95": 11.84, "dmean": 17.64, "dmax": 27.5, "co_mean": 3.1, "co_max": 3.93}
+{"patient": "VS-SEG-040", "pre_off": 56.0, "resid_mm": 3.11, "d95": 9.63, "dmean": 16.64, "dmax": 25.1, "co_mean": 3.6, "co_max": 5.68}
+{"patient": "VS-SEG-043", "pre_off": 42.4, "resid_mm": 4.21, "d95": 3.17, "dmean": 11.48, "dmax": 28.2, "co_mean": 2.59, "co_max": 4.64}
+{"patient": "VS-SEG-045", "pre_off": 56.0, "resid_mm": 3.22, "d95": 9.95, "dmean": 16.18, "dmax": 26.1, "co_mean": 4.1, "co_max": 9.3}
+{"patient": "VS-SEG-046", "pre_off": 20.7, "resid_mm": 0.82, "d95": 11.93, "dmean": 17.44, "dmax": 28.5, "co_mean": 3.81, "co_max": 5.98}
+{"patient": "VS-SEG-047", "pre_off": 47.1, "resid_mm": 5.53, "d95": 4.18, "dmean": 12.35, "dmax": 25.1}
+{"patient": "VS-SEG-049", "pre_off": 20.9, "resid_mm": 1.16, "d95": 12.32, "dmean": 17.89, "dmax": 28.0, "co_mean": 3.15, "co_max": 4.99}
+{"patient": "VS-SEG-050", "pre_off": 51.9, "resid_mm": 0.82, "d95": 12.93, "dmean": 19.13, "dmax": 27.2, "co_mean": 6.15, "co_max": 7.91}
+{"patient": "VS-SEG-051", "pre_off": 25.5, "resid_mm": 0.0, "d95": 12.89, "dmean": 16.51, "dmax": 23.3, "co_mean": 2.49, "co_max": 5.17}
+{"patient": "VS-SEG-052", "pre_off": 8.7, "resid_mm": 0.0, "d95": 11.67, "dmean": 17.76, "dmax": 29.3, "co_mean": 2.14, "co_max": 2.83}
+{"patient": "VS-SEG-053", "pre_off": 51.7, "resid_mm": 1.16, "d95": 8.15, "dmean": 15.72, "dmax": 26.1, "co_mean": 5.48, "co_max": 13.12}
+{"patient": "VS-SEG-054", "pre_off": 18.3, "resid_mm": 0.82, "d95": 12.43, "dmean": 16.92, "dmax": 26.9, "co_mean": 2.97, "co_max": 4.97}
+{"patient": "VS-SEG-055", "pre_off": 14.5, "resid_mm": 0.0, "d95": 12.84, "dmean": 17.25, "dmax": 25.4}
+{"patient": "VS-SEG-056", "pre_off": 19.7, "resid_mm": 5.97, "d95": 4.11, "dmean": 12.01, "dmax": 27.0, "co_mean": 5.36, "co_max": 12.98}
+SKIP VS-SEG-063 no tv or dose
+{"patient": "VS-SEG-065", "pre_off": 53.8, "resid_mm": 0.0, "d95": 12.17, "dmean": 18.57, "dmax": 29.1, "co_mean": 2.95, "co_max": 4.91}
+{"patient": "VS-SEG-069", "pre_off": 55.9, "resid_mm": 0.82, "d95": 12.56, "dmean": 17.34, "dmax": 25.8, "co_mean": 2.65, "co_max": 3.95}
+{"patient": "VS-SEG-071", "pre_off": 48.7, "resid_mm": 7.45, "d95": 1.57, "dmean": 9.83, "dmax": 24.4}
+{"patient": "VS-SEG-076", "pre_off": 48.0, "resid_mm": 6.68, "d95": 2.58, "dmean": 10.88, "dmax": 27.1, "co_mean": 5.16, "co_max": 8.71}
+{"patient": "VS-SEG-077", "pre_off": 46.6, "resid_mm": 1.83, "d95": 10.41, "dmean": 15.12, "dmax": 22.8, "co_mean": 1.39, "co_max": 3.98}
+{"patient": "VS-SEG-081", "pre_off": 5.4, "resid_mm": 0.82, "d95": 12.79, "dmean": 19.12, "dmax": 31.7, "co_mean": 3.63, "co_max": 4.74}
+{"patient": "VS-SEG-083", "pre_off": 8.1, "resid_mm": 1.16, "d95": 12.36, "dmean": 17.49, "dmax": 25.8}
+{"patient": "VS-SEG-084", "pre_off": 52.9, "resid_mm": 0.82, "d95": 11.72, "dmean": 16.48, "dmax": 25.2}
+{"patient": "VS-SEG-085", "pre_off": 54.9, "resid_mm": 0.0, "d95": 11.37, "dmean": 15.6, "dmax": 23.4, "co_mean": 2.36, "co_max": 8.32}
+{"patient": "VS-SEG-086", "pre_off": 51.6, "resid_mm": 1.16, "d95": 11.2, "dmean": 15.19, "dmax": 20.2, "co_mean": 2.35, "co_max": 3.48}
+{"patient": "VS-SEG-087", "pre_off": 3.3, "resid_mm": 1.16, "d95": 8.55, "dmean": 17.46, "dmax": 29.3, "co_mean": 1.98, "co_max": 3.55}
+{"patient": "VS-SEG-088", "pre_off": 46.8, "resid_mm": 0.82, "d95": 13.13, "dmean": 17.73, "dmax": 25.6, "co_mean": 2.81, "co_max": 4.14}
+{"patient": "VS-SEG-091", "pre_off": 38.8, "resid_mm": 0.82, "d95": 12.61, "dmean": 17.93, "dmax": 27.1, "co_mean": 2.63, "co_max": 4.61}
+{"patient": "VS-SEG-110", "pre_off": 11.7, "resid_mm": 1.16, "d95": 12.75, "dmean": 18.14, "dmax": 26.7, "co_mean": 2.74, "co_max": 4.19}
+{"patient": "VS-SEG-112", "pre_off": 50.6, "resid_mm": 0.0, "d95": 10.41, "dmean": 14.94, "dmax": 21.6, "co_mean": 2.17, "co_max": 7.24}
+{"patient": "VS-SEG-115", "pre_off": 8.1, "resid_mm": 3.11, "d95": 8.14, "dmean": 16.98, "dmax": 28.6, "co_mean": 1.65, "co_max": 2.33}
+{"patient": "VS-SEG-116", "pre_off": 53.8, "resid_mm": 0.82, "d95": 12.42, "dmean": 18.13, "dmax": 26.8, "co_mean": 2.36, "co_max": 4.27}
+{"patient": "VS-SEG-124", "pre_off": 6.7, "resid_mm": 0.82, "d95": 12.85, "dmean": 18.57, "dmax": 30.1, "co_mean": 2.77, "co_max": 4.66}
+{"patient": "VS-SEG-125", "pre_off": 8.5, "resid_mm": 0.0, "d95": 13.07, "dmean": 16.76, "dmax": 22.0, "co_mean": 2.36, "co_max": 3.63}
+{"patient": "VS-SEG-131", "pre_off": 44.3, "resid_mm": 0.82, "d95": 12.73, "dmean": 18.43, "dmax": 27.3, "co_mean": 3.8, "co_max": 7.14}
+{"patient": "VS-SEG-139", "pre_off": 16.6, "resid_mm": 0.82, "d95": 11.83, "dmean": 18.3, "dmax": 28.0, "co_mean": 2.52, "co_max": 4.74}
+{"patient": "VS-SEG-140", "pre_off": 5.0, "resid_mm": 1.16, "d95": 12.0, "dmean": 16.98, "dmax": 27.0, "co_mean": 2.93, "co_max": 4.03}
+{"patient": "VS-SEG-141", "pre_off": 43.8, "resid_mm": 0.0, "d95": 11.17, "dmean": 16.22, "dmax": 21.8, "co_mean": 1.14, "co_max": 3.83}
+{"patient": "VS-SEG-145", "pre_off": 19.4, "resid_mm": 0.82, "d95": 11.37, "dmean": 16.24, "dmax": 23.0, "co_mean": 2.31, "co_max": 4.2}
+{"patient": "VS-SEG-149", "pre_off": 52.6, "resid_mm": 0.0, "d95": 13.1, "dmean": 19.87, "dmax": 29.1, "co_mean": 3.48, "co_max": 4.4}
+{"patient": "VS-SEG-154", "pre_off": 51.5, "resid_mm": 0.0, "d95": 12.95, "dmean": 18.43, "dmax": 30.3, "co_mean": 2.46, "co_max": 3.85}
+{"patient": "VS-SEG-155", "pre_off": 51.7, "resid_mm": 0.0, "d95": 12.38, "dmean": 17.87, "dmax": 27.2, "co_mean": 4.72, "co_max": 12.71}
+SKIP VS-SEG-159 no tv or dose
+{"patient": "VS-SEG-162", "pre_off": 32.3, "resid_mm": 1.83, "d95": 10.49, "dmean": 17.48, "dmax": 27.3, "co_mean": 2.16, "co_max": 4.13}
+{"patient": "VS-SEG-163", "pre_off": 41.1, "resid_mm": 1.83, "d95": 11.14, "dmean": 16.29, "dmax": 25.9, "co_mean": 1.79, "co_max": 4.54}
+{"patient": "VS-SEG-172", "pre_off": 5.9, "resid_mm": 0.0, "d95": 13.06, "dmean": 17.12, "dmax": 27.2}
+{"patient": "VS-SEG-173", "pre_off": 59.1, "resid_mm": 3.11, "d95": 10.5, "dmean": 17.54, "dmax": 28.5, "co_mean": 4.55, "co_max": 7.19}
+{"patient": "VS-SEG-182", "pre_off": 48.9, "resid_mm": 0.0, "d95": 12.21, "dmean": 18.42, "dmax": 29.8, "co_mean": 1.88, "co_max": 3.78}
+{"patient": "VS-SEG-185", "pre_off": 60.0, "resid_mm": 3.0, "d95": 7.99, "dmean": 17.33, "dmax": 29.9, "co_mean": 2.84, "co_max": 4.98}
+{"patient": "VS-SEG-187", "pre_off": 48.3, "resid_mm": 0.82, "d95": 11.42, "dmean": 16.53, "dmax": 25.1, "co_mean": 3.24, "co_max": 4.4}
+{"patient": "VS-SEG-188", "pre_off": 45.8, "resid_mm": 0.0, "d95": 13.05, "dmean": 17.66, "dmax": 25.6, "co_mean": 2.83, "co_max": 5.17}
+{"patient": "VS-SEG-189", "pre_off": 23.2, "resid_mm": 0.82, "d95": 11.0, "dmean": 16.68, "dmax": 25.3, "co_mean": 3.17, "co_max": 5.06}
+{"patient": "VS-SEG-191", "pre_off": 30.0, "resid_mm": 0.0, "d95": 12.62, "dmean": 18.86, "dmax": 30.0, "co_mean": 1.31, "co_max": 1.71}
+{"patient": "VS-SEG-194", "pre_off": 53.7, "resid_mm": 0.0, "d95": 12.94, "dmean": 19.4, "dmax": 30.3, "co_mean": 2.79, "co_max": 3.39}
+{"patient": "VS-SEG-195", "pre_off": 19.6, "resid_mm": 0.82, "d95": 10.08, "dmean": 14.41, "dmax": 20.3, "co_mean": 2.19, "co_max": 4.5}
+{"patient": "VS-SEG-198", "pre_off": 24.0, "resid_mm": 1.16, "d95": 12.35, "dmean": 18.16, "dmax": 28.1, "co_mean": 4.22, "co_max": 5.73}
+{"patient": "VS-SEG-202", "pre_off": 52.2, "resid_mm": 0.82, "d95": 12.9, "dmean": 17.18, "dmax": 25.0, "co_mean": 3.59, "co_max": 4.86}
+{"patient": "VS-SEG-205", "pre_off": 53.0, "resid_mm": 1.16, "d95": 11.02, "dmean": 16.63, "dmax": 23.8, "co_mean": 1.95, "co_max": 3.41}
+{"patient": "VS-SEG-207", "pre_off": 31.3, "resid_mm": 0.82, "d95": 11.57, "dmean": 17.17, "dmax": 25.6, "co_mean": 3.15, "co_max": 4.66}
+{"patient": "VS-SEG-210", "pre_off": 50.0, "resid_mm": 0.82, "d95": 11.73, "dmean": 17.02, "dmax": 23.9, "co_mean": 2.66, "co_max": 4.68}
+{"patient": "VS-SEG-213", "pre_off": 26.3, "resid_mm": 0.82, "d95": 12.43, "dmean": 17.87, "dmax": 26.8, "co_mean": 2.27, "co_max": 4.21}
+{"patient": "VS-SEG-215", "pre_off": 26.6, "resid_mm": 1.16, "d95": 10.89, "dmean": 15.61, "dmax": 24.7, "co_mean": 2.46, "co_max": 3.36}
+{"patient": "VS-SEG-216", "pre_off": 20.3, "resid_mm": 0.0, "d95": 12.31, "dmean": 16.77, "dmax": 21.6, "co_mean": 2.63, "co_max": 4.03}
+{"patient": "VS-SEG-217", "pre_off": 47.9, "resid_mm": 0.82, "d95": 13.04, "dmean": 17.95, "dmax": 28.0, "co_mean": 2.57, "co_max": 3.24}
+{"patient": "VS-SEG-221", "pre_off": 19.5, "resid_mm": 1.16, "d95": 11.12, "dmean": 16.87, "dmax": 24.8, "co_mean": 3.87, "co_max": 6.44}
+{"patient": "VS-SEG-222", "pre_off": 44.2, "resid_mm": 0.0, "d95": 56.92, "dmean": 81.95, "dmax": 99.7, "co_mean": 20.8, "co_max": 36.01}
+{"patient": "VS-SEG-224", "pre_off": 36.4, "resid_mm": 0.0, "d95": 12.6, "dmean": 17.31, "dmax": 23.6, "co_mean": 2.53, "co_max": 4.38}
+{"patient": "VS-SEG-226", "pre_off": 9.7, "resid_mm": 0.82, "d95": 12.98, "dmean": 17.46, "dmax": 24.6, "co_mean": 1.61, "co_max": 2.14}
+{"patient": "VS-SEG-229", "pre_off": 25.2, "resid_mm": 0.0, "d95": 12.57, "dmean": 16.84, "dmax": 25.1, "co_mean": 3.13, "co_max": 6.31}
+{"patient": "VS-SEG-230", "pre_off": 20.1, "resid_mm": 0.82, "d95": 12.09, "dmean": 17.39, "dmax": 26.6, "co_mean": 4.59, "co_max": 9.08}
+{"patient": "VS-SEG-232", "pre_off": 59.3, "resid_mm": 1.16, "d95": 12.23, "dmean": 18.03, "dmax": 29.1, "co_mean": 2.74, "co_max": 3.98}
+{"patient": "VS-SEG-233", "pre_off": 50.7, "resid_mm": 1.16, "d95": 11.81, "dmean": 15.9, "dmax": 25.8, "co_mean": 3.15, "co_max": 4.3}
+{"patient": "VS-SEG-234", "pre_off": 46.4, "resid_mm": 1.16, "d95": 11.97, "dmean": 17.33, "dmax": 28.7, "co_mean": 3.25, "co_max": 4.1}
+{"patient": "VS-SEG-235", "pre_off": 19.7, "resid_mm": 1.64, "d95": 8.76, "dmean": 15.59, "dmax": 23.1, "co_mean": 2.51, "co_max": 3.91}
+{"patient": "VS-SEG-236", "pre_off": 36.7, "resid_mm": 0.82, "d95": 12.29, "dmean": 17.36, "dmax": 25.7}
+{"patient": "VS-SEG-241", "pre_off": 29.0, "resid_mm": 0.82, "d95": 11.65, "dmean": 15.39, "dmax": 22.4, "co_mean": 2.57, "co_max": 4.22}
+{"patient": "VS-SEG-243", "pre_off": 64.5, "resid_mm": 0.82, "d95": 12.62, "dmean": 16.91, "dmax": 23.8, "co_mean": 2.64, "co_max": 4.74}
+{"patient": "VS-SEG-246", "pre_off": 57.5, "resid_mm": 3.0, "d95": 10.34, "dmean": 16.69, "dmax": 26.8, "co_mean": 3.19, "co_max": 4.97}
+
+== centroid-aligned DVH (verified residual) n=106 ==
+pre_off: n=106 med=39.05 mean=34.62 min=0.40 max=64.50
+resid_mm: n=106 med=0.82 mean=2.15 min=0.00 max=105.29
+d95: n=106 med=12.19 mean=11.71 min=0.00 max=56.92
+dmean: n=106 med=17.24 mean=17.35 min=0.00 max=81.95
+co_mean: n=89 med=2.74 mean=3.20 min=0.00 max=20.80
+co_max: n=89 med=4.64 mean=5.49 min=0.00 max=36.01
+frac D95>=10: 0.858
+Shin 2026:      D95 med 12.89 (8.43-13.86) | cochlea mean med 2.83 (1.11-6.78)
+EXIT:0

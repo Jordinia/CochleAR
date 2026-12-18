@@ -1,0 +1,4619 @@
+{
+ "VS-SEG-001": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-002": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "12"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "12"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-003": {
+  "drs": [
+   {
+    "desc": "A:AN",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-004": {
+  "drs": [
+   {
+    "desc": "A:tv",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-005": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-006": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-007": {
+  "drs": [
+   {
+    "desc": "A:tv",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-008": {
+  "drs": [
+   {
+    "desc": "A:tumour",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "12"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "12"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-009": {
+  "drs": [
+   {
+    "desc": "A:tv",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "12"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "12"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-010": {
+  "drs": [
+   {
+    "desc": "A:tv",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "12"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "12"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-011": {
+  "drs": [
+   {
+    "desc": "A:tv",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-012": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-013": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-014": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-015": {
+  "drs": [
+   {
+    "desc": "A:AN",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-016": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-017": {
+  "drs": [
+   {
+    "desc": "A:an",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-018": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-019": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-020": {
+  "drs": [
+   {
+    "desc": "A:Rt AN",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-021": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-022": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-023": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-024": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-025": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-026": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-027": {
+  "drs": [
+   {
+    "desc": "A:AN",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-028": {
+  "drs": [
+   {
+    "desc": "A:AN",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-029": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-030": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "12"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "12"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-031": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-032": {
+  "drs": [
+   {
+    "desc": "A:AN",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-033": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-034": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-035": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-036": {
+  "drs": [
+   {
+    "desc": "A:AN",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-037": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-038": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-040": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-041": {
+  "drs": [
+   {
+    "desc": "A:AN",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-042": {
+  "drs": [
+   {
+    "desc": "A:AN",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-043": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-044": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-045": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-046": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-047": {
+  "drs": [
+   {
+    "desc": "A:AN",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-048": {
+  "drs": [
+   {
+    "desc": "A:AN",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-049": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-050": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-051": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-052": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-053": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-054": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-055": {
+  "drs": [
+   {
+    "desc": "A:AN",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-056": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-057": {
+  "drs": [
+   {
+    "desc": "A:AN",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-058": {
+  "drs": [
+   {
+    "desc": "A:AN",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-059": {
+  "drs": [
+   {
+    "desc": "A:AN",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-060": {
+  "drs": [
+   {
+    "desc": "A:AN",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-061": {
+  "drs": [
+   {
+    "desc": "A:AN",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-062": {
+  "drs": [
+   {
+    "desc": "A:AN",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-063": {
+  "drs": [
+   {
+    "desc": "A:Men",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-064": {
+  "drs": [
+   {
+    "desc": "A:AN",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-065": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-066": {
+  "drs": [
+   {
+    "desc": "A:AN",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-067": {
+  "drs": [
+   {
+    "desc": "A:AN",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-068": {
+  "drs": [
+   {
+    "desc": "A:AN",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-069": {
+  "drs": [
+   {
+    "desc": "A:AN",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-070": {
+  "drs": [
+   {
+    "desc": "A:AN",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-071": {
+  "drs": [
+   {
+    "desc": "A:AN",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-072": {
+  "drs": [
+   {
+    "desc": "A:AN",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-073": {
+  "drs": [
+   {
+    "desc": "A:Men",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "15"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "15"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-074": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-075": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-076": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "12"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "12"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-077": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-078": {
+  "drs": [
+   {
+    "desc": "A:AN",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-079": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-080": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-081": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-082": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-083": {
+  "drs": [
+   {
+    "desc": "A:AN",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-084": {
+  "drs": [
+   {
+    "desc": "A:AN",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-085": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "12"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "12"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-086": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "12"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "12"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-087": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-088": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-089": {
+  "drs": [
+   {
+    "desc": "A:AN",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-090": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-091": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-092": {
+  "drs": [
+   {
+    "desc": "A:AN",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-093": {
+  "drs": [
+   {
+    "desc": "A:AN",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-094": {
+  "drs": [
+   {
+    "desc": "A:AN",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-095": {
+  "drs": [
+   {
+    "desc": "A:AN",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-096": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-098": {
+  "drs": [
+   {
+    "desc": "A:AN",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-099": {
+  "drs": [
+   {
+    "desc": "A:AN",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-100": {
+  "drs": [
+   {
+    "desc": "A:AN",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-101": {
+  "drs": [
+   {
+    "desc": "A:AN",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-102": {
+  "drs": [
+   {
+    "desc": "A:AN",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-103": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-104": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-105": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-106": {
+  "drs": [
+   {
+    "desc": "A:AN",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-107": {
+  "drs": [
+   {
+    "desc": "A:AN",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-108": {
+  "drs": [
+   {
+    "desc": "A:AN",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-109": {
+  "drs": [
+   {
+    "desc": "A:AN",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-110": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-111": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-112": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "12"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "12"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-113": {
+  "drs": [
+   {
+    "desc": "A:AN",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-114": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-115": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-116": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-117": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-118": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-119": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-120": {
+  "drs": [
+   {
+    "desc": "A:AN",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-121": {
+  "drs": [
+   {
+    "desc": "A:AN",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-122": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-123": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-124": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-125": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-126": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-127": {
+  "drs": [
+   {
+    "desc": "A:AN",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-128": {
+  "drs": [
+   {
+    "desc": "A:AN",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-129": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-131": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-132": {
+  "drs": [
+   {
+    "desc": "A:AN",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-133": {
+  "drs": [
+   {
+    "desc": "A:AN",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-134": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-135": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-136": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-137": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-138": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-139": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-140": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "12"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "12"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-141": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-142": {
+  "drs": [
+   {
+    "desc": "A:AN",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-143": {
+  "drs": [
+   {
+    "desc": "A:AN",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-144": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-145": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "12"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "12"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-146": {
+  "drs": [
+   {
+    "desc": "A:AN",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-147": {
+  "drs": [
+   {
+    "desc": "A:AN",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-148": {
+  "drs": [
+   {
+    "desc": "A:AN",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-149": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-150": {
+  "drs": [
+   {
+    "desc": "A:AN",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-151": {
+  "drs": [
+   {
+    "desc": "A:AN",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-152": {
+  "drs": [
+   {
+    "desc": "A:AN",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-153": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-154": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-155": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-156": {
+  "drs": [
+   {
+    "desc": "A:AN",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-157": {
+  "drs": [
+   {
+    "desc": "A:AN",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-158": {
+  "drs": [
+   {
+    "desc": "A:AN",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-159": {
+  "drs": [
+   {
+    "desc": "A:TvT1",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-161": {
+  "drs": [
+   {
+    "desc": "A:AN",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-162": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-163": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-164": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-165": {
+  "drs": [
+   {
+    "desc": "A:AN",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-166": {
+  "drs": [
+   {
+    "desc": "A:AN",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-167": {
+  "drs": [
+   {
+    "desc": "A:AN",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-169": {
+  "drs": [
+   {
+    "desc": "A:AN",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-170": {
+  "drs": [
+   {
+    "desc": "A:AN",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-171": {
+  "drs": [
+   {
+    "desc": "A:AN",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-172": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-173": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-174": {
+  "drs": [
+   {
+    "desc": "A:AN",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   },
+   {
+    "desc": "B:Men",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "15"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   },
+   {
+    "num": "",
+    "rx": "15"
+   },
+   {
+    "num": "",
+    "rx": "15"
+   },
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   "",
+   ""
+  ]
+ },
+ "VS-SEG-175": {
+  "drs": [
+   {
+    "desc": "A:AN",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-176": {
+  "drs": [
+   {
+    "desc": "A:AN",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-177": {
+  "drs": [
+   {
+    "desc": "A:VS R K3 GR1",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "12"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "12"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-178": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-179": {
+  "drs": [
+   {
+    "desc": "A:AN",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-180": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-181": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-182": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-183": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-184": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-185": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-186": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-187": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "12"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "12"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-188": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-189": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "12"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "12"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-190": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-191": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-192": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "12"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "12"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-193": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-194": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-195": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "12"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "12"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-196": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-197": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-198": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-199": {
+  "drs": [
+   {
+    "desc": "A:AN",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-200": {
+  "drs": [
+   {
+    "desc": "A:AN",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-201": {
+  "drs": [
+   {
+    "desc": "A:AN",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-202": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-203": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-204": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-205": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-206": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "12"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "12"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-207": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "12"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "12"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-209": {
+  "drs": [
+   {
+    "desc": "A:AN",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-210": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "12"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "12"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-211": {
+  "drs": [
+   {
+    "desc": "A:AN",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-212": {
+  "drs": [
+   {
+    "desc": "A:AN",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "12"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "12"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-213": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-214": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-215": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "12"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "12"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-216": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-217": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-218": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-220": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "11"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "11"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-221": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-222": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "100"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "100"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-223": {
+  "drs": [
+   {
+    "desc": "A:AN",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-224": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-225": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-226": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-228": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-229": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-230": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-231": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-232": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-233": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "12"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "12"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-234": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "12"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "12"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-235": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-236": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-237": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-238": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "12"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "12"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-239": {
+  "drs": [
+   {
+    "desc": "A:AN",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-240": {
+  "drs": [
+   {
+    "desc": "A:AN",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-241": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "12"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "12"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-242": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-243": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-244": {
+  "drs": [
+   {
+    "desc": "A:AN",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-245": {
+  "drs": [
+   {
+    "desc": "A:vs",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "12"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "12"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-246": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "12"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "12"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-247": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "12"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "12"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-248": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-249": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "13"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "13"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ },
+ "VS-SEG-250": {
+  "drs": [
+   {
+    "desc": "A:TV",
+    "type": "TARGET",
+    "struct": "SITE",
+    "rx": "12"
+   }
+  ],
+  "fgs": [
+   {
+    "num": "",
+    "rx": "12"
+   }
+  ],
+  "nfrac": [
+   ""
+  ]
+ }
+}

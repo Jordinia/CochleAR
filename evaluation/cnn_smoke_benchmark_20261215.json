@@ -1,0 +1,70 @@
+[
+  {
+    "device": "NVIDIA GeForce RTX 3060",
+    "crop": "64^3",
+    "batch_size": 4,
+    "in_channels": 4,
+    "widths": [
+      24,
+      48,
+      96,
+      192
+    ],
+    "params_M": 2.041,
+    "ms_per_step": 42.4,
+    "peak_vram_mb": 501.2,
+    "est_80ep_1fold_min": 1.58,
+    "est_80ep_5fold_min": 7.92
+  },
+  {
+    "device": "NVIDIA GeForce RTX 3060",
+    "crop": "64^3",
+    "batch_size": 4,
+    "in_channels": 6,
+    "widths": [
+      24,
+      48,
+      96,
+      192
+    ],
+    "params_M": 2.043,
+    "ms_per_step": 42.9,
+    "peak_vram_mb": 516.8,
+    "est_80ep_1fold_min": 1.6,
+    "est_80ep_5fold_min": 8.02
+  },
+  {
+    "device": "NVIDIA GeForce RTX 3060",
+    "crop": "96^3",
+    "batch_size": 4,
+    "in_channels": 6,
+    "widths": [
+      24,
+      48,
+      96,
+      192
+    ],
+    "params_M": 2.043,
+    "ms_per_step": 140.2,
+    "peak_vram_mb": 1619.7,
+    "est_80ep_1fold_min": 5.23,
+    "est_80ep_5fold_min": 26.17
+  },
+  {
+    "device": "NVIDIA GeForce RTX 3060",
+    "crop": "64^3",
+    "batch_size": 4,
+    "in_channels": 6,
+    "widths": [
+      32,
+      64,
+      128,
+      256
+    ],
+    "params_M": 3.612,
+    "ms_per_step": 50.2,
+    "peak_vram_mb": 674.5,
+    "est_80ep_1fold_min": 1.87,
+    "est_80ep_5fold_min": 9.37
+  }
+]

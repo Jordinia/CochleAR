@@ -1,0 +1,3 @@
+{('rtdose', ('UNRESOLVED',)): 484, ('rtplan', ('UNRESOLVED',)): 484, ('rtstruct', ('t2',)): 242, ('rtstruct', ('t1',)): 242}
+unresolved: {'RTDOSE': 484, 'RTPLAN': 484}
+MAP_EXIT:0

@@ -1,0 +1,7 @@
+patients whose ONLY tumour-ish ROI is a vol* variant: [('VS-SEG-063', ['vol 2y'])]
+cochlea naming census:
+   ('cochlea',) 145
+   ('modiolus',) 2
+   ('cochlea_c', 'cochlea_d') 1
+SEM_EXIT:0
+PMP_EXIT:0

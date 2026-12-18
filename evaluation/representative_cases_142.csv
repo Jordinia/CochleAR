@@ -1,0 +1,10 @@
+case_group,patient,fold,min_dist_mm,tv_vol_cc,cochlea_vol_cc,rx_gy,laterality,t2_family,co_dmean_gy,pred_B2_Wang2020_OVH50,pred_G2_ElasticNet_Geom,pred_CNN_D1_1mm_geom_ens,pred_CNN_D2_1mm_mri_geom_ens,pred_CNN_E1_1mm_med3d_frozen_s42,pred_CNN_H1_1mm_geom_hybrid_s42
+accurate_near,VS-SEG-065,3,1.565,0.4,0.044,13.0,Right,CISS,2.899,3.408,3.12,3.151,2.766,2.875,2.844
+accurate_near,VS-SEG-094,3,0.201,0.652,0.073,13.0,Left,CISS,3.054,3.993,4.292,3.0,3.036,3.0,4.076
+median_gap,VS-SEG-006,0,2.071,3.38,0.034,13.0,Right,CISS,3.097,2.981,3.587,3.583,3.245,3.344,3.621
+accurate_gt4gy,VS-SEG-131,3,0.773,1.412,0.053,13.0,Right,TSE,4.058,3.647,4.273,3.995,2.901,3.609,4.069
+accurate_gt4gy,VS-SEG-040,4,1.018,1.812,0.029,13.0,Right,CISS,4.64,4.01,4.109,4.292,4.177,4.188,4.355
+largest_underpred,VS-SEG-050,1,1.784,4.394,0.042,13.0,Right,CISS,6.404,2.972,3.855,3.432,4.438,3.672,3.922
+largest_underpred,VS-SEG-012,1,0.958,1.538,0.022,13.0,Right,CISS,6.664,3.898,3.96,3.75,4.323,4.125,4.247
+largest_overpred,VS-SEG-030,2,0.75,7.752,0.042,12.0,Left,CISS,3.374,4.001,5.183,6.99,5.802,6.656,5.035
+largest_overpred,VS-SEG-107,2,0.731,3.556,0.063,13.0,Right,TSE,2.645,3.402,3.871,4.026,3.818,3.953,3.705

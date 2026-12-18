@@ -1,0 +1,49 @@
+feature_name,category,role,mathematical_definition,units,implementation,inputs_required,spacing_sensitivity,redundancy_group,recommended_compact_set
+rx_gy,prescription,model_input,"TargetPrescriptionDose (300A,0026) from RTPLAN DoseReferenceSequence",Gy,pydicom RTPLAN header read,RTPLAN,none,rx,Yes
+min_dist_mm,basic_geometry,model_input,"min_{p in TV_poly, q in Coch_poly} ||p - q||_2",mm,scipy.spatial.cKDTree on RTSTRUCT LPS polygon vertices,TV+Cochlea contours,low (polygon vertices in mm),proximity_min,Yes
+min_dist_dense_mm,basic_geometry,audit_feature,"min_{p in TV_0.25mm, q in Coch_0.25mm} ||p - q||_2",mm,cKDTree on 0.25 mm perimeter-interpolated planar contours,TV+Cochlea contours,none along perimeter; 1.5 mm Z-step,proximity_min,No (r>0.99 with min_dist_mm)
+log_min_dist_mm,basic_geometry,model_input,"ln(1 + max(min_dist_mm, 0))",log(1+mm),Derived nonlinear transform capturing exponential dose gradient compression,min_dist_mm,low,proximity_min,Yes
+centroid_dist_mm,basic_geometry,exploratory_feature,"||mean(Cochlea_vox_LPS) - mean(TV_vox_LPS)||_2",mm,Euclidean norm between voxel centroids in T1 LPS mm,TV+Cochlea masks,low,proximity_center,No (captures TV size + gap)
+tv_vol_cc,basic_geometry,exploratory_feature,"N_TV * dx * dy * dz / 1000",cm^3,Voxel count on T1 grid multiplied by physical voxel volume,TV mask,moderate for tiny targets at 1.5 mm slice,size,No (use log_tv_vol_cc)
+log_tv_vol_cc,basic_geometry,model_input,"ln(1 + tv_vol_cc)",log(1+cm^3),Log transform reducing right-skewness of tumor volume (0.04 to 10.78 cm^3),TV mask,moderate,size,Yes
+cochlea_vol_cc,basic_geometry,model_input,"N_Coch * dx * dy * dz / 1000",cm^3,Voxel count on T1 grid multiplied by physical voxel volume,Cochlea mask,high (1.5 mm slice affects ~40 voxels),cochlea_size,Yes
+tv_surf_face_mm2,basic_geometry,exploratory_feature,"Sum of 6-neighbor physical face areas on T1 grid",mm^2,Finite differences along z y x axes multiplied by face areas,TV mask,high (voxel staircase vs mesh),size,No
+tv_bbox_dx_mm,basic_geometry,exploratory_feature,"max(x_TV) - min(x_TV) in LPS",mm,Span of TV contour vertices along X,TV contours,low,size,No
+tv_bbox_dy_mm,basic_geometry,exploratory_feature,"max(y_TV) - min(y_TV) in LPS",mm,Span of TV contour vertices along Y,TV contours,low,size,No
+tv_bbox_dz_mm,basic_geometry,exploratory_feature,"max(z_TV) - min(z_TV) in LPS",mm,Span of TV contour vertices along Z,TV contours,1.5 mm Z quantization,size,No
+tv_max_diam_mm,basic_geometry,exploratory_feature,"sqrt(dx^2 + dy^2 + dz^2) bounding-box diagonal",mm,L2 norm of bounding-box spans,TV contours,low,size,No
+tv_equiv_diam_mm,basic_geometry,exploratory_feature,"(6 * TV_vol_mm3 / pi)^(1/3)",mm,Equivalent sphere diameter from tv_vol_cc,TV mask,low,size,No (collinear with log_tv_vol_cc)
+tv_elongation,shape_geometry,model_input,"sqrt(lambda_2 / lambda_1) from 3D LPS covariance eigenvalues lambda_1 >= lambda_2 >= lambda_3",ratio [0-1],Eigenvalues of TV voxel LPS covariance matrix,TV mask,moderate at very small TV,shape,Yes
+tv_flatness,shape_geometry,exploratory_feature,"sqrt(lambda_3 / lambda_1) from 3D LPS covariance eigenvalues",ratio [0-1],Eigenvalues of TV voxel LPS covariance matrix,TV mask,moderate for 1-2 slice tumors,shape,No
+anat_overlap_vox,basic_geometry,exploratory_feature,"|TV_mask intersect Cochlea_mask|",voxels,Logical AND voxel count on T1 grid,TV+Cochlea masks,high if near 0 mm,overlap,No (always 0 here; use ovh_1mm)
+laterality_R,basic_geometry,exploratory_feature,"1 if TV centroid LPS X < 0 (Right) else 0 (Left)",binary,LPS X sign of tumor centroid,TV mask,none,laterality,No (mirror symmetry)
+dth_min_mm,dth,exploratory_feature,"min_{q in Coch_vox} dist(q, TV_dense_surface)",mm,cKDTree query from cochlea voxel centers to 0.25 mm TV surface,TV+Cochlea,low,proximity_min,No (redundant with min_dist_mm)
+dth_p10_mm,dth,model_input,"10th percentile of dist(cochlea voxels, TV surface)",mm,Quantile over cochlea voxels,TV+Cochlea,low,dth_near,Yes (and used in B1)
+dth_p25_mm,dth,b1_integration,"25th percentile of dist(cochlea voxels, TV surface)",mm,Quantile over cochlea voxels,TV+Cochlea,low,dth_mid,B1 integration
+dth_p50_mm,dth,b1_integration,"50th percentile (median) of dist(cochlea voxels, TV surface)",mm,Quantile over cochlea voxels,TV+Cochlea,low,dth_mid,B1 integration
+dth_mean_mm,dth,model_input,"mean_{q in Coch_vox} dist(q, TV_dense_surface)",mm,Mean over cochlea voxels,TV+Cochlea,low,dth_mid,Yes
+dth_p75_mm,dth,b1_integration,"75th percentile of dist(cochlea voxels, TV surface)",mm,Quantile over cochlea voxels,TV+Cochlea,low,dth_far,B1 integration
+dth_p90_mm,dth,model_input,"90th percentile of dist(cochlea voxels, TV surface)",mm,Quantile over cochlea voxels,TV+Cochlea,low,dth_far,Yes (and used in B1)
+dth_std_mm,dth,model_input,"SD of dist(cochlea voxels, TV surface)",mm,Standard deviation over cochlea voxels,TV+Cochlea,low-moderate,dth_spread,Yes
+ovh_1mm,ovh,model_input,"Fraction of cochlea voxels with dist(q, TV_surface) <= 1 mm",fraction [0-1],Thresholded cumulative DTH at r = 1 mm,TV+Cochlea,moderate (voxel edge effects),ovh,Yes
+ovh_2mm,ovh,model_input,"Fraction of cochlea voxels with dist(q, TV_surface) <= 2 mm",fraction [0-1],Thresholded cumulative DTH at r = 2 mm,TV+Cochlea,low-moderate,ovh,Yes
+ovh_3mm,ovh,model_input,"Fraction of cochlea voxels with dist(q, TV_surface) <= 3 mm",fraction [0-1],Thresholded cumulative DTH at r = 3 mm,TV+Cochlea,low-moderate,ovh,Yes
+ovh_4mm,ovh,exploratory_feature,"Fraction of cochlea voxels with dist(q, TV_surface) <= 4 mm",fraction [0-1],Thresholded cumulative DTH at r = 4 mm,TV+Cochlea,low,ovh,No
+ovh_5mm,ovh,model_input,"Fraction of cochlea voxels with dist(q, TV_surface) <= 5 mm",fraction [0-1],Thresholded cumulative DTH at r = 5 mm,TV+Cochlea,low,ovh,Yes
+ovh_7mm,ovh,exploratory_feature,"Fraction of cochlea voxels with dist(q, TV_surface) <= 7 mm",fraction [0-1],Thresholded cumulative DTH at r = 7 mm,TV+Cochlea,low,ovh,No
+ovh_10mm,ovh,exploratory_feature,"Fraction of cochlea voxels with dist(q, TV_surface) <= 10 mm",fraction [0-1],Thresholded cumulative DTH at r = 10 mm,TV+Cochlea,low,ovh,No
+ovh_auc_10mm,ovh,model_input,"mean(1 - clip(d_coch_to_tv, 0, 10) / 10) normalized AUC of OVH over [0,10] mm",score [0-1],Closed-form exact integral of empirical OVH curve on [0-10] mm,TV+Cochlea,low,ovh,Yes
+rel_ml_mm,directional,model_input,"(C_coch_X - C_TV_X) * (+1 if Left else -1); positive = cochlea lateral to TV",mm,Laterality-standardized medial-lateral displacement,TV+Cochlea,low,direction,Yes
+rel_ap_mm,directional,model_input,"C_coch_Y - C_TV_Y in LPS; positive = cochlea posterior to TV",mm,Anterior-posterior displacement,TV+Cochlea,low,direction,Yes
+rel_si_mm,directional,model_input,"C_coch_Z - C_TV_Z in LPS; positive = cochlea superior to TV",mm,Superior-inferior displacement,TV+Cochlea,1.5 mm Z-step,direction,Yes
+tv_extent_toward_coch_mm,directional,model_input,"max_{v in TV} (v - C_TV) . u_{TV->Coch}",mm,Maximum projection of TV voxels along TV-to-Cochlea unit vector,TV+Cochlea,low,direction_extent,Yes
+inv_ovh_5mm,directional,exploratory_feature,"Fraction of tumor voxels within 5 mm of cochlea surface",fraction [0-1],cKDTree query from TV voxels to cochlea surface,TV+Cochlea,low,inv_ovh,No (collinear with size+gap)
+is_ciss,mri_protocol,mri_ablation,"1 if T2 SequenceName/Desc is CISS else 0 (TSE)",binary,DICOM MR header,T2 DICOM,none,protocol,M6 MRI ablation
+is_3T,mri_protocol,mri_ablation,"1 if MagneticFieldStrength > 2.0 T else 0 (1.5 T)",binary,DICOM MR header,T1 DICOM,none,protocol,M6 MRI ablation
+t1_slice_mm,mri_protocol,mri_ablation,"SliceThickness of planning T1 MRI (1.0 or 1.5 mm)",mm,DICOM MR header,T1 DICOM,none,protocol,M6 MRI ablation
+t1_tv_zmean,mri_intensity,mri_ablation,"Mean per-volume foreground z-scored ceT1 intensity inside TV",z-score,T1 z-norm inside >p20 foreground,T1+TV,moderate (contrast variance),mri_t1,M6 MRI ablation
+t2_co_zmean,mri_intensity,mri_ablation,"Mean per-volume foreground z-scored T2 intensity inside cochlea",z-score,Registered T2 z-norm inside >p20 foreground,T2+Cochlea,moderate (CISS vs TSE),mri_t2,M6 MRI ablation
+eval_only_n_shots,completed_plan,evaluation_only,"Number of Gamma Knife shots in RTPLAN BeamSequence",count,pydicom RTPLAN,RTPLAN,none,post_plan,NEVER INPUT
+eval_only_tv_cov_pct,completed_plan,evaluation_only,"Fraction of TV voxels receiving >= Rx (%)",percent,RTDOSE vs TV mask,RTDOSE+TV,moderate,post_plan,NEVER INPUT
+eval_only_gp_pci,completed_plan,evaluation_only,"Elekta GammaPlan private tag (0009,1024) Paddick CI",ratio,pydicom RTPLAN,RTPLAN,none,post_plan,NEVER INPUT
+eval_only_gp_gi,completed_plan,evaluation_only,"Elekta GammaPlan private tag (0009,1025) Gradient Index",ratio,pydicom RTPLAN,RTPLAN,none,post_plan,NEVER INPUT

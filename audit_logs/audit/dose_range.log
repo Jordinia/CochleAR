@@ -1,0 +1,7 @@
+files: 484
+dmax Gy: min 10.7 p05 22.7 med 25.8 p95 30.3 max 101.1
+per-patient counts: {2: 242}
+intra-patient dmax abs diff between the two RTDOSE grids: max 16.9837 Gy (n=242)
+grid shapes top: {(160, 228, 186): 1, (160, 227, 185): 1, (193, 196, 157): 2, (176, 180, 162): 2, (186, 188, 161): 1}
+grid spacings top: {(1.0, 1.0, -2.0): 484}
+DOSE_AUDIT_EXIT:0

@@ -1,0 +1,16 @@
+alias counts: Counter({'tv': 97, 'an': 44, 'none': 3, 'vol 2y': 1})
+
+== A native (n=142) ==
+d95     n=142 mean   1.52 med   0.26 range   0.00- 10.32   (Shin: 12.67/12.89/8.43-13.86)
+dmean   n=142 mean   3.68 med   0.42 range   0.01- 17.36   (Shin: 11.29/11.51/6.04-12.98)
+comax   n=141 mean   4.78 med   0.28 range   0.01- 26.08   (Shin: 5.12/4.38/1.72-12.74)
+comean  n=141 mean   3.34 med   0.22 range   0.01- 22.81   (Shin: 3.10/2.83/1.11-6.78)
+frac D95>=10: 0.01
+
+== B shifted (n=107) ==
+d95     n=107 mean   1.36 med   0.70 range   0.02- 10.32   (Shin: 12.67/12.89/8.43-13.86)
+dmean   n=107 mean   3.22 med   1.41 range   0.02- 17.36   (Shin: 11.29/11.51/6.04-12.98)
+comax   n=106 mean   5.33 med   1.68 range   0.04- 27.54   (Shin: 5.12/4.38/1.72-12.74)
+comean  n=106 mean   3.79 med   1.27 range   0.03- 19.42   (Shin: 3.10/2.83/1.11-6.78)
+frac D95>=10: 0.01
+EXIT:0

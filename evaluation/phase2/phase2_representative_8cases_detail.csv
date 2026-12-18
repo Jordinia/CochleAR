@@ -1,0 +1,9 @@
+patient,reason,laterality,t2_family,rx_gy,min_dist_mm,dth_p10_mm,dth_p50_mm,dth_p90_mm,tv_vol_cc,cochlea_vol_cc,y_t1grid,y_t2grid,y_sub025,co_dmax_gy,pred_Wang2020,pred_ENet,pred_D1_ens3,pred_H1_s42,eval_n_shots,eval_bot_min,eval_tv_cov_pct,eval_gp_pci,eval_gp_gi,eval_gp_idl_pct
+VS-SEG-094,CNN accurate vs ENet overpred,Left,CISS,13.0,0.201,1.48,2.38,3.37,0.652,0.0727,3.054,3.146,3.098,7.5,3.993,4.292,3.0,4.076,5,37.21,92.0,0.702,2.848,52.0
+VS-SEG-065,Successful near-cochlea case,Right,CISS,13.0,1.565,2.33,3.2,4.19,0.4,0.0437,2.899,2.946,2.884,4.91,3.408,3.12,3.151,2.844,2,32.46,90.7,0.827,2.784,42.0
+VS-SEG-006,Representative median-gap case,Right,CISS,13.0,2.071,2.86,4.14,5.35,3.38,0.0343,3.097,2.902,3.115,4.88,2.981,3.587,3.583,3.621,14,30.87,95.7,0.918,2.557,51.0
+VS-SEG-131,"Target-def >4 Gy flip (T1>4, T2<4)",Right,TSE,13.0,0.773,1.52,2.79,4.63,1.412,0.0527,4.058,3.855,4.145,7.96,3.647,4.273,3.995,4.069,11,54.45,94.3,0.879,2.569,45.0
+VS-SEG-050,All models underpredict,Right,CISS,13.0,1.784,2.64,4.27,5.58,4.394,0.0419,6.404,6.505,6.352,8.52,2.972,3.855,3.432,3.922,14,38.14,96.0,0.919,2.571,47.0
+VS-SEG-012,High-dose underprediction,Right,CISS,13.0,0.958,1.62,2.35,3.14,1.538,0.0217,6.664,6.877,6.566,9.4,3.898,3.96,3.75,4.247,14,31.6,94.6,0.911,2.521,43.0
+VS-SEG-030,Severe neural overprediction,Left,CISS,12.0,0.75,1.55,2.2,3.1,7.752,0.0416,3.374,3.366,3.348,5.2,4.001,5.183,6.99,5.035,18,42.6,95.3,0.898,2.768,46.0
+VS-SEG-128,Largest T1/T2 target discrepancy,Right,TSE,13.0,0.032,0.79,1.6,2.18,0.488,0.0419,6.926,5.776,6.84,13.83,4.687,4.067,4.344,4.707,8,47.42,93.1,0.686,3.058,52.0

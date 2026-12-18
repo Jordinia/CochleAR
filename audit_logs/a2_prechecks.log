@@ -1,0 +1,155 @@
+   tumor mask from plastimatch ROI "TV": 25336 vox (6.4 mm3)
+   tumor mask from plastimatch ROI "Vol 2y": 14409 vox (3.6 mm3)
+VS-SEG-038: T1 (120, 512, 512) dmax=27.5Gy ROIs=['*Skull', 'Cochlea', 'TV', 'Vol 2y']
+data/audit/viewer_overlays/VS-SEG-038_overlay.png written
+   tumor mask from plastimatch ROI "TV": 3392 vox (0.6 mm3)
+VS-SEG-023: T1 (160, 512, 512) dmax=23.6Gy ROIs=['*Skull', 'Cochlea', 'TV']
+data/audit/viewer_overlays/VS-SEG-023_overlay.png written
+   tumor mask from plastimatch ROI "TV": 6678 vox (1.7 mm3)
+VS-SEG-091: T1 (120, 512, 512) dmax=27.1Gy ROIs=['*Skull', 'Cochlea', 'TV']
+data/audit/viewer_overlays/VS-SEG-091_overlay.png written
+   tumor mask from plastimatch ROI "TV": 2827 vox (0.7 mm3)
+VS-SEG-243: T1 (120, 512, 512) dmax=23.8Gy ROIs=['*Skull', 'Cochlea', 'TV']
+data/audit/viewer_overlays/VS-SEG-243_overlay.png written
+   tumor mask from plastimatch ROI "AN": 3594 vox (0.9 mm3)
+VS-SEG-201: T1 (120, 512, 512) dmax=25.2Gy ROIs=['*Skull', 'AN', 'cochlea']
+data/audit/viewer_overlays/VS-SEG-201_overlay.png written
+{"patient": "VS-SEG-001", "resid_mm": 105.29, "hot_surf_mm": 94.03, "hot_clusters": 1}
+{"patient": "VS-SEG-002", "resid_mm": 0.82, "hot_surf_mm": -1.04, "hot_clusters": 1}
+{"patient": "VS-SEG-003", "resid_mm": 0.82, "hot_surf_mm": -1.46, "hot_clusters": 1}
+{"patient": "VS-SEG-004", "resid_mm": 0.82, "hot_surf_mm": -0.54, "hot_clusters": 1}
+{"patient": "VS-SEG-005", "resid_mm": 0.82, "hot_surf_mm": -1.75, "hot_clusters": 1}
+{"patient": "VS-SEG-006", "resid_mm": 0.82, "hot_surf_mm": -1.59, "hot_clusters": 1}
+{"patient": "VS-SEG-007", "resid_mm": 0.0, "hot_surf_mm": -1.75, "hot_clusters": 1}
+SKIP VS-SEG-008 missing tv/cochlea/dose
+{"patient": "VS-SEG-009", "resid_mm": 0.0, "hot_surf_mm": -1.5, "hot_clusters": 1}
+{"patient": "VS-SEG-010", "resid_mm": 0.82, "hot_surf_mm": -2.49, "hot_clusters": 1}
+{"patient": "VS-SEG-011", "resid_mm": 0.0, "hot_surf_mm": -1.75, "hot_clusters": 1}
+{"patient": "VS-SEG-012", "resid_mm": 0.0, "hot_surf_mm": -1.52, "hot_clusters": 1}
+{"patient": "VS-SEG-013", "resid_mm": 0.0, "hot_surf_mm": -0.53, "hot_clusters": 1}
+{"patient": "VS-SEG-014", "resid_mm": 0.0, "hot_surf_mm": -1.21, "hot_clusters": 1}
+{"patient": "VS-SEG-016", "resid_mm": 0.82, "hot_surf_mm": -0.66, "hot_clusters": 1}
+{"patient": "VS-SEG-018", "resid_mm": 0.0, "hot_surf_mm": 0.16, "hot_clusters": 1}
+{"patient": "VS-SEG-019", "resid_mm": 3.11, "hot_surf_mm": -2.67, "hot_clusters": 1}
+{"patient": "VS-SEG-021", "resid_mm": 0.0, "hot_surf_mm": -1.84, "hot_clusters": 1}
+{"patient": "VS-SEG-022", "resid_mm": 0.0, "hot_surf_mm": -0.35, "hot_clusters": 1}
+{"patient": "VS-SEG-023", "resid_mm": 0.0, "hot_surf_mm": -0.57, "hot_clusters": 1}
+{"patient": "VS-SEG-024", "resid_mm": 0.0, "hot_surf_mm": -1.25, "hot_clusters": 1}
+{"patient": "VS-SEG-025", "resid_mm": 1.16, "hot_surf_mm": -0.6, "hot_clusters": 1}
+{"patient": "VS-SEG-026", "resid_mm": 3.11, "hot_surf_mm": -1.38, "hot_clusters": 1}
+{"patient": "VS-SEG-029", "resid_mm": 4.56, "hot_surf_mm": -2.62, "hot_clusters": 1}
+{"patient": "VS-SEG-030", "resid_mm": 3.79, "hot_surf_mm": -2.58, "hot_clusters": 1}
+{"patient": "VS-SEG-031", "resid_mm": 0.0, "hot_surf_mm": -0.42, "hot_clusters": 1}
+{"patient": "VS-SEG-032", "resid_mm": 0.0, "hot_surf_mm": -1.72, "hot_clusters": 1}
+{"patient": "VS-SEG-034", "resid_mm": 0.0, "hot_surf_mm": -0.41, "hot_clusters": 1}
+{"patient": "VS-SEG-035", "resid_mm": 3.22, "hot_surf_mm": -1.5, "hot_clusters": 1}
+{"patient": "VS-SEG-036", "resid_mm": 0.82, "hot_surf_mm": -1.3, "hot_clusters": 1}
+{"patient": "VS-SEG-037", "resid_mm": 0.82, "hot_surf_mm": -1.48, "hot_clusters": 1}
+{"patient": "VS-SEG-038", "resid_mm": 3.0, "hot_surf_mm": -2.21, "hot_clusters": 1}
+{"patient": "VS-SEG-040", "resid_mm": 3.11, "hot_surf_mm": -0.74, "hot_clusters": 1}
+{"patient": "VS-SEG-043", "resid_mm": 4.21, "hot_surf_mm": 0.03, "hot_clusters": 1}
+{"patient": "VS-SEG-045", "resid_mm": 3.22, "hot_surf_mm": -0.62, "hot_clusters": 1}
+{"patient": "VS-SEG-046", "resid_mm": 0.82, "hot_surf_mm": -1.34, "hot_clusters": 1}
+{"patient": "VS-SEG-047", "resid_mm": 5.53, "hot_surf_mm": -1.84, "hot_clusters": 1}
+{"patient": "VS-SEG-049", "resid_mm": 1.16, "hot_surf_mm": -1.46, "hot_clusters": 1}
+{"patient": "VS-SEG-050", "resid_mm": 0.82, "hot_surf_mm": -1.94, "hot_clusters": 1}
+{"patient": "VS-SEG-051", "resid_mm": 0.0, "hot_surf_mm": -0.31, "hot_clusters": 1}
+{"patient": "VS-SEG-052", "resid_mm": 0.0, "hot_surf_mm": -2.02, "hot_clusters": 1}
+{"patient": "VS-SEG-053", "resid_mm": 1.16, "hot_surf_mm": -0.49, "hot_clusters": 1}
+{"patient": "VS-SEG-054", "resid_mm": 0.82, "hot_surf_mm": -1.13, "hot_clusters": 1}
+{"patient": "VS-SEG-055", "resid_mm": 0.0, "hot_surf_mm": -0.94, "hot_clusters": 1}
+{"patient": "VS-SEG-056", "resid_mm": 5.97, "hot_surf_mm": -1.33, "hot_clusters": 1}
+SKIP VS-SEG-063 missing tv/cochlea/dose
+{"patient": "VS-SEG-065", "resid_mm": 0.0, "hot_surf_mm": -0.54, "hot_clusters": 1}
+{"patient": "VS-SEG-069", "resid_mm": 0.82, "hot_surf_mm": -1.27, "hot_clusters": 1}
+{"patient": "VS-SEG-071", "resid_mm": 7.45, "hot_surf_mm": -1.05, "hot_clusters": 1}
+{"patient": "VS-SEG-076", "resid_mm": 6.68, "hot_surf_mm": -4.22, "hot_clusters": 1}
+{"patient": "VS-SEG-077", "resid_mm": 1.83, "hot_surf_mm": 0.05, "hot_clusters": 1}
+{"patient": "VS-SEG-081", "resid_mm": 0.82, "hot_surf_mm": -3.81, "hot_clusters": 1}
+{"patient": "VS-SEG-083", "resid_mm": 1.16, "hot_surf_mm": -2.04, "hot_clusters": 1}
+{"patient": "VS-SEG-084", "resid_mm": 0.82, "hot_surf_mm": -0.55, "hot_clusters": 1}
+{"patient": "VS-SEG-085", "resid_mm": 0.0, "hot_surf_mm": -0.28, "hot_clusters": 1}
+{"patient": "VS-SEG-086", "resid_mm": 1.16, "hot_surf_mm": -0.31, "hot_clusters": 1}
+{"patient": "VS-SEG-087", "resid_mm": 1.16, "hot_surf_mm": -1.32, "hot_clusters": 1}
+{"patient": "VS-SEG-088", "resid_mm": 0.82, "hot_surf_mm": -1.38, "hot_clusters": 1}
+{"patient": "VS-SEG-091", "resid_mm": 0.82, "hot_surf_mm": -1.14, "hot_clusters": 1}
+{"patient": "VS-SEG-110", "resid_mm": 1.16, "hot_surf_mm": -1.97, "hot_clusters": 1}
+{"patient": "VS-SEG-112", "resid_mm": 0.0, "hot_surf_mm": -0.01, "hot_clusters": 1}
+{"patient": "VS-SEG-115", "resid_mm": 3.11, "hot_surf_mm": -1.17, "hot_clusters": 1}
+{"patient": "VS-SEG-116", "resid_mm": 0.82, "hot_surf_mm": -0.85, "hot_clusters": 1}
+{"patient": "VS-SEG-124", "resid_mm": 0.82, "hot_surf_mm": -1.35, "hot_clusters": 1}
+{"patient": "VS-SEG-125", "resid_mm": 0.0, "hot_surf_mm": -1.02, "hot_clusters": 1}
+{"patient": "VS-SEG-131", "resid_mm": 0.82, "hot_surf_mm": -0.91, "hot_clusters": 1}
+{"patient": "VS-SEG-139", "resid_mm": 0.82, "hot_surf_mm": -0.5, "hot_clusters": 1}
+{"patient": "VS-SEG-140", "resid_mm": 1.16, "hot_surf_mm": -2.9, "hot_clusters": 1}
+{"patient": "VS-SEG-141", "resid_mm": 0.0, "hot_surf_mm": -0.11, "hot_clusters": 1}
+{"patient": "VS-SEG-145", "resid_mm": 0.82, "hot_surf_mm": -0.55, "hot_clusters": 1}
+{"patient": "VS-SEG-149", "resid_mm": 0.0, "hot_surf_mm": -2.51, "hot_clusters": 1}
+{"patient": "VS-SEG-154", "resid_mm": 0.0, "hot_surf_mm": -1.8, "hot_clusters": 1}
+{"patient": "VS-SEG-155", "resid_mm": 0.0, "hot_surf_mm": -0.39, "hot_clusters": 1}
+SKIP VS-SEG-159 missing tv/cochlea/dose
+{"patient": "VS-SEG-162", "resid_mm": 1.83, "hot_surf_mm": -0.46, "hot_clusters": 1}
+{"patient": "VS-SEG-163", "resid_mm": 1.83, "hot_surf_mm": -0.05, "hot_clusters": 1}
+{"patient": "VS-SEG-172", "resid_mm": 0.0, "hot_surf_mm": -1.88, "hot_clusters": 1}
+{"patient": "VS-SEG-173", "resid_mm": 3.11, "hot_surf_mm": -2.64, "hot_clusters": 2}
+{"patient": "VS-SEG-182", "resid_mm": 0.0, "hot_surf_mm": -0.25, "hot_clusters": 1}
+{"patient": "VS-SEG-185", "resid_mm": 3.0, "hot_surf_mm": -0.4, "hot_clusters": 1}
+{"patient": "VS-SEG-187", "resid_mm": 0.82, "hot_surf_mm": -1.96, "hot_clusters": 1}
+{"patient": "VS-SEG-188", "resid_mm": 0.0, "hot_surf_mm": -1.48, "hot_clusters": 1}
+{"patient": "VS-SEG-189", "resid_mm": 0.82, "hot_surf_mm": -0.58, "hot_clusters": 1}
+{"patient": "VS-SEG-191", "resid_mm": 0.0, "hot_surf_mm": -0.9, "hot_clusters": 1}
+{"patient": "VS-SEG-194", "resid_mm": 0.0, "hot_surf_mm": -2.46, "hot_clusters": 1}
+{"patient": "VS-SEG-195", "resid_mm": 0.82, "hot_surf_mm": -0.03, "hot_clusters": 1}
+{"patient": "VS-SEG-198", "resid_mm": 1.16, "hot_surf_mm": -1.01, "hot_clusters": 1}
+{"patient": "VS-SEG-202", "resid_mm": 0.82, "hot_surf_mm": -1.51, "hot_clusters": 1}
+{"patient": "VS-SEG-205", "resid_mm": 1.16, "hot_surf_mm": -0.35, "hot_clusters": 1}
+{"patient": "VS-SEG-207", "resid_mm": 0.82, "hot_surf_mm": -1.97, "hot_clusters": 1}
+{"patient": "VS-SEG-210", "resid_mm": 0.82, "hot_surf_mm": -1.77, "hot_clusters": 1}
+{"patient": "VS-SEG-213", "resid_mm": 0.82, "hot_surf_mm": -0.28, "hot_clusters": 1}
+{"patient": "VS-SEG-215", "resid_mm": 1.16, "hot_surf_mm": -0.65, "hot_clusters": 1}
+{"patient": "VS-SEG-216", "resid_mm": 0.0, "hot_surf_mm": -0.27, "hot_clusters": 1}
+{"patient": "VS-SEG-217", "resid_mm": 0.82, "hot_surf_mm": -2.46, "hot_clusters": 1}
+{"patient": "VS-SEG-221", "resid_mm": 1.16, "hot_surf_mm": -0.5, "hot_clusters": 1}
+{"patient": "VS-SEG-222", "resid_mm": 0.0, "hot_surf_mm": 0.2, "hot_clusters": 1}
+{"patient": "VS-SEG-224", "resid_mm": 0.0, "hot_surf_mm": -0.39, "hot_clusters": 1}
+{"patient": "VS-SEG-226", "resid_mm": 0.82, "hot_surf_mm": -1.18, "hot_clusters": 1}
+{"patient": "VS-SEG-229", "resid_mm": 0.0, "hot_surf_mm": -0.17, "hot_clusters": 1}
+{"patient": "VS-SEG-230", "resid_mm": 0.82, "hot_surf_mm": -0.39, "hot_clusters": 1}
+{"patient": "VS-SEG-232", "resid_mm": 1.16, "hot_surf_mm": -1.05, "hot_clusters": 1}
+{"patient": "VS-SEG-233", "resid_mm": 1.16, "hot_surf_mm": -2.93, "hot_clusters": 1}
+{"patient": "VS-SEG-234", "resid_mm": 1.16, "hot_surf_mm": -3.98, "hot_clusters": 1}
+{"patient": "VS-SEG-235", "resid_mm": 1.64, "hot_surf_mm": -0.23, "hot_clusters": 1}
+{"patient": "VS-SEG-236", "resid_mm": 0.82, "hot_surf_mm": -0.6, "hot_clusters": 1}
+{"patient": "VS-SEG-241", "resid_mm": 0.82, "hot_surf_mm": -1.49, "hot_clusters": 1}
+{"patient": "VS-SEG-243", "resid_mm": 0.82, "hot_surf_mm": -0.4, "hot_clusters": 1}
+{"patient": "VS-SEG-246", "resid_mm": 3.0, "hot_surf_mm": -2.69, "hot_clusters": 1}
+
+== A2 pre-checks n=106 ==
+single-shift ok=88 fail=18
+FAILURES:
+  VS-SEG-001 resid 105.29 clusters 1 dmax/Rx 0.82 dmax 10.7
+  VS-SEG-019 resid 3.11 clusters 1 dmax/Rx 2.23 dmax 29.0
+  VS-SEG-026 resid 3.11 clusters 1 dmax/Rx 2.22 dmax 28.9
+  VS-SEG-029 resid 4.56 clusters 1 dmax/Rx 1.9 dmax 24.7
+  VS-SEG-030 resid 3.79 clusters 1 dmax/Rx 2.15 dmax 25.8
+  VS-SEG-035 resid 3.22 clusters 1 dmax/Rx 2.33 dmax 30.3
+  VS-SEG-038 resid 3.0 clusters 1 dmax/Rx 2.12 dmax 27.5
+  VS-SEG-040 resid 3.11 clusters 1 dmax/Rx 1.93 dmax 25.1
+  VS-SEG-043 resid 4.21 clusters 1 dmax/Rx 2.17 dmax 28.2
+  VS-SEG-045 resid 3.22 clusters 1 dmax/Rx 2.01 dmax 26.1
+  VS-SEG-047 resid 5.53 clusters 1 dmax/Rx 1.93 dmax 25.1
+  VS-SEG-056 resid 5.97 clusters 1 dmax/Rx 2.07 dmax 27.0
+  VS-SEG-071 resid 7.45 clusters 1 dmax/Rx 1.87 dmax 24.4
+  VS-SEG-076 resid 6.68 clusters 1 dmax/Rx 2.26 dmax 27.1
+  VS-SEG-115 resid 3.11 clusters 1 dmax/Rx 2.2 dmax 28.6
+  VS-SEG-173 resid 3.11 clusters 2 dmax/Rx 2.19 dmax 28.5
+  VS-SEG-185 resid 3.0 clusters 1 dmax/Rx 2.3 dmax 29.9
+  VS-SEG-246 resid 3.0 clusters 1 dmax/Rx 2.24 dmax 26.8
+rotation: max |best angle| over all = 15.0 deg; mean surface gain med 0.00 mm (noise floor), 3 axis-patient cases gain >1 mm
+  ROT? ('VS-SEG-001', 'x', {'best_deg': -5.0, 'mean_surf_mm': 87.85})
+  ROT? ('VS-SEG-001', 'z', {'best_deg': -15.0, 'mean_surf_mm': 87.99})
+  ROT? ('VS-SEG-076', 'z', {'best_deg': -5.0, 'mean_surf_mm': -5.38})
+cochlea |dMean| @1mm: med 0.329 Gy, p95 0.646 Gy (per-pt med then cohort med)
+cochlea |dMean| @2mm: med 0.631 Gy, p95 1.389 Gy (per-pt med then cohort med)
+cochlea |dMean| @3mm: med 0.885 Gy, p95 2.460 Gy (per-pt med then cohort med)
+EXIT:0

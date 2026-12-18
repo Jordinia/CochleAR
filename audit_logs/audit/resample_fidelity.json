@@ -1,0 +1,65 @@
+{
+ "n_roundtrip": 145,
+ "roundtrip_mae": {
+  "med": 0.0026105071883648634,
+  "p95": 0.007062574010342352,
+  "max": 0.011419852264225483,
+  "unit": "Gy"
+ },
+ "dmax_ratio": {
+  "med": 0.9893309587494664,
+  "min": 0.3861699049263546,
+  "max": 0.9988621007013825,
+  "n": 145
+ },
+ "gamma_detail": [
+  {
+   "pid": "VS-SEG-002",
+   "norm": 12.0,
+   "pr_native_vs_prod": 0.9982,
+   "mean_gamma": 0.0691,
+   "pr_shift4mm": 0.6802,
+   "analysed": 35688
+  },
+  {
+   "pid": "VS-SEG-005",
+   "norm": 13.0,
+   "pr_native_vs_prod": 0.9995,
+   "mean_gamma": 0.0508,
+   "pr_shift4mm": 0.7194,
+   "analysed": 60268
+  },
+  {
+   "pid": "VS-SEG-011",
+   "norm": 13.0,
+   "pr_native_vs_prod": 0.9998,
+   "mean_gamma": 0.0356,
+   "pr_shift4mm": 0.8619,
+   "analysed": 192886
+  },
+  {
+   "pid": "VS-SEG-020",
+   "norm": 13.0,
+   "pr_native_vs_prod": 0.9998,
+   "mean_gamma": 0.0345,
+   "pr_shift4mm": 0.6231,
+   "analysed": 12279
+  },
+  {
+   "pid": "VS-SEG-036",
+   "norm": 13.0,
+   "pr_native_vs_prod": 0.9998,
+   "mean_gamma": 0.0399,
+   "pr_shift4mm": 0.7421,
+   "analysed": 86531
+  },
+  {
+   "pid": "VS-SEG-038",
+   "norm": 13.0,
+   "pr_native_vs_prod": 0.9998,
+   "mean_gamma": 0.0288,
+   "pr_shift4mm": 0.8109,
+   "analysed": 228342
+  }
+ ]
+}

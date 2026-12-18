@@ -1,0 +1,17 @@
+rows=145 with_offset=101 no_tv_or_iso=44 errors=0
+offset_mm mean: [ 15.8 -15.1  -0.4] std: [7.5 6.6 4.4]
+offset_norm mm: min 1.0 median 23.1 max 69.6
+Dice@zero-shift: max 0.2204 median 0.0 n>0.2: 2
+
+worst 5 offsets:
+  VS-SEG-001 [51.9, -13.5, -44.4] 69.6 mm dice 0.0
+  VS-SEG-236 [33.1, -32.9, -0.3] 46.6 mm dice 0.0
+  VS-SEG-187 [26.7, -26.4, 0.0] 37.5 mm dice 0.0
+  VS-SEG-014 [25.9, -25.6, 0.2] 36.4 mm dice 0.0
+  VS-SEG-012 [25.6, -25.7, 0.3] 36.3 mm dice 0.0
+best 5 (lowest norm):
+  VS-SEG-023 [0.7, -0.6, -0.2] 1.0 mm dice 0.2204
+  VS-SEG-004 [-0.8, 1.2, -0.1] 1.4 mm dice 0.2095
+  VS-SEG-038 [1.2, -1.0, -0.2] 1.5 mm dice 0.1876
+  VS-SEG-230 [-0.9, 1.2, 0.0] 1.5 mm dice 0.1485
+  VS-SEG-173 [3.5, -3.6, -0.8] 5.1 mm dice 0.1296

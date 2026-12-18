@@ -1,0 +1,5 @@
+total 242 | tumour 241 | cochlea-any 148 (full 146, modiolus-only 2) | cohort_v1 147 | cohort_v1.1_strict_full_cochlea 145
+t only: 94
+c only: ['VS-SEG-073']
+t&c but fail mr/dose: []
+modiolus patients cohort? ['VS-SEG-177', 'VS-SEG-181']

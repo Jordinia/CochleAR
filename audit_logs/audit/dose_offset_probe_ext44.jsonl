@@ -1,0 +1,44 @@
+{"patient": "VS-SEG-003", "tv_vox": 9863, "iso_vox": 1293, "dose_max_gy": 25.81, "thr_gy": 15.49, "rx": [13.0], "dice_zero_shift": 0.0278, "offset_mm": [9.3, -9.4, -0.9], "offset_norm_mm": 13.3}
+{"patient": "VS-SEG-008", "tv_vox": 3992, "iso_vox": 586, "dose_max_gy": 23.52, "thr_gy": 14.11, "rx": [12.0], "dice_zero_shift": 0.0, "offset_mm": [21.9, -21.8, 0.2], "offset_norm_mm": 31.0}
+{"patient": "VS-SEG-015", "tv_vox": 0, "iso_vox": 576, "dose_max_gy": 25.91, "thr_gy": 15.55, "rx": [13.0], "dice_zero_shift": 0.0, "offset_mm": null, "offset_norm_mm": null}
+{"patient": "VS-SEG-017", "tv_vox": 0, "iso_vox": 3053, "dose_max_gy": 24.41, "thr_gy": 14.65, "rx": [13.0], "dice_zero_shift": 0.0, "offset_mm": null, "offset_norm_mm": null}
+{"patient": "VS-SEG-020", "tv_vox": 0, "iso_vox": 282, "dose_max_gy": 24.65, "thr_gy": 14.79, "rx": [13.0], "dice_zero_shift": 0.0, "offset_mm": null, "offset_norm_mm": null}
+{"patient": "VS-SEG-027", "tv_vox": 0, "iso_vox": 646, "dose_max_gy": 26.42, "thr_gy": 15.85, "rx": [13.0], "dice_zero_shift": 0.0, "offset_mm": null, "offset_norm_mm": null}
+{"patient": "VS-SEG-028", "tv_vox": 0, "iso_vox": 237, "dose_max_gy": 25.32, "thr_gy": 15.19, "rx": [13.0], "dice_zero_shift": 0.0, "offset_mm": null, "offset_norm_mm": null}
+{"patient": "VS-SEG-032", "tv_vox": 5725, "iso_vox": 1822, "dose_max_gy": 25.88, "thr_gy": 15.53, "rx": [13.0], "dice_zero_shift": 0.0, "offset_mm": [13.1, -16.6, -0.7], "offset_norm_mm": 21.1}
+{"patient": "VS-SEG-036", "tv_vox": 14929, "iso_vox": 1387, "dose_max_gy": 24.69, "thr_gy": 14.82, "rx": [13.0], "dice_zero_shift": 0.0147, "offset_mm": [8.9, -9.3, 0.6], "offset_norm_mm": 12.9}
+{"patient": "VS-SEG-048", "tv_vox": 0, "iso_vox": 993, "dose_max_gy": 25.76, "thr_gy": 15.46, "rx": [13.0], "dice_zero_shift": 0.0, "offset_mm": null, "offset_norm_mm": null}
+{"patient": "VS-SEG-055", "tv_vox": 8280, "iso_vox": 624, "dose_max_gy": 25.71, "thr_gy": 15.43, "rx": [13.0], "dice_zero_shift": 0.0, "offset_mm": [18.3, -17.9, 0.8], "offset_norm_mm": 25.7}
+{"patient": "VS-SEG-064", "tv_vox": 0, "iso_vox": 1286, "dose_max_gy": 24.61, "thr_gy": 14.76, "rx": [13.0], "dice_zero_shift": 0.0, "offset_mm": null, "offset_norm_mm": null}
+{"patient": "VS-SEG-069", "tv_vox": 3865, "iso_vox": 958, "dose_max_gy": 25.86, "thr_gy": 15.52, "rx": [13.0], "dice_zero_shift": 0.0, "offset_mm": [16.9, -21.0, -1.2], "offset_norm_mm": 27.0}
+{"patient": "VS-SEG-078", "tv_vox": 0, "iso_vox": 1978, "dose_max_gy": 25.72, "thr_gy": 15.43, "rx": [13.0], "dice_zero_shift": 0.0, "offset_mm": null, "offset_norm_mm": null}
+{"patient": "VS-SEG-083", "tv_vox": 12953, "iso_vox": 1825, "dose_max_gy": 25.9, "thr_gy": 15.54, "rx": [13.0], "dice_zero_shift": 0.0, "offset_mm": [13.6, -12.5, 0.1], "offset_norm_mm": 18.5}
+{"patient": "VS-SEG-093", "tv_vox": 0, "iso_vox": 97, "dose_max_gy": 25.0, "thr_gy": 15.0, "rx": [13.0], "dice_zero_shift": 0.0, "offset_mm": null, "offset_norm_mm": null}
+{"patient": "VS-SEG-094", "tv_vox": 0, "iso_vox": 419, "dose_max_gy": 23.46, "thr_gy": 14.07, "rx": [13.0], "dice_zero_shift": 0.0, "offset_mm": null, "offset_norm_mm": null}
+{"patient": "VS-SEG-095", "tv_vox": 0, "iso_vox": 778, "dose_max_gy": 24.75, "thr_gy": 14.85, "rx": [13.0], "dice_zero_shift": 0.0, "offset_mm": null, "offset_norm_mm": null}
+{"patient": "VS-SEG-101", "tv_vox": 0, "iso_vox": 135, "dose_max_gy": 25.65, "thr_gy": 15.39, "rx": [13.0], "dice_zero_shift": 0.0, "offset_mm": null, "offset_norm_mm": null}
+{"patient": "VS-SEG-106", "tv_vox": 0, "iso_vox": 481, "dose_max_gy": 25.71, "thr_gy": 15.43, "rx": [13.0], "dice_zero_shift": 0.0, "offset_mm": null, "offset_norm_mm": null}
+{"patient": "VS-SEG-107", "tv_vox": 0, "iso_vox": 1822, "dose_max_gy": 25.78, "thr_gy": 15.47, "rx": [13.0], "dice_zero_shift": 0.0, "offset_mm": null, "offset_norm_mm": null}
+{"patient": "VS-SEG-113", "tv_vox": 0, "iso_vox": 284, "dose_max_gy": 25.9, "thr_gy": 15.54, "rx": [13.0], "dice_zero_shift": 0.0, "offset_mm": null, "offset_norm_mm": null}
+{"patient": "VS-SEG-127", "tv_vox": 0, "iso_vox": 2477, "dose_max_gy": 25.83, "thr_gy": 15.5, "rx": [13.0], "dice_zero_shift": 0.0, "offset_mm": null, "offset_norm_mm": null}
+{"patient": "VS-SEG-128", "tv_vox": 0, "iso_vox": 322, "dose_max_gy": 24.29, "thr_gy": 14.57, "rx": [13.0], "dice_zero_shift": 0.0, "offset_mm": null, "offset_norm_mm": null}
+{"patient": "VS-SEG-133", "tv_vox": 0, "iso_vox": 614, "dose_max_gy": 25.73, "thr_gy": 15.44, "rx": [13.0], "dice_zero_shift": 0.0, "offset_mm": null, "offset_norm_mm": null}
+{"patient": "VS-SEG-143", "tv_vox": 0, "iso_vox": 682, "dose_max_gy": 25.84, "thr_gy": 15.5, "rx": [13.0], "dice_zero_shift": 0.0, "offset_mm": null, "offset_norm_mm": null}
+{"patient": "VS-SEG-146", "tv_vox": 0, "iso_vox": 621, "dose_max_gy": 25.84, "thr_gy": 15.51, "rx": [13.0], "dice_zero_shift": 0.0, "offset_mm": null, "offset_norm_mm": null}
+{"patient": "VS-SEG-148", "tv_vox": 0, "iso_vox": 231, "dose_max_gy": 24.96, "thr_gy": 14.98, "rx": [13.0], "dice_zero_shift": 0.0, "offset_mm": null, "offset_norm_mm": null}
+{"patient": "VS-SEG-156", "tv_vox": 0, "iso_vox": 2939, "dose_max_gy": 25.84, "thr_gy": 15.51, "rx": [13.0], "dice_zero_shift": 0.0, "offset_mm": null, "offset_norm_mm": null}
+{"patient": "VS-SEG-158", "tv_vox": 0, "iso_vox": 1613, "dose_max_gy": 25.38, "thr_gy": 15.23, "rx": [13.0], "dice_zero_shift": 0.0, "offset_mm": null, "offset_norm_mm": null}
+{"patient": "VS-SEG-159", "tv_vox": 9451, "iso_vox": 808, "dose_max_gy": 29.46, "thr_gy": 17.68, "rx": [13.0], "dice_zero_shift": 0.0, "offset_mm": [26.7, -25.6, 0.3], "offset_norm_mm": 36.9}
+{"patient": "VS-SEG-165", "tv_vox": 0, "iso_vox": 332, "dose_max_gy": 24.26, "thr_gy": 14.56, "rx": [13.0], "dice_zero_shift": 0.0, "offset_mm": null, "offset_norm_mm": null}
+{"patient": "VS-SEG-167", "tv_vox": 0, "iso_vox": 1005, "dose_max_gy": 25.77, "thr_gy": 15.46, "rx": [13.0], "dice_zero_shift": 0.0, "offset_mm": null, "offset_norm_mm": null}
+{"patient": "VS-SEG-169", "tv_vox": 0, "iso_vox": 465, "dose_max_gy": 25.61, "thr_gy": 15.36, "rx": [13.0], "dice_zero_shift": 0.0, "offset_mm": null, "offset_norm_mm": null}
+{"patient": "VS-SEG-170", "tv_vox": 0, "iso_vox": 157, "dose_max_gy": 25.21, "thr_gy": 15.12, "rx": [13.0], "dice_zero_shift": 0.0, "offset_mm": null, "offset_norm_mm": null}
+{"patient": "VS-SEG-175", "tv_vox": 0, "iso_vox": 346, "dose_max_gy": 25.33, "thr_gy": 15.2, "rx": [13.0], "dice_zero_shift": 0.0, "offset_mm": null, "offset_norm_mm": null}
+{"patient": "VS-SEG-176", "tv_vox": 0, "iso_vox": 498, "dose_max_gy": 25.55, "thr_gy": 15.33, "rx": [13.0], "dice_zero_shift": 0.0, "offset_mm": null, "offset_norm_mm": null}
+{"patient": "VS-SEG-179", "tv_vox": 0, "iso_vox": 1321, "dose_max_gy": 24.9, "thr_gy": 14.94, "rx": [13.0], "dice_zero_shift": 0.0, "offset_mm": null, "offset_norm_mm": null}
+{"patient": "VS-SEG-199", "tv_vox": 0, "iso_vox": 1859, "dose_max_gy": 25.87, "thr_gy": 15.52, "rx": [13.0], "dice_zero_shift": 0.0, "offset_mm": null, "offset_norm_mm": null}
+{"patient": "VS-SEG-200", "tv_vox": 0, "iso_vox": 379, "dose_max_gy": 24.16, "thr_gy": 14.5, "rx": [13.0], "dice_zero_shift": 0.0, "offset_mm": null, "offset_norm_mm": null}
+{"patient": "VS-SEG-201", "tv_vox": 0, "iso_vox": 479, "dose_max_gy": 25.44, "thr_gy": 15.26, "rx": [13.0], "dice_zero_shift": 0.0, "offset_mm": null, "offset_norm_mm": null}
+{"patient": "VS-SEG-211", "tv_vox": 0, "iso_vox": 606, "dose_max_gy": 25.63, "thr_gy": 15.38, "rx": [13.0], "dice_zero_shift": 0.0, "offset_mm": null, "offset_norm_mm": null}
+{"patient": "VS-SEG-212", "tv_vox": 0, "iso_vox": 1202, "dose_max_gy": 25.14, "thr_gy": 15.08, "rx": [12.0], "dice_zero_shift": 0.0, "offset_mm": null, "offset_norm_mm": null}
+{"patient": "VS-SEG-239", "tv_vox": 0, "iso_vox": 269, "dose_max_gy": 25.39, "thr_gy": 15.24, "rx": [13.0], "dice_zero_shift": 0.0, "offset_mm": null, "offset_norm_mm": null}

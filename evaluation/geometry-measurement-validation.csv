@@ -1,0 +1,25 @@
+case_id,method,metric,analytical_value,measured_value,abs_error,rel_error_pct,tolerance,passed,unit,notes
+S1_disjoint_spheres,IBSI_mesh,tv_vol_cc,2.144661,2.112125,0.032536,1.5171,0.08,True,cc,0.5x0.5x1.0mm
+S1_disjoint_spheres,voxel_count_YEKZ,tv_vol_cc,2.144661,2.11925,0.025411,1.1848,0.08,True,cc,
+S1_disjoint_spheres,IBSI_mesh,co_vol_cc,0.06545,0.066958,0.001508,2.3048,0.015,True,cc,
+S1_disjoint_spheres,IBSI_mesh_smoothSDF,tv_area_mm2,804.247719,802.34082,1.906899,0.2371,10.0,True,mm2,Continuous level=0 SDF mesh avoids binary staircase facets
+S1_disjoint_spheres,IBSI_mesh_smoothSDF,tv_sphericity,1.0,0.999407,0.000593,0.0593,0.015,True,unitless,
+S1_disjoint_spheres,IBSI_mesh_binary_note,tv_area_mm2,804.247719,885.384331,81.136611,10.0885,100.0,True,mm2,Binary 0/1 marching_cubes shows +10.1% staircase area inflation on 0.5x0.5x1mm grid
+S1_disjoint_spheres,IBSI_mesh_cKDTree,min_dist_mm,4.0,3.5,0.5,12.5,0.55,True,mm,level=0.5 expands each binary mask outward by ~0.5*voxel -> 3.5 mm
+S1_disjoint_spheres,spacing_aware_EDT,min_dist_mm,4.0,4.0,0.0,0.0,0.45,True,mm,
+S1_disjoint_spheres,spacing_aware_EDT,dth_p50_mm,6.5,6.800735,0.300735,4.6267,0.45,True,mm,Sphere center distance minus Rt
+S2_overlapping_spheres,spacing_aware_EDT,signed_min_dist_mm,-1.5,-1.331139,0.168861,11.2574,0.55,True,mm,Negative interior distance proves signed OVH tracks overlap
+S2_overlapping_spheres,spacing_aware_EDT,ovh_0mm,0.158845,0.158845,0.0,0.0,0.05,True,fraction,Unsigned cKDTree misses interior overlap
+S3_parallel_boxes,spacing_aware_EDT,min_dist_mm,2.0,2.0,0.0,0.0,0.1,True,mm,
+S3_parallel_boxes,spacing_aware_EDT,dth_p50_mm,3.75,3.75,0.0,0.0,0.3,True,mm,Exact discrete slab x in {24.0..27.5}
+S3_parallel_boxes,spacing_aware_EDT,ovh_3mm,0.375,0.375,0.0,0.0,0.15,True,fraction,Box depth steps by 0.5mm
+S4_triaxial_ellipsoid,IBSI_PCA,elongation_Q3CK,0.5,0.501011,0.001011,0.2022,0.02,True,ratio,
+S4_triaxial_ellipsoid,IBSI_PCA,flatness_N17B,0.333333,0.330708,0.002625,0.7876,0.02,True,ratio,
+S4_triaxial_ellipsoid,IBSI_PCA,major_axis_4sqrtlam_mm,21.466253,21.437509,0.028743,0.1339,0.4,True,mm,Note sqrt(lam1) stored pca1_mm is 1/4 of IBSI TDIC
+S5_aniso_Z_spacing,spacing_aware_EDT,gap_0.4x0.4x1.5_vs_1mm_diff,0.0,0.0,0.0,0.0,0.1,True,mm,aware=3.00 vs 1mm=3.00; naive_iso=0.80mm fails by 2.20mm
+S5_aniso_Z_spacing,IBSI_mesh,vol_0.4x0.4x1.5_vs_1mm_diff,0.0,0.012567,0.012567,0.0,0.12,True,cc,vol=3.039 vs 3.051
+S6_rigid_3D_SE3,spacing_aware_EDT,dth_p50_rot_invariance,0.0,0.0,0.0,0.0,0.25,True,mm,"unrot=5.39, rot=5.39"
+S6_rigid_3D_SE3,IBSI_PCA,elongation_rot_invariance,0.0,0.003938,0.003938,0.0,0.02,True,ratio,"unrot=0.553, rot=0.557"
+S7_LR_mirror,laterality_norm,rel_ml_mirror_match,14.0,14.0,0.0,0.0,1e-06,True,mm,Laterality sign normalization (C_coch_x - C_tv_x)*sign_x preserves signed M->L offset (+14.0 mm) identically
+S8_synthetic_dose,trilinear_negGFOV,linear_grad_dmean_Gy,8.5,8.5,0.0,0.0,0.01,True,Gy,
+S8_synthetic_dose,trilinear_negGFOV,radial_exp_dmean_Gy,0.872781,0.873392,0.000611,0.07,0.02,True,Gy,

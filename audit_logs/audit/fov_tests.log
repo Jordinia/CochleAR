@@ -1,0 +1,10 @@
+PASS F1 crop contains head got z12:69 y12:79 x12:89
+PASS F1 crop excludes far air
+PASS F1 foreground ~head volume fg=109579 head=109677
+PASS F2 deterministic on equal input
+PASS F3 slice margin = 1 slice z 6:75
+PASS F4 stray bright blob ignored (slice(12, 69, None), slice(12, 79, None), slice(12, 89, None)) vs (slice(12, 69, None), slice(12, 79, None), slice(12, 89, None))
+PASS F5 apply_fov shape
+PASS F6 flat volume raises
+6/6 passed
+FOV_EXIT:0

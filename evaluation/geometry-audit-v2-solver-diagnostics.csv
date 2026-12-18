@@ -1,0 +1,51 @@
+model,fold,solver,status,nfev,cost,conv_warnings,max_iter_or_n_iter,dual_gap,multistart10_max_param_diff,multistart10_max_pred_diff_gy,active_bounds,lml,notes
+B2_Wang2020_OVH50,0,scipy.least_squares,2,12.0,51.6832685729981,0,12.0,,1.1872905822940538e-05,1.4022521899192952e-06,lb=[];ub=[],,optimality=1.253e-05
+B2b_Wang2020_OVH50_NormRx,0,scipy.least_squares,2,12.0,0.3081805951083757,0,12.0,,1.1743735754743412e-05,3.02617938263694e-06,lb=[];ub=[],,optimality=2.714e-07
+B3_Falloff_Curve,0,scipy.least_squares,2,9.0,24.258264748133605,0,9.0,,3.463880944720721e-05,3.3177188948130265e-05,lb=[];ub=[0],,optimality=8.259e-05
+G2_ElasticNet_Geom,0,"ElasticNet(tol=1e-4,max_iter=10000)",0,43.0,,0,43.0,3.322850366268451e-05,,,none,,"alpha=0.045204,l1=0.9"
+G2_ElasticNet_Geom_StrictTol,0,"ElasticNet(tol=1e-6,max_iter=50000)",0,49.0,,0,49.0,2.3989786336793195e-07,,6.191936671307019e-05,none,,"alpha=0.045204,l1=0.9"
+G2b_ElasticNet_NormRx,0,"ElasticNet(tol=1e-4,max_iter=10000)",0,42.0,,0,42.0,1.3064957274206016e-07,,,none,,"alpha=0.0048939,l1=0.7"
+G2b_ElasticNet_NormRx_StrictTol,0,"ElasticNet(tol=1e-6,max_iter=50000)",0,48.0,,0,48.0,1.672222615295181e-09,,4.895698730544851e-05,none,,"alpha=0.0048939,l1=0.7"
+G2b_ElasticNet_NormRx_GyScorer,0,"ElasticNet(tol=1e-6,GyScorer)",0,48.0,,0,48.0,1.672222615295181e-09,,4.895698730544851e-05,none,,"alpha=0.0048939,l1=0.7,inner_gy_mae=0.62221"
+G3_GPR_Geom,0,L-BFGS-B(restarts=5),0,,,0,,,,,none,-139.86689818742047,"2.34**2 * Matern(length_scale=15.4, nu=1.5) + WhiteKernel(noise_level=0.433)"
+H_Hybrid_Falloff_ElasticNet,0,"ElasticNet(tol=1e-4,max_iter=10000)",0,24.0,,0,24.0,8.234066308771927e-06,,,none,,"alpha=0.062102,l1=0.9"
+B2_Wang2020_OVH50,1,scipy.least_squares,2,12.0,47.22408241815661,0,12.0,,9.911318263267077e-05,9.56855806277801e-06,lb=[];ub=[],,optimality=3.413e-05
+B2b_Wang2020_OVH50_NormRx,1,scipy.least_squares,2,13.0,0.2763777532451034,0,13.0,,6.458792870578378e-05,1.5597083718787985e-05,lb=[];ub=[],,optimality=5.114e-07
+B3_Falloff_Curve,1,scipy.least_squares,2,9.0,22.89071548382589,0,9.0,,1.9120722286380953e-05,2.7588192256011723e-05,lb=[];ub=[0],,optimality=7.902e-05
+G2_ElasticNet_Geom,1,"ElasticNet(tol=1e-4,max_iter=10000)",1,166.0,,2,166.0,0.00010307051819372057,,,none,,"alpha=0.062102,l1=0.1"
+G2_ElasticNet_Geom_StrictTol,1,"ElasticNet(tol=1e-6,max_iter=50000)",0,315.0,,0,315.0,1.0739442457689978e-06,,0.00034739503144853856,none,,"alpha=0.062102,l1=0.1"
+G2b_ElasticNet_NormRx,1,"ElasticNet(tol=1e-4,max_iter=10000)",0,251.0,,0,251.0,6.193003317030978e-07,,,none,,"alpha=0.01269,l1=0.1"
+G2b_ElasticNet_NormRx_StrictTol,1,"ElasticNet(tol=1e-6,max_iter=50000)",0,457.0,,0,457.0,6.3527343992464596e-09,,0.0006219540821033043,none,,"alpha=0.01269,l1=0.1"
+G2b_ElasticNet_NormRx_GyScorer,1,"ElasticNet(tol=1e-6,GyScorer)",0,457.0,,0,457.0,6.3527343992464596e-09,,0.0006219540821033043,none,,"alpha=0.01269,l1=0.1,inner_gy_mae=0.60616"
+G3_GPR_Geom,1,L-BFGS-B(restarts=5),0,,,0,,,,,none,-138.59157539936785,"3.1**2 * Matern(length_scale=23.7, nu=1.5) + WhiteKernel(noise_level=0.458)"
+H_Hybrid_Falloff_ElasticNet,1,"ElasticNet(tol=1e-4,max_iter=10000)",1,141.0,,2,141.0,2.9415951922759587e-05,,,none,,"alpha=0.062102,l1=0.1"
+B2_Wang2020_OVH50,2,scipy.least_squares,2,11.0,51.691923868955584,0,11.0,,0.00017904995479867125,1.623476565715265e-05,lb=[];ub=[],,optimality=3.211e-05
+B2b_Wang2020_OVH50_NormRx,2,scipy.least_squares,2,12.0,0.30760394523435236,0,12.0,,6.694867962853124e-05,1.5785187104988552e-05,lb=[];ub=[],,optimality=4.632e-07
+B3_Falloff_Curve,2,scipy.least_squares,2,10.0,23.53454170620786,0,10.0,,1.3978689450411252e-07,2.8073146562945794e-07,lb=[3];ub=[0],,optimality=1.194e-06
+G2_ElasticNet_Geom,2,"ElasticNet(tol=1e-4,max_iter=10000)",0,105.0,,0,105.0,8.810446897873709e-05,,,none,,"alpha=0.062102,l1=0.3"
+G2_ElasticNet_Geom_StrictTol,2,"ElasticNet(tol=1e-6,max_iter=50000)",0,180.0,,0,180.0,9.405178647276651e-07,,0.00012687199659744408,none,,"alpha=0.062102,l1=0.3"
+G2b_ElasticNet_NormRx,2,"ElasticNet(tol=1e-4,max_iter=10000)",0,112.0,,0,112.0,3.8393611717646436e-07,,,none,,"alpha=0.02395,l1=0.1"
+G2b_ElasticNet_NormRx_StrictTol,2,"ElasticNet(tol=1e-6,max_iter=50000)",0,199.0,,0,199.0,3.9243410443771286e-09,,0.00015878461816498657,none,,"alpha=0.02395,l1=0.1"
+G2b_ElasticNet_NormRx_GyScorer,2,"ElasticNet(tol=1e-6,GyScorer)",0,199.0,,0,199.0,3.9243410443771286e-09,,0.00015878461816498657,none,,"alpha=0.02395,l1=0.1,inner_gy_mae=0.60758"
+G3_GPR_Geom,2,L-BFGS-B(restarts=5),0,,,0,,,,,none,-140.65180695666288,"2.88**2 * Matern(length_scale=15.2, nu=1.5) + WhiteKernel(noise_level=0.364)"
+H_Hybrid_Falloff_ElasticNet,2,"ElasticNet(tol=1e-4,max_iter=10000)",0,35.0,,0,35.0,1.7117550108835894e-05,,,none,,"alpha=0.045204,l1=0.9"
+B2_Wang2020_OVH50,3,scipy.least_squares,2,12.0,53.86305735452386,0,12.0,,0.0002646992330630482,3.078517596399877e-05,lb=[];ub=[],,optimality=1.229e-04
+B2b_Wang2020_OVH50_NormRx,3,scipy.least_squares,2,13.0,0.3220701130261349,0,13.0,,0.00016217920593919466,4.482034775010746e-05,lb=[];ub=[],,optimality=2.481e-06
+B3_Falloff_Curve,3,scipy.least_squares,2,11.0,25.071577746179806,0,11.0,,1.972490484281053e-07,4.389778069935346e-07,lb=[3];ub=[0],,optimality=8.902e-07
+G2_ElasticNet_Geom,3,"ElasticNet(tol=1e-4,max_iter=10000)",0,140.0,,0,140.0,0.00012314607020133588,,,none,,"alpha=0.062102,l1=0.1"
+G2_ElasticNet_Geom_StrictTol,3,"ElasticNet(tol=1e-6,max_iter=50000)",0,236.0,,0,236.0,1.2126089270169446e-06,,0.0009002344137032381,none,,"alpha=0.062102,l1=0.1"
+G2b_ElasticNet_NormRx,3,"ElasticNet(tol=1e-4,max_iter=10000)",0,246.0,,0,246.0,7.177695707114748e-07,,,none,,"alpha=0.0067234,l1=0.1"
+G2b_ElasticNet_NormRx_StrictTol,3,"ElasticNet(tol=1e-6,max_iter=50000)",0,351.0,,0,351.0,7.386985970039595e-09,,0.000709706343769767,none,,"alpha=0.0067234,l1=0.1"
+G2b_ElasticNet_NormRx_GyScorer,3,"ElasticNet(tol=1e-6,GyScorer)",0,351.0,,0,351.0,7.386985970039595e-09,,0.000709706343769767,none,,"alpha=0.0067234,l1=0.1,inner_gy_mae=0.65104"
+G3_GPR_Geom,3,L-BFGS-B(restarts=5),0,,,0,,,,,none,-137.57391072130812,"3.78**2 * Matern(length_scale=31.3, nu=1.5) + WhiteKernel(noise_level=0.454)"
+H_Hybrid_Falloff_ElasticNet,3,"ElasticNet(tol=1e-4,max_iter=10000)",0,134.0,,0,134.0,8.441055885960349e-05,,,none,,"alpha=0.062102,l1=0.1"
+B2_Wang2020_OVH50,4,scipy.least_squares,2,11.0,54.50492065670036,0,11.0,,0.00013257886098361205,7.884143475322958e-05,lb=[];ub=[],,optimality=3.829e-04
+B2b_Wang2020_OVH50_NormRx,4,scipy.least_squares,2,10.0,0.32318763732877553,0,10.0,,0.0001017756666280567,8.373806767192349e-05,lb=[];ub=[],,optimality=1.271e-06
+B3_Falloff_Curve,4,scipy.least_squares,2,9.0,25.5638137248659,0,9.0,,1.7653510266724126e-05,3.6290187803267315e-05,lb=[];ub=[0],,optimality=4.924e-05
+G2_ElasticNet_Geom,4,"ElasticNet(tol=1e-4,max_iter=10000)",0,155.0,,0,155.0,8.451831343816558e-05,,,none,,"alpha=0.032903,l1=0.7"
+G2_ElasticNet_Geom_StrictTol,4,"ElasticNet(tol=1e-6,max_iter=50000)",0,343.0,,0,343.0,1.1082666101483403e-06,,0.001032514589996758,none,,"alpha=0.032903,l1=0.7"
+G2b_ElasticNet_NormRx,4,"ElasticNet(tol=1e-4,max_iter=10000)",0,201.0,,0,201.0,6.646336157696237e-07,,,none,,"alpha=0.017433,l1=0.1"
+G2b_ElasticNet_NormRx_StrictTol,4,"ElasticNet(tol=1e-6,max_iter=50000)",0,364.0,,0,364.0,6.7020599455171165e-09,,0.0007586885293591195,none,,"alpha=0.017433,l1=0.1"
+G2b_ElasticNet_NormRx_GyScorer,4,"ElasticNet(tol=1e-6,GyScorer)",0,364.0,,0,364.0,6.7020599455171165e-09,,0.0007586885293591195,none,,"alpha=0.017433,l1=0.1,inner_gy_mae=0.64548"
+G3_GPR_Geom,4,L-BFGS-B(restarts=5),0,,,0,,,,,none,-144.95533910228818,"1.5**2 * Matern(length_scale=9.31, nu=1.5) + WhiteKernel(noise_level=0.467)"
+H_Hybrid_Falloff_ElasticNet,4,"ElasticNet(tol=1e-4,max_iter=10000)",0,166.0,,0,166.0,8.781370170172103e-05,,,none,,"alpha=0.045204,l1=0.1"

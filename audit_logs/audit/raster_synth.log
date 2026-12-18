@@ -1,0 +1,12 @@
+RASTER_SYNTHETIC
+PASS S1 on-plane cylinder = centre-sample GT (±1 boundary px/plane)  got 790.0 want 790.0 (exact 6320 vox)
+PASS S2 off-plane grid volume <=2% err  got 787.3
+PASS S3 tilted stack volume <=3% of analytic (1mm centre-sample bias)  got 800.0
+PASS S4 partial-slice coverage = centre-sample GT, planes 0..2  got 240.0 want 240 planes [0, 1, 2]
+PASS S5a ear-clip no degenerate flags  []
+PASS S5 concave star prism <=2% err  got 184.0 want 187.7
+PASS S6 two-lobe volume <=2.5% err  got 224.0 want 226.2
+PASS S6 two-lobe stays TWO components  ncomp=2
+PASS S7 rasterizer radius sweep: monotone & within 8% of analytic  last (1013, 1019)
+9/9 passed in 2s
+RASTER_EXIT:0

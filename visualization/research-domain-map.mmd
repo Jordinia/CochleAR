@@ -1,0 +1,31 @@
+flowchart LR
+  subgraph clinical[Clinical domain]
+    AN[Vestibular schwannoma<br/>CP-angle tumor WS1]
+    GUID[Cochlear dose constraint<br/>4-4.2 Gy WS1/2]
+    PLAN[GammaPlan workflow<br/>shots, TMR10 WS3]
+  end
+  subgraph data[Data layer WS5-6]
+    TCIA[TCIA VS-SEG 242 pts<br/>ceT1 + hrT2 + RT*]
+    AUDIT[Cohort audit<br/>146 core]
+    TFM[.tfm registration<br/>contours.json]
+  end
+  subgraph ml[ML core WS7-13]
+    BASE[GK dose prediction<br/>Zhang 2023 S04]
+    KBP[GK KBP OAR gap<br/>Zhang 2026 S05]
+    TRANS[OpenKBP / DoseDiff /<br/>ROI-loss S15-S19]
+    OURS[Ours: cochlea-conditioned<br/>GK dose regression H2]
+  end
+  subgraph eval[Evaluation WS12-14]
+    MET[MAE-in-structure, DVH,<br/>gamma 4/2mm]
+    H5[Proximity stratification]
+    XAI[Ablation, move-cochlea,<br/>IG S38-42]
+  end
+  AN --> PLAN --> TCIA
+  GUID --> OURS
+  TCIA --> AUDIT --> OURS
+  TFM --> AUDIT
+  BASE --> OURS
+  KBP -.stated future work.-> OURS
+  TRANS -.transfer ingredients.-> OURS
+  OURS --> MET --> H5
+  OURS --> XAI

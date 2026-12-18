@@ -1,0 +1,174 @@
+{
+  "tertile_cutoffs_mm": [
+    1.6147,
+    2.703
+  ],
+  "wang2020_params_folds": [
+    [
+      5.253424891288586,
+      -1.4586471579257472,
+      2.318811105470831
+    ],
+    [
+      5.61851520123981,
+      -1.5037295146712764,
+      2.339059922562145
+    ],
+    [
+      5.424028367273172,
+      -1.5913884181458635,
+      2.459315815745061
+    ],
+    [
+      5.739802079038304,
+      -1.3362401095382002,
+      2.192603656924879
+    ],
+    [
+      4.23639460253646,
+      -0.8816588930741812,
+      1.8871357280209777
+    ]
+  ],
+  "enet_params_folds": [
+    {
+      "model__alpha": 0.04520353656360243,
+      "model__l1_ratio": 0.9
+    },
+    {
+      "model__alpha": 0.06210169418915616,
+      "model__l1_ratio": 0.1
+    },
+    {
+      "model__alpha": 0.06210169418915616,
+      "model__l1_ratio": 0.3
+    },
+    {
+      "model__alpha": 0.06210169418915616,
+      "model__l1_ratio": 0.1
+    },
+    {
+      "model__alpha": 0.03290344562312668,
+      "model__l1_ratio": 0.7
+    }
+  ],
+  "ridge_mean_std_coefs": {
+    "rx_gy": 0.1773,
+    "min_dist_mm": -0.0834,
+    "log_min_dist_mm": -0.1612,
+    "dth_mean_mm": -0.156,
+    "dth_p10_mm": -0.5053,
+    "dth_p90_mm": 1.041,
+    "dth_std_mm": -0.0099,
+    "ovh_1mm": 0.225,
+    "ovh_2mm": -0.0694,
+    "ovh_3mm": 0.2618,
+    "ovh_5mm": -0.0102,
+    "ovh_auc_10mm": 0.5104,
+    "log_tv_vol_cc": 0.6231,
+    "cochlea_vol_cc": -0.1445,
+    "tv_elongation": -0.0974,
+    "tv_extent_toward_coch_mm": -0.0079,
+    "rel_ml_mm": 0.0666,
+    "rel_ap_mm": 0.1096,
+    "rel_si_mm": 0.1029
+  },
+  "uncertainty": [
+    {
+      "method": "GPR Analytic 2-sided 90%",
+      "coverage": 0.8873,
+      "upper_bound_coverage": 0.9225,
+      "mean_width_gy": 2.6777,
+      "near_cov": 0.7234,
+      "far_cov": 1.0
+    },
+    {
+      "method": "GPR Analytic 1-sided Upper 90%",
+      "coverage": 0.8803,
+      "upper_bound_coverage": 0.8803,
+      "mean_width_gy": 1.0432,
+      "near_cov": 0.7234,
+      "far_cov": 1.0
+    },
+    {
+      "method": "Split_ENet 2-sided 90%",
+      "coverage": 0.8873,
+      "upper_bound_coverage": 0.9225,
+      "mean_width_gy": 2.9562,
+      "near_cov": 0.7447,
+      "far_cov": 1.0
+    },
+    {
+      "method": "Split_ENet 1-sided Upper 90%",
+      "coverage": 0.9155,
+      "upper_bound_coverage": 0.9155,
+      "mean_width_gy": 1.2597,
+      "near_cov": 0.8298,
+      "far_cov": 1.0
+    },
+    {
+      "method": "Split_GPR 2-sided 90%",
+      "coverage": 0.9014,
+      "upper_bound_coverage": 0.9366,
+      "mean_width_gy": 3.3725,
+      "near_cov": 0.766,
+      "far_cov": 1.0
+    },
+    {
+      "method": "Split_GPR 1-sided Upper 90%",
+      "coverage": 0.9366,
+      "upper_bound_coverage": 0.9366,
+      "mean_width_gy": 1.4596,
+      "near_cov": 0.8723,
+      "far_cov": 1.0
+    },
+    {
+      "method": "CVPlus_ENet 2-sided 90%",
+      "coverage": 0.9155,
+      "upper_bound_coverage": 0.9437,
+      "mean_width_gy": 3.085,
+      "near_cov": 0.8085,
+      "far_cov": 1.0
+    },
+    {
+      "method": "CVPlus_ENet 1-sided Upper 90%",
+      "coverage": 0.9155,
+      "upper_bound_coverage": 0.9155,
+      "mean_width_gy": 1.2198,
+      "near_cov": 0.8298,
+      "far_cov": 1.0
+    },
+    {
+      "method": "CVPlus_GPR 2-sided 90%",
+      "coverage": 0.9366,
+      "upper_bound_coverage": 0.9577,
+      "mean_width_gy": 3.1887,
+      "near_cov": 0.8511,
+      "far_cov": 1.0
+    },
+    {
+      "method": "CVPlus_GPR 1-sided Upper 90%",
+      "coverage": 0.9014,
+      "upper_bound_coverage": 0.9014,
+      "mean_width_gy": 1.2465,
+      "near_cov": 0.7872,
+      "far_cov": 1.0
+    },
+    {
+      "method": "CVPlus_Hybrid 2-sided 90%",
+      "coverage": 0.9225,
+      "upper_bound_coverage": 0.9507,
+      "mean_width_gy": 3.1774,
+      "near_cov": 0.8298,
+      "far_cov": 1.0
+    },
+    {
+      "method": "CVPlus_Hybrid 1-sided Upper 90%",
+      "coverage": 0.9085,
+      "upper_bound_coverage": 0.9085,
+      "mean_width_gy": 1.2456,
+      "near_cov": 0.8085,
+      "far_cov": 1.0
+    }
+  ]
+}

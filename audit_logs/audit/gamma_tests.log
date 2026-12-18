@@ -1,0 +1,16 @@
+GAMMA_RUN 2026-11-30T18:07Z pymedphys-parity-v3
+PASS T1 identity ours PR=100%  PR=1.0000
+PASS T1 identity pymedphys PR=100%
+PASS T2 shift-4mm sensitivity 0.05<PR<0.90  ours=0.225
+PASS T2 aniso parity <=1.5pp (discrete<=interp)  0.2254 vs 0.2274
+PASS T2 analysed-count exact  12038 vs 12038
+PASS T3 peak-error PR<0.998 (peak fails)  ours=0.9947
+PASS T3 parity <=4pp  0.9947 vs 0.9962
+PASS T4 combined aniso parity <=1.5pp  0.2260 vs 0.2376
+PASS T5 mixed-grid parity <=3pp  0.0042 vs 0.0111
+PASS T6 explicit-norm parity <=4pp  0.9947 vs 0.9962
+PASS T6 analysed-count exact (10% cutoff semantics)  1312 vs 1312
+PASS T7 worst-case parity within declared 4pp, ours stricter  ours=0.5510 pmp=0.5860 gap=3.5pp
+
+12/12 passed in 179s
+GAMMA_EXIT:0

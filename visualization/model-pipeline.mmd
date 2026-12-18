@@ -1,0 +1,8 @@
+flowchart LR
+  IN[Input channels<br/>T1 T2 TV coch SDM Rx] --> ENC[3D residual U-Net<br/>fixed backbone]
+  ENC --> OUT[Dose field Gy<br/>sliding window]
+  OUT --> L[L = MAE + lt TV-reg<br/>+ lo coch-reg + lg grad]
+  OUT --> M[metrics: MAE-in-structure<br/>DVH gamma CI GI]
+  M --> S[paired Wilcoxon + Holm<br/>H5 distance strata]
+  IN -.ablate / move cochlea.-> X[behavior probes<br/>delta cochlea Dmean]
+  classDef s fill:#222,stroke:#888,color:#eee
