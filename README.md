@@ -22,6 +22,17 @@ Anatomy-conditioned prediction of mean cochlear radiation dose (`co_dmean_gy`) i
 
 ---
 
+## Dataset Versions: `v1` (Original) vs. `v2` (Fixed)
+
+| Version | File | What It Is | When to Use It |
+| :--- | :--- | :--- | :--- |
+| **`v1` (Original, Frozen)** | [`datasets/patient_feature_inventory_142.csv`](datasets/patient_feature_inventory_142.csv) | The original Dec 16 feature table used to train and evaluate the existing classical, 3D CNN, MedicalNet, and fusion models. Mixes polygon-vertex `min_dist_mm` with contour-boundary DTH/OVH (leaving `VS-SEG-009` at `0.0420 mm` from a zero-voxel stray polygon). | **Keep frozen for apples-to-apples comparisons** against the existing Dec 16 CNN and fusion predictions (`classical_v2_oof_142.csv`, `phase2_master_oof_142.csv`) without retraining all GPU runs. |
+| **`v2` (Audit-Fixed)** | [`datasets/geometry_features_v2_coherent_edt_ibsi_142.csv`](datasets/geometry_features_v2_coherent_edt_ibsi_142.csv) | The clean, fixed feature table built from one consistent 3D rasterized voxel pipeline (`Signed-EDT` + `IBSI-1` mesh features with `ddof=1`). Automatically ignores zero-voxel ghost polygons (`VS-SEG-009` becomes `2.3916 mm`). | **Use `v2` as your clean geometry standard** for any new model, feature engineering, or final scientific claims. |
+
+**Why keep mentioning `v1`?** Freezing `v1` proves we did not silently alter the dataset mid-project, while reporting `v2` alongside it proves that fixing the `VS-SEG-009` contour artifact leaves the overall scientific conclusions unchanged.
+
+---
+
 ## Quickstart: Reproduce the Geometry Baseline Benchmark (Track A)
 
 No raw DICOMs or GPU are required to reproduce the `n = 142` tabular baselines, invariance checks, and solver diagnostics:

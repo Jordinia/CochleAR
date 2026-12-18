@@ -19,6 +19,9 @@ Concise protocol for reproducing the frozen `n = 142` geometry baseline suite an
 
 Full methodology, literature provenance, and worked examples are documented in [geometry-baseline-methodology-and-validation.md](geometry-baseline-methodology-and-validation.md), and the 5-gate independent adversarial audit is in [geometry-baseline-independent-audit-and-acceptance.md](geometry-baseline-independent-audit-and-acceptance.md). Historical benchmark reference commit: `9fbc3f49aceb18c04866cdb15043738222a94678`. Do not overwrite `patient_feature_inventory_142.csv` or alter `fold` when comparing against the Dec 16 deep learning results.
 
+- **What `v1` vs `v2` means:** `v1` (`patient_feature_inventory_142.csv`) is the **original frozen table** used by all existing Dec 16 classical and 3D CNN/fusion runs; `v2` (`geometry_features_v2_coherent_edt_ibsi_142.csv`) is the **audit-fixed table** using one consistent 3D rasterized `Signed-EDT` + `IBSI-1` pipeline (which fixes `VS-SEG-009`'s stray zero-voxel polygon `0.0420 -> 2.3916 mm`).
+- **Which one to use:** Use **`v2`** for any new geometry-based model or clean scientific reporting; keep **`v1`** only for direct apples-to-apples comparisons against the already-trained Dec 16 CNN and fusion results.
+
 ---
 
 ## 2. Exact Commands to Reproduce Locally (Track A Tabular vs Track B Full Pipeline)

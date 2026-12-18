@@ -176,6 +176,12 @@ Mapping audit findings onto [phase2_master_comparison_142.csv](../evaluation/pha
 
 ## 7. Bobby & Lee Team Handoff Contract
 
+### 7.0 Which Dataset Version Should You Use (`v1` vs `v2`)?
+
+- **`v1` (`datasets/patient_feature_inventory_142.csv`) — Original Frozen Table:** Used by all existing Dec 16 classical, 3D CNN, MedicalNet, and fusion runs (`phase2_master_oof_142.csv`). It mixes polygon-vertex `min_dist_mm` with densified-contour DTH/OVH, so `VS-SEG-009` shows `0.0420 mm` from a zero-voxel stray polygon.
+- **`v2` (`datasets/geometry_features_v2_coherent_edt_ibsi_142.csv`) — Fixed Coherent Table:** Built from one consistent 3D rasterized voxel pipeline (`Signed-EDT` + `IBSI-1` with `ddof=1`), resolving `VS-SEG-009` (`2.3916 mm`).
+- **Rule of thumb:** Use **`v2`** as the clean geometry standard for new experiments and final claims, and keep **`v1`** as the frozen reference whenever comparing directly against the already-trained Dec 16 CNN/fusion OOF predictions without retraining all GPU runs.
+
 ### 7.1 Mandatory Benchmark Rules
 
 1. **Separate frozen `v1` from coherent `v2` and sub-voxel targets:** Join OOF comparisons strictly on `patient` (`142`) and frozen `fold` (`0..4`) against [geometry-baseline-oof-142.csv](../evaluation/geometry-baseline-oof-142.csv). Report `v1` comparisons against `G2` (`0.6167 Gy`), `G2b` (`0.6134 Gy`), `G3_GPR` (`0.6211 Gy`), `H_CrossFit` (`0.6132 Gy`), and `Nested_Cum_Selector_ENet` (`0.6350 Gy`); report voxel-coherent comparisons against [geometry_features_v2_coherent_edt_ibsi_142.csv](../datasets/geometry_features_v2_coherent_edt_ibsi_142.csv) (`G3 = 0.6241`, `G2b = 0.6263`, `G2 = 0.6327 Gy`). Never drop `VS-SEG-009`, `VS-SEG-128`, or `VS-SEG-236` silently.
