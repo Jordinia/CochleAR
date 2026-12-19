@@ -70,11 +70,28 @@ Pure voxel 3D CNNs (`D1`–`D4`, `M2`–`M3`) read 3D tensor caches directly ([`
 - **Frozen MedicalNet (`M2`, `M3`):** [`scripts/train_med3d_phase2.py`](../scripts/train_med3d_phase2.py) (`main`, `L220–343`), launched by [`scripts/run_phase2_gpu_queue.py`](../scripts/run_phase2_gpu_queue.py) (`L60–84`).
 - **Hybrid base table protocol:** Nested-CV ElasticNet base generation follows [`scripts/generate_hybrid_base_table.py`](../scripts/generate_hybrid_base_table.py), evaluated on the coherent geometry features and passed to [`scripts/train_3d_cnn.py`](../scripts/train_3d_cnn.py) via `--hybrid_csv`.
 
+### Deep Learning Ablations
+
+The numbers in Table 2 are sorted by MAE, which hides the paired comparisons. Grouped by ablation axis:
+
+| Ablation | Baseline (MAE, `Gy`) | Variant (MAE, `Gy`) | Delta (`Gy`) |
+| :--- | :--- | :--- | :---: |
+| **MRI vs. no MRI (`1.0 mm` 3D CNN, 3-seed)** | `D1` no MRI: `0.6085` | `D2` `T1+T2`: `0.6437` | `+0.0352` worse |
+| **MRI vs. no MRI (`0.5 mm` 3D CNN, 3-seed)** | `D3` no MRI: `0.6255` | `D4` `T1+T2`: `0.6901` | `+0.0646` worse |
+| **MRI vs. no MRI (`1.0 mm` Hybrid, 3-seed)** | `H1` no MRI: `0.6409` | `H2` `T1+T2`: `0.6436` | `+0.0027` worse |
+| **MRI vs. no MRI (`1.0 mm` frozen Med3D, 3-seed)** | `M1` no MRI: `0.6146` | `M2` official: `0.6135` · `M3` random: `0.6056` | `-0.0011` / `-0.0090` |
+| **Single MRI modality (`1.0 mm`, `s42` only)** | `D1` no MRI: `0.6219` | `D6` `T1`: `0.6416` · `D5` `T2`: `0.6634` · `D2` `T1+T2`: `0.6768` | `+0.0197` / `+0.0415` / `+0.0549` worse |
+| **Resolution (`1.0 mm` vs. `0.5 mm`, no MRI, 3-seed)** | `D1` `1.0 mm`: `0.6085` | `D3` `0.5 mm`: `0.6255` | `+0.0170` worse |
+| **Resolution (`1.0 mm` vs. `0.5 mm`, `T1+T2`, 3-seed)** | `D2` `1.0 mm`: `0.6437` | `D4` `0.5 mm`: `0.6901` | `+0.0464` worse |
+
+- **Not yet ablated on 3D CNNs:** We have not run a tumor-volume-removed CNN ablation (unlike Elastic Net), and `D5`, `D6`, and SDM channel variants (`D1_masks_tvsdm_s42`: `0.5873 Gy`; `D1_masks_only_s42`: `0.6346 Gy`) are single-seed (`s42`) only in [`phase2_master_comparison_142.csv`](../evaluation/phase2/phase2_master_comparison_142.csv).
+- **Source:** `D1`–`D6` and `M1`–`M3` come from [`evaluation/phase2/phase2_master_comparison_142.csv`](../evaluation/phase2/phase2_master_comparison_142.csv); `H1`/`H2` come from [`evaluation/hybrid_v2_comparison_142.csv`](../evaluation/hybrid_v2_comparison_142.csv).
+
 ---
 
-## 3. Why `D1`–`D4` Stayed Identical to Tuesday's `v1` Run While `H1` and `H2` Changed
+## 3. Why `D1`–`D4` and `M1`–`M3` Stayed Identical to Tuesday's `v1` Run While `H1` and `H2` Changed
 
-- **`D1`–`D4` (`0.6085`–`0.6901 Gy`) did not change:** Those models take 3D rasterized MRI, mask, and signed-distance-map cubes directly from `.npz` files alongside `rx_gy`, `fold`, and `co_dmean_gy`. They never read the tabular geometry columns from `v1` (`patient_feature_inventory_142.csv`), so their inputs and targets are identical to Tuesday's run.
+- **`D1`–`D4` (`0.6085`–`0.6901 Gy`) and `M1`–`M3` (`0.6056`–`0.6146 Gy`) did not change:** Those models take 3D rasterized MRI, mask, and signed-distance-map cubes directly from `.npz` files alongside `rx_gy`, `fold`, and `co_dmean_gy`. They never read the tabular geometry columns from `v1` (`patient_feature_inventory_142.csv`), so their inputs and targets are identical to Tuesday's run.
 - **`H1` (`0.6409 Gy`) and `H2` (`0.6436 Gy`) changed:** Hybrid models train in two stages. Stage 1 runs ElasticNet on the 19 tabular CSV geometry features to produce a base prediction (`base_pred`), and Stage 2 trains a 3D CNN on the residual (`y - base_pred`). Switching Stage 1 from `v1` (`0.6167 Gy`) to the coherent geometry CSV (`0.6327 Gy`) changed `base_pred`, which shifted the residual targets fed into the CNN.
 
 ---
