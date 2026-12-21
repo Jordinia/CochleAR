@@ -177,12 +177,16 @@ def run_step(name, cmds, env_extra, dry):
 # ------------------------------------------------------------------ comparison
 # columns / JSON keys that hold run times, paths or software versions (not results): not compared
 SKIP_COL = re.compile(r"(^|_)(sec|secs|seconds|time|elapsed|runtime|path|file|folder|dir)$", re.I)
-SKIP_KEY = re.compile(r"(^|_)(sec|secs|seconds|minutes|time|elapsed|runtime|path|file|folder|dir|host|node|date|commit|"
-                      r"python|torch|cuda|device|version|md5|workers)$", re.I)
+SKIP_KEY = re.compile(r"((^|_)(sec|secs|path|file|folder|dir|host|node|date|commit|python|torch|cuda|device|version|md5|"
+                      r"workers)$|job_id|minutes|seconds|elapsed|runtime|(^|_)time(_|$))", re.I)
+# differences this small are floating-point noise between machines (some saved files were made on a laptop)
+FLOAT_NOISE = 1e-9
 SKIP_LINE = re.compile(r"(/home/|/Users/|/private/|/tmp/|/scratch/|\b\d+(\.\d+)? ?(sec|s|min)\b|elapsed|took|SLURM_JOB_ID|pid )", re.I)
 
 
 def compare_csv(a, b, tol):
+    if Path(a).read_text().strip() == "" and Path(b).read_text().strip() == "":
+        return True, "both files empty (no comparison was run, as in the original)", []
     x, y = pd.read_csv(a), pd.read_csv(b)
     cols = []
     if list(x.columns) != list(y.columns):
@@ -212,6 +216,8 @@ def compare_csv(a, b, tol):
         else:
             same = u.fillna("<NA>").astype(str).tolist() == v.fillna("<NA>").astype(str).tolist()
         ok &= bool(same)
+    if not ok and worst <= FLOAT_NOISE and all(c["max |diff|"] <= FLOAT_NOISE for c in cols):
+        return "NOISE", f"max |diff| {worst:.3g} (float noise between machines)", cols
     return ok, f"max |diff| {worst:.3g}", cols
 
 
@@ -254,7 +260,8 @@ def compare_step(name, committed, report_files, report_cols, tol):
             ok, note, cols = fn(run / fname, ref / fname, tol)
         except Exception as e:  # noqa: BLE001
             ok, note, cols = False, f"could not compare: {type(e).__name__}: {e}", []
-        report_files.append({"step": name, "file": f"{committed}/{fname}", "result": "PASS" if ok else "FAIL", "detail": note})
+        result = "PASS (float noise)" if ok == "NOISE" else ("PASS" if ok else "FAIL")
+        report_files.append({"step": name, "file": f"{committed}/{fname}", "result": result, "detail": note})
         for c in cols:
             report_cols.append({"step": name, "file": fname, **c})
 
@@ -315,8 +322,10 @@ def main():
     files.to_csv(RUNS / "report_files.csv", index=False)
     cols.to_csv(RUNS / "report_columns.csv", index=False)
     n_fail = int((files["result"] == "FAIL").sum())
+    n_noise = int((files["result"] == "PASS (float noise)").sum())
     lines = ["# Reproduction report", "", f"Compared {len(files)} files ({len(cols)} prediction columns): "
-             f"{len(files) - n_fail} PASS, {n_fail} FAIL. Tolerance {args.tol}.", "",
+             f"{len(files) - n_fail - n_noise} PASS (exact), {n_noise} PASS (float noise below {FLOAT_NOISE:g}), {n_fail} FAIL. "
+             f"Tolerance {args.tol}.", "",
              "| step | file | result | detail |", "|---|---|---|---|"]
     lines += [f"| {r.step} | {r.file} | {r.result} | {r.detail} |" for r in files.itertuples()]
     (RUNS / "REPORT.md").write_text("\n".join(lines) + "\n")
