@@ -15,7 +15,9 @@ AIIM Group 4 final project (NTU). We predict the mean cochlear dose of Gamma Kni
 | Elastic Net, normalized (19 geo) | 0.626 |
 | Median guess | 0.758 |
 
-MRI adds nothing beyond the masks. As a plan check (CochleAR), the model flags 46% of deliberately worsened plans that a 4 Gy rule cannot see.
+MRI adds nothing beyond the masks. CochleAR can be used at two moments:
+- **Before planning**: the per-patient range warns when the anatomy puts the 4 Gy objective at risk (18 to 22 of the 26 plans above 4 Gy caught) and can clear clearly low-dose patients (up to 43 with no miss).
+- **After planning**: the same range is a plan check; it flags 46% of deliberately worsened plans that are still under 4 Gy, which a 4 Gy rule cannot see, at the same alarm rate.
 
 ## Start here
 

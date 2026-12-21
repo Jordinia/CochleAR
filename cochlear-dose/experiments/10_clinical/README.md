@@ -2,6 +2,11 @@
 
 **Question.** What is each model worth in practice: flagging plans above 4 Gy, ruling patients out, and checking finished plans (CochleAR)?
 
+The scripts cover the two ways to use CochleAR (report section 8):
+- **Before planning** (expected dose and range against the 4 Gy objective): `flag_metrics*.py` (sorting and rule-out), `warning_conformal.py`, `warning_group_check.py`, `warning_robustness.py`.
+- **After planning** (plan check against the plan's own cochlear dose): `plan_check_flags.py`, `plan_check_planted.py`, `plan_check_planted_groups.py`, `plan_check_cross4.py`, `group_flag_check.py`.
+- Both: `gcag_vs_pointnet.py` compares GCAG versions with PointNet in each framing.
+
 Run everything from the `cochlear-dose/` folder (the one with `HANDOFF.md`). SLURM jobs read `PROJECT` (default: the folder you submit from), `ENV_PATH` and `REPO` (default: the folder above `cochlear-dose/`); see `HANDOFF.md`. None of these train anything; they read saved predictions (and, where noted, the T1 cubes from `06`). Each script's docstring states the rule fixed before running.
 
 | Script | Question | Log | Output | Result |
