@@ -1,0 +1,24 @@
+# Data: never commit
+/dataset/*
+!/dataset/README.md
+*.dcm
+*.npz
+experiments/00_dataset_inspection/series.csv
+experiments/00_dataset_inspection/series_metadata.csv
+
+# Environments, SLURM logs (cochlear-dose/logs), caches
+/env-*/
+/logs/
+__pycache__/
+*.pyc
+.DS_Store
+.claude/
+
+# LaTeX build files
+reports/*.aux
+reports/*.fdb_latexmk
+reports/*.fls
+reports/*.log
+reports/*.out
+reports/*.toc
+/verification/runs/

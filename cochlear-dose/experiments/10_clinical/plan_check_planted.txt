@@ -1,0 +1,124 @@
+n=142  flag = planned cochlear mean > model's 80% upper bound (anatomy unchanged, bound unchanged)
+
+== Planted shifts: cochlear dose added and tumour coverage (fraction of tumour >= Rx)
+original coverage: median 0.904 [5th pct 0.816]
+  0.5 mm: added dose median 0.36 Gy (Near 0.67 | middle 0.40 | far 0.22) | coverage median 0.884, loss 0.016 | planted > 4 Gy: 31
+  1.0 mm: added dose median 0.77 Gy (Near 1.42 | middle 0.86 | far 0.47) | coverage median 0.851, loss 0.050 | planted > 4 Gy: 50
+  1.5 mm: added dose median 1.27 Gy (Near 2.23 | middle 1.38 | far 0.74) | coverage median 0.808, loss 0.093 | planted > 4 Gy: 79
+  2.0 mm: added dose median 1.86 Gy (Near 3.20 | middle 2.07 | far 1.06) | coverage median 0.759, loss 0.144 | planted > 4 Gy: 104
+
+== False alarms on the original 142 plans
+  Median guess 28 | Distance + Rx (linear) 29 | Gaussian process (19 geo) 27 | Elastic Net, normalized (19 geo) 26 | PointNet: points + 19 geo 30 | GCAG: points + 19 geo 27 | U-Net, full dose map 27 | 4 Gy rule 26
+
+== Detection of planted plans (flagged / n); 'under 4' = planted plans still <= 4 Gy; groups = Near/middle/far
+-- shift 0.5 mm: planted plans still <= 4 Gy: 111
+   4 Gy rule                          all 0.22 ( 31) | under 4: 0.00 (  0/111) | groups 0.47/0.18/0.04
+   Median guess                       all 0.27 ( 38) | under 4: 0.07 (  8/111) | groups 0.44/0.24/0.14
+   Distance + Rx (linear)             all 0.31 ( 44) | under 4: 0.13 ( 14/111) | groups 0.44/0.20/0.31
+   Gaussian process (19 geo)          all 0.39 ( 55) | under 4: 0.24 ( 27/111) | groups 0.49/0.34/0.35
+   Elastic Net, normalized (19 geo)   all 0.36 ( 51) | under 4: 0.21 ( 23/111) | groups 0.40/0.40/0.29
+   PointNet: points + 19 geo          all 0.38 ( 54) | under 4: 0.23 ( 26/111) | groups 0.49/0.38/0.29
+   GCAG: points + 19 geo              all 0.35 ( 49) | under 4: 0.21 ( 23/111) | groups 0.42/0.34/0.29
+   U-Net, full dose map               all 0.34 ( 48) | under 4: 0.20 ( 22/111) | groups 0.35/0.34/0.33
+-- shift 1.0 mm: planted plans still <= 4 Gy: 92
+   4 Gy rule                          all 0.35 ( 50) | under 4: 0.00 (  0/92) | groups 0.74/0.30/0.06
+   Median guess                       all 0.41 ( 58) | under 4: 0.12 ( 11/92) | groups 0.67/0.36/0.22
+   Distance + Rx (linear)             all 0.38 ( 54) | under 4: 0.16 ( 15/92) | groups 0.51/0.28/0.37
+   Gaussian process (19 geo)          all 0.59 ( 84) | under 4: 0.46 ( 42/92) | groups 0.63/0.68/0.47
+   Elastic Net, normalized (19 geo)   all 0.63 ( 89) | under 4: 0.49 ( 45/92) | groups 0.67/0.72/0.49
+   PointNet: points + 19 geo          all 0.63 ( 90) | under 4: 0.49 ( 45/92) | groups 0.67/0.74/0.49
+   GCAG: points + 19 geo              all 0.61 ( 87) | under 4: 0.46 ( 42/92) | groups 0.65/0.72/0.47
+   U-Net, full dose map               all 0.57 ( 81) | under 4: 0.47 ( 43/92) | groups 0.56/0.66/0.49
+-- shift 1.5 mm: planted plans still <= 4 Gy: 63
+   4 Gy rule                          all 0.56 ( 79) | under 4: 0.00 (  0/63) | groups 0.84/0.72/0.14
+   Median guess                       all 0.62 ( 88) | under 4: 0.17 ( 11/63) | groups 0.79/0.76/0.33
+   Distance + Rx (linear)             all 0.61 ( 86) | under 4: 0.24 ( 15/63) | groups 0.77/0.64/0.43
+   Gaussian process (19 geo)          all 0.82 (117) | under 4: 0.65 ( 41/63) | groups 0.81/0.94/0.71
+   Elastic Net, normalized (19 geo)   all 0.82 (116) | under 4: 0.65 ( 41/63) | groups 0.84/0.92/0.69
+   PointNet: points + 19 geo          all 0.83 (118) | under 4: 0.68 ( 43/63) | groups 0.84/0.94/0.71
+   GCAG: points + 19 geo              all 0.82 (117) | under 4: 0.67 ( 42/63) | groups 0.81/0.94/0.71
+   U-Net, full dose map               all 0.81 (115) | under 4: 0.63 ( 40/63) | groups 0.86/0.88/0.69
+-- shift 2.0 mm: planted plans still <= 4 Gy: 38
+   4 Gy rule                          all 0.73 (104) | under 4: 0.00 (  0/38) | groups 1.00/0.94/0.29
+   Median guess                       all 0.87 (123) | under 4: 0.53 ( 20/38) | groups 0.98/1.00/0.63
+   Distance + Rx (linear)             all 0.89 (127) | under 4: 0.74 ( 28/38) | groups 0.91/0.94/0.84
+   Gaussian process (19 geo)          all 0.92 (131) | under 4: 0.82 ( 31/38) | groups 0.91/1.00/0.86
+   Elastic Net, normalized (19 geo)   all 0.92 (130) | under 4: 0.76 ( 29/38) | groups 0.93/1.00/0.82
+   PointNet: points + 19 geo          all 0.92 (131) | under 4: 0.82 ( 31/38) | groups 0.91/1.00/0.86
+   GCAG: points + 19 geo              all 0.92 (130) | under 4: 0.82 ( 31/38) | groups 0.88/1.00/0.86
+   U-Net, full dose map               all 0.94 (134) | under 4: 0.92 ( 35/38) | groups 0.91/0.98/0.94
+-- +0.5 Gy: planted plans still <= 4 Gy: 108
+   4 Gy rule                          all 0.24 ( 34) | under 4: 0.00 (  0/108) | groups 0.44/0.24/0.06
+   Median guess                       all 0.31 ( 44) | under 4: 0.10 ( 11/108) | groups 0.42/0.28/0.24
+   Distance + Rx (linear)             all 0.33 ( 47) | under 4: 0.15 ( 16/108) | groups 0.37/0.24/0.39
+   Gaussian process (19 geo)          all 0.46 ( 66) | under 4: 0.34 ( 37/108) | groups 0.37/0.44/0.57
+   Elastic Net, normalized (19 geo)   all 0.45 ( 64) | under 4: 0.32 ( 35/108) | groups 0.37/0.46/0.51
+   PointNet: points + 19 geo          all 0.46 ( 65) | under 4: 0.35 ( 38/108) | groups 0.35/0.50/0.51
+   GCAG: points + 19 geo              all 0.44 ( 62) | under 4: 0.31 ( 34/108) | groups 0.30/0.50/0.49
+   U-Net, full dose map               all 0.45 ( 64) | under 4: 0.34 ( 37/108) | groups 0.30/0.44/0.59
+-- +1.0 Gy: planted plans still <= 4 Gy: 86
+   4 Gy rule                          all 0.39 ( 56) | under 4: 0.00 (  0/86) | groups 0.58/0.38/0.24
+   Median guess                       all 0.52 ( 74) | under 4: 0.22 ( 19/86) | groups 0.56/0.52/0.49
+   Distance + Rx (linear)             all 0.46 ( 66) | under 4: 0.21 ( 18/86) | groups 0.42/0.38/0.59
+   Gaussian process (19 geo)          all 0.75 (106) | under 4: 0.65 ( 56/86) | groups 0.56/0.76/0.90
+   Elastic Net, normalized (19 geo)   all 0.74 (105) | under 4: 0.66 ( 57/86) | groups 0.51/0.78/0.90
+   PointNet: points + 19 geo          all 0.77 (109) | under 4: 0.66 ( 57/86) | groups 0.58/0.82/0.88
+   GCAG: points + 19 geo              all 0.75 (107) | under 4: 0.66 ( 57/86) | groups 0.53/0.78/0.92
+   U-Net, full dose map               all 0.69 ( 98) | under 4: 0.63 ( 54/86) | groups 0.40/0.74/0.90
+-- +1.5 Gy: planted plans still <= 4 Gy: 40
+   4 Gy rule                          all 0.72 (102) | under 4: 0.00 (  0/40) | groups 0.81/0.74/0.61
+   Median guess                       all 0.82 (117) | under 4: 0.45 ( 18/40) | groups 0.74/0.86/0.86
+   Distance + Rx (linear)             all 0.75 (106) | under 4: 0.40 ( 16/40) | groups 0.60/0.70/0.92
+   Gaussian process (19 geo)          all 0.89 (126) | under 4: 0.82 ( 33/40) | groups 0.70/0.94/1.00
+   Elastic Net, normalized (19 geo)   all 0.88 (125) | under 4: 0.82 ( 33/40) | groups 0.67/0.96/0.98
+   PointNet: points + 19 geo          all 0.91 (129) | under 4: 0.88 ( 35/40) | groups 0.72/0.98/1.00
+   GCAG: points + 19 geo              all 0.87 (123) | under 4: 0.82 ( 33/40) | groups 0.63/0.94/1.00
+   U-Net, full dose map               all 0.83 (118) | under 4: 0.78 ( 31/40) | groups 0.53/0.94/0.98
+
+== AUC original vs planted (score = (planned - predicted)/sigma; 'planned dose alone' = no anatomy)
+                                      shift 0.5 mm shift 1.0 mm shift 1.5 mm shift 2.0 mm     +0.5 Gy     +1.0 Gy     +1.5 Gy
+   planned dose alone                       0.634       0.740       0.813       0.867       0.677       0.793       0.860
+   Median guess                             0.629       0.740       0.826       0.891       0.678       0.802       0.890
+   Distance + Rx (linear)                   0.629       0.738       0.829       0.909       0.668       0.787       0.871
+   Gaussian process (19 geo)                0.645       0.778       0.878       0.938       0.702       0.843       0.918
+   Elastic Net, normalized (19 geo)         0.642       0.772       0.872       0.934       0.694       0.836       0.915
+   PointNet: points + 19 geo                0.654       0.783       0.874       0.933       0.705       0.847       0.924
+   GCAG: points + 19 geo                    0.657       0.788       0.882       0.940       0.707       0.848       0.923
+   U-Net, full dose map                     0.651       0.786       0.888       0.952       0.709       0.851       0.924
+
+== Primary: 1.0 mm shift, 92 patients whose planted plan is still <= 4 Gy; AUC model - planned dose alone (paired bootstrap, 2000 draws)
+   planned dose alone AUC 0.860
+   Median guess                       AUC 0.836 | diff -0.025 [-0.039, -0.011]
+   Distance + Rx (linear)             AUC 0.793 | diff -0.067 [-0.106, -0.025]
+   Gaussian process (19 geo)          AUC 0.815 | diff -0.045 [-0.086, -0.001]
+   Elastic Net, normalized (19 geo)   AUC 0.802 | diff -0.059 [-0.103, -0.012]
+   PointNet: points + 19 geo          AUC 0.810 | diff -0.050 [-0.093, -0.007]
+   GCAG: points + 19 geo              AUC 0.824 | diff -0.036 [-0.079, +0.007]
+   U-Net, full dose map               AUC 0.810 | diff -0.050 [-0.092, -0.003]
+
+== Post hoc (a): AUC on all 142, model - planned dose alone, paired bootstrap
+   shift 0.5 mm Gaussian process +0.011 [-0.013, +0.031] | PointNet +0.020 [-0.006, +0.045] | GCAG +0.023 [-0.001, +0.048] | Median guess -0.006 [-0.014, +0.002]
+   shift 1.0 mm Gaussian process +0.038 [+0.005, +0.069] | PointNet +0.043 [+0.010, +0.074] | GCAG +0.048 [+0.015, +0.079] | Median guess -0.000 [-0.009, +0.010]
+   shift 1.5 mm Gaussian process +0.065 [+0.031, +0.094] | PointNet +0.061 [+0.029, +0.091] | GCAG +0.068 [+0.038, +0.100] | Median guess +0.012 [+0.000, +0.026]
+   shift 2.0 mm Gaussian process +0.071 [+0.044, +0.097] | PointNet +0.065 [+0.040, +0.089] | GCAG +0.072 [+0.047, +0.095] | Median guess +0.024 [+0.011, +0.039]
+   +0.5 Gy      Gaussian process +0.025 [-0.006, +0.052] | PointNet +0.028 [-0.003, +0.057] | GCAG +0.030 [+0.002, +0.058] | Median guess +0.001 [-0.007, +0.010]
+   +1.0 Gy      Gaussian process +0.050 [+0.011, +0.085] | PointNet +0.053 [+0.018, +0.087] | GCAG +0.055 [+0.020, +0.088] | Median guess +0.009 [-0.001, +0.022]
+   +1.5 Gy      Gaussian process +0.057 [+0.024, +0.090] | PointNet +0.064 [+0.031, +0.096] | GCAG +0.062 [+0.029, +0.097] | Median guess +0.030 [+0.014, +0.048]
+
+== Post hoc (b): raw-dose rule 'planned > 3.79 Gy' (same 27 false alarms as the Gaussian process) vs Gaussian process / PointNet flag
+   shift 0.5 mm raw 0.27 (under 4: 7/111) | Gaussian process 0.39 (under 4: 27/111) | PointNet 0.38 (under 4: 26/111)
+   shift 1.0 mm raw 0.44 (under 4: 12/92) | Gaussian process 0.59 (under 4: 42/92) | PointNet 0.63 (under 4: 45/92)
+   shift 1.5 mm raw 0.62 (under 4: 9/63) | Gaussian process 0.82 (under 4: 41/63) | PointNet 0.83 (under 4: 43/63)
+   shift 2.0 mm raw 0.85 (under 4: 16/38) | Gaussian process 0.92 (under 4: 31/38) | PointNet 0.92 (under 4: 31/38)
+   +0.5 Gy      raw 0.29 (under 4: 7/108) | Gaussian process 0.46 (under 4: 37/108) | PointNet 0.46 (under 4: 38/108)
+   +1.0 Gy      raw 0.53 (under 4: 19/86) | Gaussian process 0.75 (under 4: 56/86) | PointNet 0.77 (under 4: 57/86)
+   +1.5 Gy      raw 0.85 (under 4: 19/40) | Gaussian process 0.89 (under 4: 33/40) | PointNet 0.91 (under 4: 35/40)
+
+== Post hoc (c): every model at exactly 27 false alarms (flag the 27 highest scores (planned - predicted)/sigma among the original plans; same cut applied to planted plans). Caught overall | under 4 Gy
+   shift 0.5 mm raw 38 | 7/111 ; Median guess 39 | 9 ; Distance + Rx 45 | 16 ; Gaussian process 58 | 29 ; Elastic Net, normalized 51 | 23 ; PointNet 52 | 24 ; GCAG 47 | 21 ; U-Net, full dose map 49 | 23
+   shift 1.0 mm raw 62 | 12/92 ; Median guess 59 | 12 ; Distance + Rx 55 | 16 ; Gaussian process 87 | 45 ; Elastic Net, normalized 82 | 39 ; PointNet 88 | 44 ; GCAG 84 | 40 ; U-Net, full dose map 83 | 45
+   shift 1.5 mm raw 88 | 9/63 ; Median guess 91 | 13 ; Distance + Rx 89 | 18 ; Gaussian process 119 | 43 ; Elastic Net, normalized 113 | 38 ; PointNet 118 | 43 ; GCAG 117 | 43 ; U-Net, full dose map 113 | 39
+   shift 2.0 mm raw 120 | 16/38 ; Median guess 124 | 21 ; Distance + Rx 127 | 27 ; Gaussian process 132 | 31 ; Elastic Net, normalized 130 | 29 ; PointNet 130 | 30 ; GCAG 130 | 31 ; U-Net, full dose map 134 | 35
+   +0.5 Gy      raw 41 | 7/108 ; Median guess 44 | 11 ; Distance + Rx 47 | 16 ; Gaussian process 68 | 39 ; Elastic Net, normalized 59 | 30 ; PointNet 60 | 33 ; GCAG 58 | 31 ; U-Net, full dose map 64 | 37
+   +1.0 Gy      raw 75 | 19/86 ; Median guess 74 | 19 ; Distance + Rx 65 | 17 ; Gaussian process 109 | 57 ; Elastic Net, normalized 104 | 56 ; PointNet 106 | 55 ; GCAG 105 | 55 ; U-Net, full dose map 101 | 55
+   +1.5 Gy      raw 121 | 19/40 ; Median guess 117 | 18 ; Distance + Rx 107 | 16 ; Gaussian process 126 | 32 ; Elastic Net, normalized 123 | 32 ; PointNet 129 | 35 ; GCAG 124 | 34 ; U-Net, full dose map 121 | 32

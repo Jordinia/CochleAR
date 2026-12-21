@@ -1,0 +1,22 @@
+Fundus proxy probe (v2). Merged 142 patients; Near = min_dist < 1.83 mm (n = 43); CISS n = 124; usable cap_mm3 n = 141. Rule fixed 2026-12-21 before the run (see docstring).
+
+errors: 1 VS-SEG-133: ValueError('T1 frame only, fluid not measured')
+cap present (>= 2.0 mm3): 63 of 141; median cap 1.6 mm3
+
+== Spearman rho with GCAG residual (pred - planned); expected rho > 0
+  Near CISS (PRIMARY)    cap_mm3         rho +0.088  p 0.610  n 36
+  Near CISS (PRIMARY)    tip_fluid_frac  rho +0.043  p 0.801  n 36
+  All CISS               cap_mm3         rho -0.033  p 0.715  n 124
+  All CISS               tip_fluid_frac  rho -0.003  p 0.976  n 124
+  Near all scans         cap_mm3         rho +0.034  p 0.831  n 43
+  Near all scans         tip_fluid_frac  rho +0.067  p 0.669  n 43
+  All                    cap_mm3         rho -0.037  p 0.664  n 141
+  All                    tip_fluid_frac  rho +0.006  p 0.940  n 141
+
+== Verdict (primary): FAIL: rho +0.088, p 0.610 -> stop the fundus idea
+
+== Reported, not part of the rule
+  Near CISS mean residual: cap present -0.153 (n 8) vs absent -0.143 (n 28), Mann-Whitney p 0.837
+  CISS cap_mm3         vs min_dist rho +0.429 (p 0.000); vs planned dose after min_dist rho +0.068 (p 0.452), n 124
+  CISS tip_fluid_frac  vs min_dist rho +0.397 (p 0.000); vs planned dose after min_dist rho +0.040 (p 0.661), n 124
+  QA sheet: fundus_proxy_qa.png (VS-SEG-189, VS-SEG-086, VS-SEG-005, VS-SEG-046, VS-SEG-040, VS-SEG-246, VS-SEG-045, VS-SEG-199, VS-SEG-094, VS-SEG-176, VS-SEG-053, VS-SEG-048)

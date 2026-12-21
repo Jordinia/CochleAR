@@ -1,0 +1,10 @@
+PyTorch 2.16.0+cu132 | device=cuda | arms=['gcag_no_geo'] | seeds=5 | n=142 | T1 usable 134, T2 usable 141, point doses 141
+
+== GCAG without 19 geo (points + Rx) ({'glob': 'rx'})
+{"arm": "gcag_no_geo", "fold": 0, "seed": 0, "best_epoch": 33, "inner_val_mae_gy": 0.6686, "test_mae_gy": 0.7619, "gate_gap": NaN, "gate_points": NaN, "n_params": 21781, "sec": 5.9}
+{"arm": "gcag_no_geo", "fold": 0, "seed": 1, "best_epoch": 101, "inner_val_mae_gy": 0.6661, "test_mae_gy": 0.6759, "gate_gap": NaN, "gate_points": NaN, "n_params": 21781, "sec": 6.4}
+{"arm": "gcag_no_geo", "fold": 0, "seed": 2, "best_epoch": 79, "inner_val_mae_gy": 0.5349, "test_mae_gy": 0.5743, "gate_gap": NaN, "gate_points": NaN, "n_params": 21781, "sec": 5.5}
+{"arm": "gcag_no_geo", "fold": 0, "seed": 3, "best_epoch": 25, "inner_val_mae_gy": 0.5635, "test_mae_gy": 0.7489, "gate_gap": NaN, "gate_points": NaN, "n_params": 21781, "sec": 2.7}
+{"arm": "gcag_no_geo", "fold": 0, "seed": 4, "best_epoch": 30, "inner_val_mae_gy": 0.5747, "test_mae_gy": 0.8843, "gate_gap": NaN, "gate_points": NaN, "n_params": 21781, "sec": 3.1}
+GCAG without 19 geo (points + Rx) (folds [0]): MAE on these folds = 0.68498 Gy
+Parts saved; run --merge-only when all arms are done.

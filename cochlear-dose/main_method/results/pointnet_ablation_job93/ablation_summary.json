@@ -1,0 +1,61 @@
+{
+  "better_geometry_baseline": "G3",
+  "baseline_mae_gy": {
+    "G2b": 0.6262726795403027,
+    "G3": 0.624134866747186
+  },
+  "job92_reproduction": {
+    "job92_mae_gy": 0.5727693485332207,
+    "b_rerun_mae_gy": 0.5727693485332207,
+    "mae_diff_gy": 0.0,
+    "max_abs_patient_diff_gy": 0.0,
+    "mean_abs_patient_diff_gy": 0.0
+  },
+  "interpretation": {
+    "dl_beats_geometry_B_vs_best": {
+      "ensemble_beats": true,
+      "ensemble_hit_subgroups": [
+        "All",
+        "Near"
+      ],
+      "single_seeds_beat_All": "0/5",
+      "single_seeds_beat_Near": "1/5"
+    },
+    "dl_beats_geometry_C0_vs_best": {
+      "ensemble_beats": false,
+      "ensemble_hit_subgroups": [],
+      "single_seeds_beat_All": "0/5",
+      "single_seeds_beat_Near": "0/5"
+    },
+    "shape_helps_B_vs_C0": {
+      "ensemble_beats": true,
+      "ensemble_hit_subgroups": [
+        "All",
+        "Near"
+      ],
+      "single_seeds_beat_All": "4/5",
+      "single_seeds_beat_Near": "2/5"
+    },
+    "recommend_geometric_cross_attention_graph": true,
+    "mri_helps_C2_vs_B": "not_run_yet"
+  },
+  "c2_meta": {
+    "status": "not_run_yet"
+  },
+  "param_counts": {
+    "G2b": 20,
+    "G3": -1,
+    "B_job92": 18817,
+    "B_rerun": 18817,
+    "C0_HeadOnly": 1345
+  },
+  "slurm_job_id": "93",
+  "repo_commit": "e45ea5f",
+  "torch_version": "2.16.0+cu132",
+  "device": "cuda",
+  "n_boot": 10000,
+  "boot_seed": 42,
+  "seeds": 5,
+  "max_epochs": 300,
+  "patience": 30
+}

@@ -1,0 +1,86 @@
+SLURM_JOB_ID: 105 | arms=gcag_rerun,gcag_plus,gcag_plus_mri | out=/home/<user>/aiim-final-project/server_checks/gcag_v2 | cloud=/home/<user>/aiim-final-project/server_checks/pointnet_l0/point_clouds_142.npz
+repo commit: e45ea5f
+baseline: /home/<user>/aiim-final-project/server_checks/pointnet_ablation/ablation_oof_predictions.csv | md5 914fc4366c53e2f927162b4d88318928 (job 93 = 914fc4366c53e2f927162b4d88318928)
+baseline PointNet MAE 0.57277 Gy (job 93 = 0.57277)
+zero-gate check: max |improved+MRI - improved| at start = 0.00e+00
+shapes: pred (3,), point doses (3, 64); gate gradients non-zero
+params: job 94 GCAG 22,933 | v2 no extras 22,933 | improved 29,238 | improved + MRI 32,300
+SELFTEST PASSED
+MPS: started (pipe /tmp/mps-pipe-105)
+21:20:33 started shuffle_control (pid 1158332)
+21:20:33 started gcag_rerun_f0 (pid 1158337)
+21:20:33 started gcag_rerun_f1 (pid 1158342)
+21:20:33 started gcag_rerun_f2 (pid 1158347)
+21:20:33 started gcag_rerun_f3 (pid 1158352)
+21:20:33 started gcag_rerun_f4 (pid 1158357)
+21:20:33 started gcag_plus_f0 (pid 1158362)
+21:20:33 started gcag_plus_f1 (pid 1158367)
+21:20:33 started gcag_plus_f2 (pid 1158372)
+21:20:33 started gcag_plus_f3 (pid 1158377)
+21:20:33 started gcag_plus_f4 (pid 1158382)
+21:20:33 started gcag_plus_mri_f0 (pid 1158387)
+21:20:33 started gcag_plus_mri_f1 (pid 1158392)
+21:20:33 started gcag_plus_mri_f2 (pid 1158397)
+21:20:33 started gcag_plus_mri_f3 (pid 1158402)
+21:20:33 started gcag_plus_mri_f4 (pid 1158407)
+21:21:14 all workers finished, failed: 0
+shuffled control: [0.8572299290130924, 0.8048376771429115]
+trainings: 75, summed training time 6.8 min
+
+== Cochlear mean dose, MAE (Gy) | Near < 1.834 mm (n=43) | >4 Gy n=26
+  GCAG: points + 19 geo (rerun)      All 0.5723 | Near 0.8877 | >4 Gy 1.2113
+  GCAG improved                      All 0.6042 | Near 0.9708 | >4 Gy 1.3514
+  GCAG improved + MRI                All 0.5871 | Near 0.8979 | >4 Gy 1.1801
+  Gaussian process (19 geo)          All 0.6241 | Near 1.0202 | >4 Gy 1.2038
+  Elastic Net, normalized (19 geo)   All 0.6263 | Near 1.0050 | >4 Gy 1.2336
+  PointNet: points + 19 geo          All 0.5728 | Near 0.8673 | >4 Gy 1.1178
+  single seeds GCAG: points + 19 geo (rerun): 0.6081, 0.6300, 0.6291, 0.6270, 0.6381
+  single seeds GCAG improved: 0.6432, 0.6391, 0.6850, 0.6644, 0.6753
+  single seeds GCAG improved + MRI: 0.6447, 0.6007, 0.6439, 0.6235, 0.6454
+  rerun check vs job 94 (0.5723): 0.5723 -> OK
+
+== Paired bootstrap (diff < 0 = first better)
+  GCAG improved                  vs GCAG: points + 19 geo (rerun)    All   : +0.032 [+0.001, +0.065]
+  GCAG improved                  vs GCAG: points + 19 geo (rerun)    Near  : +0.084 [+0.009, +0.171]
+  GCAG improved                  vs GCAG: points + 19 geo (rerun)    gt4Gy : +0.140 [+0.028, +0.268]
+  GCAG improved + MRI            vs GCAG improved                    All   : -0.017 [-0.054, +0.017]
+  GCAG improved + MRI            vs GCAG improved                    Near  : -0.072 [-0.176, +0.013]
+  GCAG improved + MRI            vs GCAG improved                    gt4Gy : -0.171 [-0.321, -0.048]
+  GCAG: points + 19 geo (rerun)  vs Gaussian process (19 geo)        All   : -0.052 [-0.096, -0.009]
+  GCAG: points + 19 geo (rerun)  vs Gaussian process (19 geo)        Near  : -0.133 [-0.246, -0.030]
+  GCAG: points + 19 geo (rerun)  vs Gaussian process (19 geo)        gt4Gy : +0.007 [-0.162, +0.149]
+  GCAG: points + 19 geo (rerun)  vs Elastic Net, normalized (19 geo) All   : -0.054 [-0.106, -0.006]
+  GCAG: points + 19 geo (rerun)  vs Elastic Net, normalized (19 geo) Near  : -0.118 [-0.248, -0.008]
+  GCAG: points + 19 geo (rerun)  vs Elastic Net, normalized (19 geo) gt4Gy : -0.023 [-0.232, +0.142]
+  GCAG: points + 19 geo (rerun)  vs PointNet: points + 19 geo        All   : -0.000 [-0.036, +0.040]
+  GCAG: points + 19 geo (rerun)  vs PointNet: points + 19 geo        Near  : +0.021 [-0.080, +0.140]
+  GCAG: points + 19 geo (rerun)  vs PointNet: points + 19 geo        gt4Gy : +0.094 [-0.037, +0.268]
+  GCAG improved                  vs Gaussian process (19 geo)        All   : -0.020 [-0.064, +0.025]
+  GCAG improved                  vs Gaussian process (19 geo)        Near  : -0.050 [-0.155, +0.057]
+  GCAG improved                  vs Gaussian process (19 geo)        gt4Gy : +0.147 [+0.015, +0.281]
+  GCAG improved                  vs Elastic Net, normalized (19 geo) All   : -0.023 [-0.068, +0.022]
+  GCAG improved                  vs Elastic Net, normalized (19 geo) Near  : -0.034 [-0.139, +0.070]
+  GCAG improved                  vs Elastic Net, normalized (19 geo) gt4Gy : +0.118 [-0.029, +0.250]
+  GCAG improved                  vs PointNet: points + 19 geo        All   : +0.031 [-0.009, +0.078]
+  GCAG improved                  vs PointNet: points + 19 geo        Near  : +0.104 [-0.011, +0.236]
+  GCAG improved                  vs PointNet: points + 19 geo        gt4Gy : +0.234 [+0.071, +0.422]
+  GCAG improved + MRI            vs Gaussian process (19 geo)        All   : -0.037 [-0.086, +0.009]
+  GCAG improved + MRI            vs Gaussian process (19 geo)        Near  : -0.123 [-0.256, -0.009]
+  GCAG improved + MRI            vs Gaussian process (19 geo)        gt4Gy : -0.023 [-0.238, +0.155]
+  GCAG improved + MRI            vs Elastic Net, normalized (19 geo) All   : -0.039 [-0.089, +0.008]
+  GCAG improved + MRI            vs Elastic Net, normalized (19 geo) Near  : -0.107 [-0.226, +0.002]
+  GCAG improved + MRI            vs Elastic Net, normalized (19 geo) gt4Gy : -0.052 [-0.244, +0.113]
+  GCAG improved + MRI            vs PointNet: points + 19 geo        All   : +0.014 [-0.017, +0.046]
+  GCAG improved + MRI            vs PointNet: points + 19 geo        Near  : +0.030 [-0.047, +0.107]
+  GCAG improved + MRI            vs PointNet: points + 19 geo        gt4Gy : +0.062 [-0.042, +0.165]
+
+== DECISIONS: {'improved_helps': False, 'improved_new_main_model': False, 'mri_helps': False}
+  GCAG: points + 19 geo (rerun) attention vs distance: mean rho -0.287, negative in 94% of patients
+  GCAG improved cochlea-point dose error (test patients): mean 0.774 Gy | median 0.596
+  GCAG improved attention vs distance: mean rho -0.301, negative in 81% of patients
+  GCAG improved + MRI gate_gap: tanh(alpha) mean -0.0006 +/- 0.0751
+  GCAG improved + MRI gate_points: tanh(alpha) mean +0.0012 +/- 0.0450
+  GCAG improved + MRI cochlea-point dose error (test patients): mean 0.771 Gy | median 0.605
+  GCAG improved + MRI attention vs distance: mean rho -0.304, negative in 75% of patients
+  shuffled-target control (gcag_plus, 1 seed): MAE 0.8572 vs predict-the-mean 0.8048 (ratio 1.065, must be >= 0.88)
+MPS: stopped

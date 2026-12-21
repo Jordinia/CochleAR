@@ -1,0 +1,43 @@
+columns used: {'G2b': 'pred_G2b', 'G3': 'pred_G3', 'B': 'pred_B_rerun_ens', 'C0': 'pred_C0_HeadOnly_ens'}
+n=142  >4 Gy=26  folds=[np.int64(0), np.int64(1), np.int64(2), np.int64(3), np.int64(4)]
+
+== 1. AUC for >4 Gy (95% bootstrap CI) ==
+G2b  AUC=0.875 [0.807, 0.934]
+G3   AUC=0.865 [0.793, 0.927]
+B    AUC=0.886 [0.821, 0.941]
+C0   AUC=0.826 [0.731, 0.907]
+B - G2b: +0.011 [-0.020, +0.043]
+B - G3: +0.021 [-0.020, +0.064]
+
+== 2. Flag rule: predicted dose >= cutoff ==
+   (tuned cutoff: per test fold, highest cutoff giving >=90% sensitivity on the other 4 folds' OOF predictions)
+G2b  fixed 4.0 Gy : caught 12/26  sens=0.46 spec=0.94 flagged=19
+     tuned (cut 3.10-3.15 Gy): caught 23/26  sens=0.88 spec=0.67 flagged=61/142 PPV=0.38  missed=3
+G3   fixed 4.0 Gy : caught 9/26  sens=0.35 spec=0.93 flagged=17
+     tuned (cut 3.10-3.31 Gy): caught 23/26  sens=0.88 spec=0.68 flagged=60/142 PPV=0.38  missed=3
+B    fixed 4.0 Gy : caught 11/26  sens=0.42 spec=0.96 flagged=16
+     tuned (cut 3.03-3.15 Gy): caught 22/26  sens=0.85 spec=0.70 flagged=57/142 PPV=0.39  missed=4
+C0   fixed 4.0 Gy : caught 9/26  sens=0.35 spec=0.91 flagged=19
+     tuned (cut 2.74-3.13 Gy): caught 22/26  sens=0.85 spec=0.54 flagged=75/142 PPV=0.29  missed=4
+
+== 3. Three-zone triage (split conformal, |residual| quantile from other folds) ==
+-- 90% intervals --
+G2b  half-width 1.37-1.49 Gy, coverage 0.91 | clearly <4:  25 (missed >4 Gy: 0) | uncertain: 115 (of which >4 Gy: 24) | clearly >4:  2 (wrong: 0)
+G3   half-width 1.46-1.58 Gy, coverage 0.90 | clearly <4:  18 (missed >4 Gy: 0) | uncertain: 124 (of which >4 Gy: 26) | clearly >4:  0 (wrong: 0)
+B    half-width 1.06-1.48 Gy, coverage 0.89 | clearly <4:  46 (missed >4 Gy: 1) | uncertain:  95 (of which >4 Gy: 24) | clearly >4:  1 (wrong: 0)
+C0   half-width 1.58-1.76 Gy, coverage 0.90 | clearly <4:  23 (missed >4 Gy: 1) | uncertain: 118 (of which >4 Gy: 24) | clearly >4:  1 (wrong: 0)
+-- 80% intervals --
+G2b  half-width 0.92-1.09 Gy, coverage 0.80 | clearly <4:  67 (missed >4 Gy: 1) | uncertain:  73 (of which >4 Gy: 23) | clearly >4:  2 (wrong: 0)
+G3   half-width 1.02-1.07 Gy, coverage 0.80 | clearly <4:  65 (missed >4 Gy: 1) | uncertain:  76 (of which >4 Gy: 24) | clearly >4:  1 (wrong: 0)
+B    half-width 0.91-0.95 Gy, coverage 0.78 | clearly <4:  83 (missed >4 Gy: 3) | uncertain:  56 (of which >4 Gy: 20) | clearly >4:  3 (wrong: 0)
+C0   half-width 1.02-1.22 Gy, coverage 0.78 | clearly <4:  68 (missed >4 Gy: 3) | uncertain:  71 (of which >4 Gy: 20) | clearly >4:  3 (wrong: 0)
+
+== 4. Calibration: actual = a + b * predicted (ideal a=0, b=1) ==
+G2b  intercept=+0.34 slope=0.88  mean pred=3.15 vs mean actual=3.13
+     quintiles (pred->actual): 2.29->2.33  2.74->2.67  3.03->3.15  3.43->3.19  4.25->4.30
+G3   intercept=+0.19 slope=0.94  mean pred=3.14 vs mean actual=3.13
+     quintiles (pred->actual): 2.34->2.39  2.73->2.72  3.03->2.90  3.41->3.60  4.16->4.04
+B    intercept=-0.13 slope=1.06  mean pred=3.08 vs mean actual=3.13
+     quintiles (pred->actual): 2.35->2.38  2.65->2.64  2.91->2.95  3.29->3.29  4.19->4.36
+C0   intercept=+0.83 slope=0.74  mean pred=3.10 vs mean actual=3.13
+     quintiles (pred->actual): 2.25->2.55  2.61->2.66  2.89->3.03  3.36->3.33  4.39->4.06

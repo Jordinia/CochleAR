@@ -1,0 +1,9 @@
+PyTorch 2.16.0+cu132 | device=cuda | arms=['gcag_rerun', 'gcag_plus', 'gcag_plus_mri'] | seeds=5 | n=142 | T1 usable 134, T2 usable 141, point doses 141
+{"arm": "gcag_plus", "fold": 0, "seed": 0, "best_epoch": 16, "inner_val_mae_gy": 0.9741, "test_mae_gy": 0.8696, "gate_gap": NaN, "gate_points": NaN, "n_params": 29238, "sec": 5.8}
+{"arm": "gcag_plus", "fold": 1, "seed": 0, "best_epoch": 14, "inner_val_mae_gy": 0.9435, "test_mae_gy": 0.7829, "gate_gap": NaN, "gate_points": NaN, "n_params": 29238, "sec": 2.8}
+{"arm": "gcag_plus", "fold": 2, "seed": 0, "best_epoch": 60, "inner_val_mae_gy": 0.7363, "test_mae_gy": 0.9958, "gate_gap": NaN, "gate_points": NaN, "n_params": 29238, "sec": 5.7}
+{"arm": "gcag_plus", "fold": 3, "seed": 0, "best_epoch": 26, "inner_val_mae_gy": 0.7812, "test_mae_gy": 0.6065, "gate_gap": NaN, "gate_points": NaN, "n_params": 29238, "sec": 3.6}
+{"arm": "gcag_plus", "fold": 4, "seed": 0, "best_epoch": 27, "inner_val_mae_gy": 0.7184, "test_mae_gy": 0.9591, "gate_gap": NaN, "gate_points": NaN, "n_params": 29238, "sec": 3.5}
+GCAG improved (folds [0, 1, 2, 3, 4]): MAE on these folds = 0.84255 Gy
+shuffled control: [0.8572299290130924, 0.8048376771429115]
+Parts saved; run --merge-only when all arms are done.

@@ -1,0 +1,10 @@
+PyTorch 2.16.0+cu132 | device=cuda | arms=['gcag_plus_mri'] | seeds=5 | n=142 | T1 usable 134, T2 usable 141, point doses 141
+
+== GCAG improved + MRI ({'summary': True, 'point_dose': True, 'mri_gap': True, 'mri_points': True})
+{"arm": "gcag_plus_mri", "fold": 2, "seed": 0, "best_epoch": 38, "inner_val_mae_gy": 0.4981, "test_mae_gy": 0.7592, "gate_gap": -0.0741, "gate_points": 0.0527, "n_params": 32300, "sec": 8.3}
+{"arm": "gcag_plus_mri", "fold": 2, "seed": 1, "best_epoch": 37, "inner_val_mae_gy": 0.4147, "test_mae_gy": 0.7041, "gate_gap": 0.0287, "gate_points": -0.0144, "n_params": 32300, "sec": 5.4}
+{"arm": "gcag_plus_mri", "fold": 2, "seed": 2, "best_epoch": 99, "inner_val_mae_gy": 0.4935, "test_mae_gy": 0.892, "gate_gap": -0.1883, "gate_points": 0.0942, "n_params": 32300, "sec": 10.4}
+{"arm": "gcag_plus_mri", "fold": 2, "seed": 3, "best_epoch": 82, "inner_val_mae_gy": 0.5116, "test_mae_gy": 0.7236, "gate_gap": -0.0956, "gate_points": -0.0752, "n_params": 32300, "sec": 6.8}
+{"arm": "gcag_plus_mri", "fold": 2, "seed": 4, "best_epoch": 78, "inner_val_mae_gy": 0.4511, "test_mae_gy": 0.765, "gate_gap": 0.0995, "gate_points": -0.076, "n_params": 32300, "sec": 5.9}
+GCAG improved + MRI (folds [2]): MAE on these folds = 0.71400 Gy
+Parts saved; run --merge-only when all arms are done.

@@ -1,0 +1,58 @@
+columns used: {'Elastic Net, normalized': 'pred_G2b', 'Gaussian process': 'pred_G3', 'PointNet: points + 19 geo': 'pred_B_rerun_ens', 'GCAG: points + 19 geo (rerun)': 'pred_gcag_rerun_ens', 'GCAG improved': 'pred_gcag_plus_ens', 'GCAG improved + MRI': 'pred_gcag_plus_mri_ens'}
+n=142  >4 Gy=26  folds=[np.int64(0), np.int64(1), np.int64(2), np.int64(3), np.int64(4)]
+
+== 1. AUC for >4 Gy (95% bootstrap CI) ==
+Elastic Net, normalized      AUC=0.875 [0.807, 0.934]
+Gaussian process             AUC=0.865 [0.793, 0.927]
+PointNet: points + 19 geo    AUC=0.886 [0.821, 0.941]
+GCAG: points + 19 geo (rerun) AUC=0.897 [0.830, 0.953]
+GCAG improved                AUC=0.862 [0.779, 0.933]
+GCAG improved + MRI          AUC=0.863 [0.785, 0.932]
+GCAG improved - GCAG: points + 19 geo (rerun): -0.035 [-0.063, -0.011]
+GCAG improved + MRI - GCAG improved: +0.001 [-0.033, +0.033]
+GCAG: points + 19 geo (rerun) - PointNet: points + 19 geo: +0.011 [-0.009, +0.033]
+
+== 2. Flag rule: predicted dose >= cutoff ==
+   (tuned cutoff: per test fold, highest cutoff giving >=90% sensitivity on the other 4 folds' OOF predictions)
+Elastic Net, normalized      fixed 4.0 Gy : caught 12/26  sens=0.46 spec=0.94 flagged=19
+                             tuned (cut 3.10-3.15 Gy): caught 23/26  sens=0.88 spec=0.67 flagged=61/142 PPV=0.38  missed=3
+Gaussian process             fixed 4.0 Gy : caught 9/26  sens=0.35 spec=0.93 flagged=17
+                             tuned (cut 3.10-3.31 Gy): caught 23/26  sens=0.88 spec=0.68 flagged=60/142 PPV=0.38  missed=3
+PointNet: points + 19 geo    fixed 4.0 Gy : caught 11/26  sens=0.42 spec=0.96 flagged=16
+                             tuned (cut 3.03-3.15 Gy): caught 22/26  sens=0.85 spec=0.70 flagged=57/142 PPV=0.39  missed=4
+GCAG: points + 19 geo (rerun) fixed 4.0 Gy : caught 10/26  sens=0.38 spec=0.97 flagged=13
+                             tuned (cut 2.99-3.24 Gy): caught 22/26  sens=0.85 spec=0.71 flagged=56/142 PPV=0.39  missed=4
+GCAG improved                fixed 4.0 Gy : caught 9/26  sens=0.35 spec=0.97 flagged=12
+                             tuned (cut 2.83-3.08 Gy): caught 22/26  sens=0.85 spec=0.55 flagged=74/142 PPV=0.30  missed=4
+GCAG improved + MRI          fixed 4.0 Gy : caught 10/26  sens=0.38 spec=0.95 flagged=16
+                             tuned (cut 2.88-3.00 Gy): caught 23/26  sens=0.88 spec=0.56 flagged=74/142 PPV=0.31  missed=3
+
+== 3. Three-zone triage (split conformal, |residual| quantile from other folds) ==
+-- 90% intervals --
+Elastic Net, normalized      half-width 1.37-1.49 Gy, coverage 0.91 | clearly <4:  25 (missed >4 Gy: 0) | uncertain: 115 (of which >4 Gy: 24) | clearly >4:  2 (wrong: 0)
+Gaussian process             half-width 1.46-1.58 Gy, coverage 0.90 | clearly <4:  18 (missed >4 Gy: 0) | uncertain: 124 (of which >4 Gy: 26) | clearly >4:  0 (wrong: 0)
+PointNet: points + 19 geo    half-width 1.06-1.48 Gy, coverage 0.89 | clearly <4:  46 (missed >4 Gy: 1) | uncertain:  95 (of which >4 Gy: 24) | clearly >4:  1 (wrong: 0)
+GCAG: points + 19 geo (rerun) half-width 1.38-1.46 Gy, coverage 0.89 | clearly <4:  37 (missed >4 Gy: 0) | uncertain: 103 (of which >4 Gy: 24) | clearly >4:  2 (wrong: 0)
+GCAG improved                half-width 1.25-1.62 Gy, coverage 0.89 | clearly <4:  40 (missed >4 Gy: 2) | uncertain: 102 (of which >4 Gy: 24) | clearly >4:  0 (wrong: 0)
+GCAG improved + MRI          half-width 1.37-1.51 Gy, coverage 0.90 | clearly <4:  44 (missed >4 Gy: 1) | uncertain:  97 (of which >4 Gy: 24) | clearly >4:  1 (wrong: 0)
+-- 80% intervals --
+Elastic Net, normalized      half-width 0.92-1.09 Gy, coverage 0.80 | clearly <4:  67 (missed >4 Gy: 1) | uncertain:  73 (of which >4 Gy: 23) | clearly >4:  2 (wrong: 0)
+Gaussian process             half-width 1.02-1.07 Gy, coverage 0.80 | clearly <4:  65 (missed >4 Gy: 1) | uncertain:  76 (of which >4 Gy: 24) | clearly >4:  1 (wrong: 0)
+PointNet: points + 19 geo    half-width 0.91-0.95 Gy, coverage 0.78 | clearly <4:  83 (missed >4 Gy: 3) | uncertain:  56 (of which >4 Gy: 20) | clearly >4:  3 (wrong: 0)
+GCAG: points + 19 geo (rerun) half-width 0.89-0.99 Gy, coverage 0.82 | clearly <4:  86 (missed >4 Gy: 3) | uncertain:  53 (of which >4 Gy: 21) | clearly >4:  3 (wrong: 1)
+GCAG improved                half-width 0.89-1.01 Gy, coverage 0.81 | clearly <4:  82 (missed >4 Gy: 4) | uncertain:  58 (of which >4 Gy: 21) | clearly >4:  2 (wrong: 1)
+GCAG improved + MRI          half-width 0.92-0.97 Gy, coverage 0.81 | clearly <4:  88 (missed >4 Gy: 5) | uncertain:  49 (of which >4 Gy: 17) | clearly >4:  5 (wrong: 1)
+
+== 4. Calibration: actual = a + b * predicted (ideal a=0, b=1) ==
+Elastic Net, normalized      intercept=+0.34 slope=0.88  mean pred=3.15 vs mean actual=3.13
+                             quintiles (pred->actual): 2.29->2.33  2.74->2.67  3.03->3.15  3.43->3.19  4.25->4.30
+Gaussian process             intercept=+0.19 slope=0.94  mean pred=3.14 vs mean actual=3.13
+                             quintiles (pred->actual): 2.34->2.39  2.73->2.72  3.03->2.90  3.41->3.60  4.16->4.04
+PointNet: points + 19 geo    intercept=-0.13 slope=1.06  mean pred=3.08 vs mean actual=3.13
+                             quintiles (pred->actual): 2.35->2.38  2.65->2.64  2.91->2.95  3.29->3.29  4.19->4.36
+GCAG: points + 19 geo (rerun) intercept=-0.17 slope=1.08  mean pred=3.06 vs mean actual=3.13
+                             quintiles (pred->actual): 2.34->2.34  2.67->2.69  2.92->2.96  3.26->3.32  4.09->4.33
+GCAG improved                intercept=-0.07 slope=1.06  mean pred=3.03 vs mean actual=3.13
+                             quintiles (pred->actual): 2.31->2.28  2.63->2.86  2.93->2.86  3.23->3.29  4.04->4.34
+GCAG improved + MRI          intercept=+0.13 slope=0.98  mean pred=3.07 vs mean actual=3.13
+                             quintiles (pred->actual): 2.31->2.27  2.59->2.83  2.92->3.06  3.28->3.13  4.22->4.34

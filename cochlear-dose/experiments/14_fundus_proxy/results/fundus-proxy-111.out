@@ -1,0 +1,22 @@
+SLURM_JOB_ID: 111 | repo commit: e45ea5f
+GCAG oof md5: 5c6aa9e3cc6474ed1f43671c92751d0f
+matplotlib: yes (QA sheet)
+== Index: 1928 folders, 242 patients; cohort 142
+wrote /home/<user>/aiim-final-project/server_checks/fundus_proxy/fundus_proxy_features.csv
+       gap_mask_mm  tip_to_cochlea_mm  cap_mm3  tip_fluid_frac
+count      141.000            141.000  141.000         141.000
+mean         2.935              2.730    6.798           0.082
+std          1.878              1.881   13.094           0.166
+min          0.469              0.469    0.000           0.000
+25%          1.690              1.482    0.000           0.000
+50%          2.446              2.260    1.648           0.000
+75%          3.638              3.355    6.262           0.083
+max          8.971              8.847   89.648           0.900
+errors: 1
+Blind QA (no residuals read). n 142, usable cap_mm3 141, Near CISS usable 36
+errors: 1 VS-SEG-133: ValueError('T1 frame only, fluid not measured')
+  All        n 142 | cap_mm3 median 1.65, 75th pct 6.26, max 89.6, cap >= 2.0 mm3: 63 | tip_fluid_frac median 0.000, max 0.900
+  CISS       n 124 | cap_mm3 median 1.48, 75th pct 5.36, max 89.6, cap >= 2.0 mm3: 52 | tip_fluid_frac median 0.000, max 0.900
+  Near CISS  n  36 | cap_mm3 median 0.00, 75th pct 1.98, max 20.1, cap >= 2.0 mm3: 8 | tip_fluid_frac median 0.000, max 0.227
+  TSE        n  18 | cap_mm3 median 9.87, 75th pct 27.37, max 81.2, cap >= 2.0 mm3: 11 | tip_fluid_frac median 0.077, max 0.700
+QA sheet: fundus_proxy_qa_blind.png (VS-SEG-189, VS-SEG-086, VS-SEG-005, VS-SEG-046, VS-SEG-040, VS-SEG-246, VS-SEG-045, VS-SEG-199, VS-SEG-094, VS-SEG-176, VS-SEG-053, VS-SEG-048)

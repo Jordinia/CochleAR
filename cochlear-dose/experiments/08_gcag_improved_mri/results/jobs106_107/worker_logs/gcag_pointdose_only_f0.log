@@ -1,0 +1,10 @@
+PyTorch 2.16.0+cu132 | device=cuda | arms=['gcag_pointdose_only'] | seeds=5 | n=142 | T1 usable 134, T2 usable 141, point doses 141
+
+== GCAG + cochlea-point doses only ({'point_dose': True})
+{"arm": "gcag_pointdose_only", "fold": 0, "seed": 0, "best_epoch": 15, "inner_val_mae_gy": 0.6028, "test_mae_gy": 0.6102, "gate_gap": NaN, "gate_points": NaN, "n_params": 24534, "sec": 5.5}
+{"arm": "gcag_pointdose_only", "fold": 0, "seed": 1, "best_epoch": 51, "inner_val_mae_gy": 0.6334, "test_mae_gy": 0.6374, "gate_gap": NaN, "gate_points": NaN, "n_params": 24534, "sec": 4.4}
+{"arm": "gcag_pointdose_only", "fold": 0, "seed": 2, "best_epoch": 32, "inner_val_mae_gy": 0.5019, "test_mae_gy": 0.5386, "gate_gap": NaN, "gate_points": NaN, "n_params": 24534, "sec": 3.3}
+{"arm": "gcag_pointdose_only", "fold": 0, "seed": 3, "best_epoch": 53, "inner_val_mae_gy": 0.5712, "test_mae_gy": 0.5669, "gate_gap": NaN, "gate_points": NaN, "n_params": 24534, "sec": 4.6}
+{"arm": "gcag_pointdose_only", "fold": 0, "seed": 4, "best_epoch": 39, "inner_val_mae_gy": 0.4812, "test_mae_gy": 0.5624, "gate_gap": NaN, "gate_points": NaN, "n_params": 24534, "sec": 3.9}
+GCAG + cochlea-point doses only (folds [0]): MAE on these folds = 0.54257 Gy
+Parts saved; run --merge-only when all arms are done.

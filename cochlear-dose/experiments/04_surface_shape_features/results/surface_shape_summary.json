@@ -1,0 +1,17 @@
+{
+  "decision": "DROP_GRAPH_APPROACH",
+  "decision_rule": "RECOMMEND_POINT_CLOUD if any run has diff < 0 and 95% CI upper bound < 0 on All or Near; else DROP_GRAPH_APPROACH",
+  "qualifying_hits": [],
+  "baseline_mae": {
+    "G2b": 0.6262726795403027,
+    "G3": 0.624134866747186
+  },
+  "near_cutoff_mm": 1.834274512792796,
+  "n_boot": 10000,
+  "seed": 42,
+  "meta": {
+    "mode": "server_full_142",
+    "repo": "/home/<user>/aiim-final-project/GammaKnife_Cochlear_Dose",
+    "data": "/home/<user>/aiim-final-project/dataset"
+  }
+}

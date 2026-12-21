@@ -1,0 +1,598 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{figures/}{../experiments/07_q5_dense_unet/results/}{../main_method/results/gcag_ablation_job108/}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\captionsetup{font=small,labelfont=bf}
+
+\title{\textbf{CochleAR: a patient-specific anatomical reference for cochlear dose}\\[2pt]
+\large What tumour and cochlea anatomy can, and cannot, tell us about the planned cochlear dose\\in Gamma Knife radiosurgery for vestibular schwannoma}
+\author{Bobby Pehtrus\\COMME5064 AIIM, Group 4\\[2pt]\small Experiment report, results up to 21 December 2026}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+Gamma Knife radiosurgery controls vestibular schwannoma well, but the cochlea next to the tumour receives dose that is associated with hearing loss, and planners usually judge every plan against one fixed objective (mean cochlear dose below 4\,Gy).
+We asked whether a model that reads only the tumour and cochlea outlines and the prescription can predict the cochlear mean dose that plans usually reach for a given anatomy, so that a finished plan whose cochlear dose is far above this expectation can be flagged for review (the CochleAR plan check).
+On 142 patients from the public VS-SEG dataset (five frozen cross-validation folds), the best geometry model (a Gaussian process on 19 hand-made geometry features) had a mean absolute error (MAE) of 0.624\,Gy.
+Two deep learning models that also read the tumour and cochlea surfaces as point clouds (PointNet and a geometric cross-attention graph, GCAG) reached 0.573 and 0.572\,Gy, a gain of about 0.05\,Gy that is at the edge of what 142 patients can detect.
+A 3D U-Net trained on the whole dose map tied on the cochlear number (0.599\,Gy) but is the only model that gives a believable dose map near the cochlea.
+MRI intensity, a physics-based first-guess dose, hand-made shape features and patient information added nothing.
+Every model makes nearly the same errors (correlation 0.84 to 0.95): about half of all error comes from tumours within 1.83\,mm of the cochlea, where the dose falls by about 1.3\,Gy per mm, and plans above 4\,Gy are always predicted about 1.1\,Gy too low.
+Two patients with almost the same anatomy can differ by about 1\,Gy near the cochlea, so this error most likely reflects local planning choices that no pre-planning input contains.
+Used as a plan check, a per-patient conformal 80\% upper bound flags about 1 in 5 plans (26 to 30 of 142), including 17 to 19 of the 26 plans above 4\,Gy and 8 to 11 plans that already meet the 4\,Gy objective.
+Whether flagged plans could actually have been improved could not be tested with this dataset.
+When real plans were made deliberately worse (dose slid 1\,mm toward the cochlea), the plan check flagged 46\% of the worsened plans that stayed below 4\,Gy, which a plain 4\,Gy rule cannot see, while raising as many alarms on the unchanged plans (27 against 26).
+Five later checks did not change these conclusions: a newer, hierarchical point network (PointNet++) was no better (0.596\,Gy); the under-prediction of high-dose plans is regression to the mean and a recalibration made predictions worse; an automatic fluid-cap measure at the end of the hearing canal was unrelated to the errors; setting the bound per distance group made flags fairer but missed more deliberately worsened plans near the cochlea; and a cleaner label from the original T2 outlines left every model's error at about 0.57\,Gy.
+\end{abstract}
+
+\tableofcontents
+\clearpage
+
+%======================================================================
+\section{Background and problem}
+
+\paragraph{Clinical context.}
+Vestibular schwannoma is a benign tumour of the vestibular nerve, between the inner ear and the brainstem.
+Gamma Knife stereotactic radiosurgery treats small to medium tumours with a single high dose (12 to 13\,Gy at the tumour margin in our data).
+The cochlea lies a few millimetres from the tumour, and lower cochlear dose is associated with better hearing preservation in vestibular schwannoma radiosurgery cohorts: a meta-analysis of 1409 patients names low maximal cochlear dose as a main treatment-related prognostic factor \cite{balossier2023}, and the ISRS guideline suggests keeping the maximum or mean cochlear dose below 4\,Gy, as a weak recommendation based on low-quality evidence \cite{balossier2024}.
+The association is not settled: in one cohort only pre-treatment hearing remained significant after adjustment \cite{jacob2014}.
+
+\paragraph{The gap.}
+In practice one threshold is applied to every patient.
+This hides two problems.
+First, what cochlear dose is achievable depends on the anatomy: a tumour touching the cochlea cannot reach the same dose as one 5\,mm away.
+Second, plan quality varies between planners even with the same goals: 125 plans made for one patient by many planners varied widely, and the variation was not explained by experience \cite{nelms2012}.
+In IMRT and VMAT, a predicted achievable organ dose has been used both to guide planning and to review finished plans: showing planners a predicted dose lowered organ dose and variation between clinicians \cite{moore2011}, and a deep learning dose predictor has been used to flag head and neck organs whose clinical dose exceeded the prediction \cite{gronberg2023}.
+For Gamma Knife, published deep learning dose prediction either leaves out organs at risk or leaves out lesions near them \cite{zhang2023,zhang2026}; cochlea-aware Gamma Knife automation exists as reinforcement learning tuning of a conventional planner \cite{liu2022,huynh2026}, not as a cochlear dose reference.
+
+\paragraph{The CochleAR idea (team framing).}
+Read the anatomy (tumour and cochlea outlines), predict the cochlear mean dose that plans usually reach for this anatomy, compare it with the planned cochlear dose of the finished plan, and flag plans that are far above the expectation for review.
+The flag is meant to catch plans that are unusually high for their anatomy, including plans that already meet the 4\,Gy objective.
+
+%======================================================================
+\section{Research question and sub-questions}
+
+\paragraph{Main question.}
+\emph{Can a cochlea-aware model give a patient-specific reference for the cochlear dose that a Gamma Knife plan should reach for a given anatomy, accurate enough to flag plans whose cochlear dose is higher than expected?}
+
+\paragraph{Sub-questions} (first written on 18 December 2026; Table~\ref{tab:answers} gives the answers).
+\begin{description}
+\item[Q1] How low can the error go? (noise floor)
+\item[Q2] What is the smallest improvement 142 patients can detect?
+\item[Q3] Where does the error live?
+\item[Q4] Is the average error the right way to judge, or do clinical checks matter more?
+\item[Q5] Does learning from the whole dose map help?
+\item[Q6] Can a physics-based first-guess dose help?
+\item[Q7] Do the inputs need to know shape and direction?
+\item[Q8] What does the planner know that the model does not?
+\item[Q9] Would it work at another hospital?
+\item[Q10] Is the cochlea label reliable?
+\end{description}
+Further questions came up during the work: whether planners spare the cochlea on purpose, whether MRI helps in any form, which parts of each model matter, where the remaining error comes from and whether it can be reduced.
+
+%======================================================================
+\section{Data and evaluation}
+
+\paragraph{Cohort.}
+TCIA Vestibular-Schwannoma-SEG \cite{shapey2021}, 242 patients, audited down to 142 vestibular schwannoma cases with whole-cochlea contours, a valid plan and dose.
+Prescription 12\,Gy for 22 patients and 13\,Gy for 120.
+26 patients (18\%) have a planned cochlear mean dose above 4\,Gy.
+43 patients are ``Near'': minimum tumour to cochlea distance below 1.83\,mm (the first tertile).
+Most T2 scans are CISS; 17 are TSE and one patient has no T2.
+
+\paragraph{Label.}
+The planned whole-cochlea mean dose from the clinical RTDOSE (GammaPlan TMR10, which models the head as water \cite{fager2025}), averaged over the cochlea outline from the T1 structure set (the definition in the team's v2 feature table).
+This is the planned, not the delivered, dose.
+Plan details (shot positions and sector settings) are not available in this dataset.
+
+\paragraph{Geometry features (``19 geo'').}
+The team's v2 table: prescription, minimum distance (and its logarithm), distance-to-target histogram mean and 10th, 90th percentile and spread, overlap volume histogram at 1, 2, 3, 5\,mm and its area to 10\,mm, tumour volume (log), cochlea volume, tumour elongation, tumour extent toward the cochlea, and the cochlea offset from the tumour centre in three directions.
+
+\paragraph{Protocol.}
+All models use the same five frozen folds (29, 29, 28, 28, 28 patients) and are scored on out-of-fold predictions.
+Deep learning models are trained with 5 seeds per fold and their predictions averaged.
+Models are compared with a paired bootstrap over patients (10{,}000 draws) of the difference in absolute error, overall, for Near patients and for the 26 patients above 4\,Gy; a difference ``clears chance'' when its 95\% interval excludes 0.
+Each experiment had a decision rule written before the run.
+All results here use the corrected (v2) geometry.
+
+%======================================================================
+\section{Models}
+
+\begin{table}[h]
+\centering\small
+\caption{Models in this report. ``19 geo'' = the 19 geometry features; every model also gets the prescription (Rx).}
+\label{tab:models}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{5.0cm}Y@{}}
+\toprule
+Model & What it reads \\
+\midrule
+Median guess, Distance + Rx (linear), Analytic dose falloff, OVH model (Wang) & simple baselines from the team repository \\
+Elastic Net (19 geo), Elastic Net normalized, Gaussian process (19 geo) & the team's geometry baselines \\
+PointNet: points + 19 geo & 256 tumour surface points within 10\,mm of the cochlea and 64 cochlea surface points (position, surface direction, curvature; mirrored to one side), read by a PointNet \cite{qi2017}; the 19 geo join before the output layers \\
+GCAG: points + 19 geo & the same points as a graph: each cochlea point attends to the tumour points, with a learned attention bias from the 3D distance and direction between each pair (about 23k weights) \\
+PointNet++: points + 19 geo & the same points and 19 geo, read by PointNet++ \cite{qi2017b}, which adds local neighbourhoods in layers (single-scale: 64 then 16 centres by farthest-point sampling, 16 and 8 nearest neighbours; about 42k weights) \\
+U-Net, full dose map & a 3D U-Net on a 64\,mm cube at 1\,mm (tumour and cochlea masks and distance maps, a blurred-tumour prior, Rx), trained on the whole dose map plus the cochlear mean \\
+U-Net, cochlea average only & the same network trained on the cochlear mean only \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+%======================================================================
+\section{Experiments and results}
+
+Figure~\ref{fig:mae} compares all models; the sections below follow the order in which the questions were answered.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.9\textwidth]{model_mae.png}
+\caption{Mean absolute error of the cochlear mean dose for every model (out-of-fold, 142 patients). Blue: this work; orange: Lichun's sweep \cite{lichun2026} (* derived from the change he reports in his Table~3); gray: geometry baselines. Dashed line: the realistic floor estimated in Q1.}
+\label{fig:mae}
+\end{figure}
+
+\subsection{Do planners spare the cochlea? (13 December)}
+The cochlear mean dose (cohort mean 3.12\,Gy) is lower than the dose at the same distance elsewhere around the tumour (percentile 0.23).
+A shape-only control, the tumour mask blurred equally in every direction, gives an even lower percentile (0.01 at 4\,mm blur).
+So the lower cochlear dose is explained by the tumour's shape near the canal tip, not by deliberate sparing.
+
+\subsection{Q1 and Q3: is a gain possible, and where is the error? (19 December)}
+The label computed on the T1 and on the T2 cochlea outline differs by 0.10\,Gy on average (0.14 near the cochlea), which implies a per-label noise of about 0.07\,Gy (0.10 near the cochlea); labels are precise compared with the model error.
+Patients with nearly identical geometry still differ by about 0.5\,Gy, which reflects planner variation; we took 0.5\,Gy as a realistic floor for geometry models (an extrapolation gave 0.32 to 0.41\,Gy with a wide interval).
+For the Elastic Net, Near patients were 30\% of the cohort but 49\% of the error (MAE 1.00 vs 0.40\,Gy for far tumours), and the 26 plans above 4\,Gy were predicted about 1\,Gy too low.
+
+\subsection{Hand-made local features: no gain}
+\begin{itemize}
+\item \textbf{Fluid at the cochlear aperture} (from T2): no improvement with the Elastic Net ($-0.006$\,Gy, 95\% interval $-0.028$ to $+0.014$), the Gaussian process ($-0.002$) or an interaction term ($-0.002$). The corridor between tumour and cochlea is mostly bone.
+\item \textbf{Eight tumour surface-shape features} (surface near the cochlea, curvature, protrusion, solidity): no run had an interval excluding 0; the area features were mostly distance in disguise (correlation $-0.85$ to $-0.91$ with minimum distance).
+\item \textbf{Fluid cap at the end of the canal} (21 December, jobs 109 and 111): cochlear dose is reported to be higher when the tumour fills the far end of the internal auditory canal than when a fluid cap separates it from the cochlea. Since no one in the team can read this on MRI and no pretrained model labels it, we measured an automatic proxy: the bright T2 fluid connected to the tumour tip on the cochlea side, within 6\,mm, following the canal instead of the straight corridor. A blind check of the images (before reading any error) showed it measured the intended region. Pre-registered test on 36 Near patients with CISS scans: correlation with GCAG's error $+0.09$ ($p=0.61$); only 8 had a cap of 2\,mm$^3$ or more. The cap mostly tracks distance (correlation $+0.43$) and says nothing about the dose once distance is known ($+0.07$, $p=0.45$).
+\end{itemize}
+
+\subsection{Learned surface shape: a small gain (20 December, jobs 92 to 94)}
+\begin{itemize}
+\item \textbf{PointNet: points + 19 geo} reached 0.573\,Gy and beat the Gaussian process overall ($-0.051$\,Gy, $-0.106$ to $-0.004$) and on Near ($-0.153$, $-0.302$ to $-0.029$). The gain holds only for the 5-seed average; a local rerun gave 0.589\,Gy and lost it.
+\item \textbf{The points are what help}: the same network on the 19 geo alone (0.670\,Gy) was worse than PointNet by 0.098\,Gy ($-0.155$ to $-0.042$; Wilcoxon $p=0.003$). Points alone with Rx were also worse (0.706\,Gy). A shuffled-label control showed no leakage.
+\item \textbf{GCAG} tied PointNet (0.5723 vs 0.5728\,Gy; difference $-0.0005$, $-0.036$ to $+0.041$). Its attention rises as tumour points get closer to the cochlea in 94\% of patients.
+\item \textbf{PointNet++} (21 December, pre-registered), the newer hierarchical version of PointNet, trained with exactly the same code, folds and seeds, was no better: 0.596\,Gy, $+0.023$ vs PointNet ($-0.006$ to $+0.054$), and worse above 4\,Gy ($+0.134$, $+0.041$ to $+0.234$; secondary). Its single seeds varied more (0.60 to 0.67\,Gy). With 142 patients the larger network mostly adds variance.
+\end{itemize}
+
+\subsection{MRI: nothing in any form}
+\begin{itemize}
+\item \textbf{T2 at the surface points} (PointNet + T2 MRI, job 96), entering through a gate that starts at zero: 0.588\,Gy, $+0.016$ vs PointNet ($-0.008$ to $+0.041$); the model kept the gate shut ($\tanh\alpha = -0.004 \pm 0.030$). The sampling was correct (cochlea brighter than tumour on T2 in 131 of 141 patients).
+\item \textbf{T2 along the tumour to cochlea gap and T1/T2 readings at tumour points} in an improved GCAG (job 105): did not meet the rule; the gates stayed near zero on average.
+\item \textbf{Lichun's tissue maps} (fluid, void, soft tissue around the cochlea) made flexible models significantly worse \cite{lichun2026}.
+\end{itemize}
+This fits the physics: TMR10 treats tissue as water, so MRI could only act through planner choices.
+
+\subsection{Q5: learning from the whole dose map (jobs 98, 99, 101)}
+On the T1 outline, the cochlear mean computed on our 1\,mm cube matched the label to 0.047\,Gy (0.115\,Gy on the T2 outline), so the dose map is a usable target.
+Pre-registered rule: the full-map U-Net must beat the Gaussian process and its own average-only twin.
+It did not: 0.599 vs 0.624 (Gaussian process) and 0.602\,Gy (twin), both within chance.
+Two secondary results stand out: on the 26 high-dose plans it beat its twin by 0.236\,Gy ($-0.366$ to $-0.115$), and its dose map near the cochlea is off by 0.81\,Gy on average versus 1.39 for the twin and 2.81 for the blurred-tumour prior (Figure~\ref{fig:maps}).
+The maps show its main failure: the dose falls off too fast between tumour and cochlea.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{q5_dose_map_examples.png}
+\caption{Real versus predicted dose around the cochlea for four patients picked by a fixed rule (typical Near, typical far, typical above 4\,Gy, worst). One slice through the cochlea, 32$\times$32\,mm. Orange or green outline: cochlea; white or black: tumour. Last column: full-map U-Net minus real plan (blue = too low).}
+\label{fig:maps}
+\end{figure}
+
+\subsection{Q6 and Q8: physics prior and patient information (Lichun)}
+Lichun tested a first-guess dose from packed Gamma Knife ``shots'', tumour roundness, and patient and protocol fields (age, sex, scan protocol) on the same folds \cite{lichun2026}.
+Under nested model selection, plain geometry won in every fold, and the physics prior did not relate to the baseline's errors.
+Our simpler blurred-tumour prior was also worse than geometry (0.703\,Gy).
+
+\subsection{Q4: clinical checks}
+\begin{table}[h]
+\centering\small
+\caption{Clinical checks from out-of-fold predictions (26 plans above 4\,Gy). Sorting score: area under the ROC curve for $>$4\,Gy. Caught: tuned cutoff aiming at 90\% sensitivity (set on the other folds). Cleared: patients whose whole 90\% split-conformal range is below 4\,Gy (missed = actually above 4\,Gy). Calibration: slope and intercept of planned on predicted.}
+\label{tab:clinical}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Model & Sorting & Caught (flagged) & Cleared (missed) & Coverage & Calibration \\
+\midrule
+Elastic Net, normalized & 0.875 & 23/26 (61) & 25 (0) & 0.91 & 0.88 / +0.34 \\
+Gaussian process & 0.865 & 23/26 (60) & 18 (0) & 0.90 & 0.94 / +0.19 \\
+PointNet: points + 19 geo & 0.886 & 22/26 (57) & 46 (1) & 0.89 & 1.06 / $-$0.13 \\
+GCAG: points + 19 geo & 0.897 & 22/26 (56) & 37 (0) & 0.89 & 1.08 / $-$0.17 \\
+U-Net, full dose map & 0.871 & 24/26 (61) & 43 (0) & 0.92 & 1.06 / $-$0.11 \\
+\bottomrule
+\end{tabular}
+\end{table}
+All models sort high-dose plans about equally well (differences in the sorting score are within chance).
+The deep learning models are better calibrated, and the full-map U-Net is the safest at clearing patients (43 cleared, none wrongly).
+
+\subsection{A 4 Gy warning before planning (Lichun's rule on our models)}
+Lichun's pre-specified warning flags a patient when a per-patient (normalised) conformal 80\% upper bound \cite{lei2018} exceeds 4\,Gy, scored by decision-curve net benefit \cite{vickers2006} averaged over threshold probabilities 0.10 to 0.30 \cite{lichun2026}.
+Applied to every model the same way (calibrated on the other folds):
+\begin{table}[h]
+\centering\small
+\caption{4\,Gy warning, same rule for every model. Net benefit of a perfect classifier: 0.183.}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Model & MAE (Gy) & Caught & Flagged & Net benefit \\
+\midrule
+Gaussian process (19 geo) & 0.624 & 22/26 & 42 (30\%) & 0.119 \\
+Elastic Net, normalized & 0.626 & 19/26 & 38 (27\%) & 0.099 \\
+PointNet: points + 19 geo & 0.573 & 18/26 & 37 (26\%) & 0.092 \\
+GCAG: points + 19 geo & 0.572 & 20/26 & 40 (28\%) & 0.105 \\
+U-Net, full dose map & 0.599 & 22/26 & 50 (35\%) & 0.104 \\
+\bottomrule
+\end{tabular}
+\end{table}
+More accurate models do not give a better warning (PointNet is significantly worse than the Gaussian process, $-0.026$, $-0.057$ to $-0.002$).
+When every model flags the same number of patients, they catch about the same; their gain is on typical low-dose patients, while every model under-predicts high-dose plans by 1.1 to 1.2\,Gy.
+
+\subsection{The plan check: CochleAR after planning}
+The same bound, used after planning: flag a finished plan when its planned cochlear dose is above the 80\% upper bound expected for its anatomy.
+\begin{table}[h]
+\centering\small
+\caption{Plans flagged as higher than expected for their anatomy (142 plans).}
+\label{tab:plancheck}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Model & Flagged & Of the 26 above 4\,Gy & Below 4\,Gy & Median excess (Gy) \\
+\midrule
+Gaussian process (19 geo) & 27 & 19 & 8 & 0.57 \\
+Elastic Net, normalized & 26 & 17 & 9 & 0.57 \\
+PointNet: points + 19 geo & 30 & 19 & 11 & 0.42 \\
+GCAG: points + 19 geo & 27 & 18 & 9 & 0.42 \\
+U-Net, full dose map & 27 & 17 & 10 & 0.26 \\
+\bottomrule
+\end{tabular}
+\end{table}
+About 1 in 5 plans is flagged, most plans above 4\,Gy among them, plus 8 to 11 plans that already meet the 4\,Gy objective.
+By construction about 20\% of plans exceed an 80\% bound by normal variation, so a flag means ``higher than usual for this anatomy, worth a look'', not ``a bad plan''.
+
+\subsection{Does the plan check catch worse plans? (worsened-plan test, 21 December)}
+After planning, a plan above 4\,Gy is visible without any model, so flagging ``above 4\,Gy'' alone needs no anatomy.
+The question for CochleAR is whether it notices plans that are worse than they needed to be.
+We made every real plan deliberately worse by sliding its dose map toward the cochlea by 0.5 to 2\,mm (1\,mm adds a median 0.77\,Gy to the cochlea, 1.42\,Gy for Near patients, and lowers tumour coverage by a median 5 percentage points), so each worsened plan is known to be worse than the original.
+The bound and the patient's anatomy stay the same; a worsened plan is flagged when its cochlear dose is above the bound.
+We split the worsened plans into those pushed over 4\,Gy by the worsening, those still under 4\,Gy (which a plain 4\,Gy rule can never catch) and those already over 4\,Gy, and compared CochleAR with the plain 4\,Gy rule.
+Pre-registered rule (GCAG, 1\,mm): CochleAR adds value if it flags at least 30\% of the worsened plans still under 4\,Gy while raising about as many alarms on the unchanged plans as the 4\,Gy rule (within 3 of its 26).
+
+\begin{table}[h]
+\centering\small
+\caption{Worsened-plan test, dose slid 1\,mm toward the cochlea. Share of worsened plans flagged (count). ``Alarms'': flags on the 142 unchanged plans. Median guess uses no anatomy.}
+\label{tab:worsened}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Rule & Alarms (unchanged) & Pushed over 4\,Gy (24) & Still under 4\,Gy (92) & Already over 4\,Gy (26) \\
+\midrule
+4\,Gy rule & 26 & 1.00 (24) & 0.00 (0) & 1.00 (26) \\
+Median guess (no anatomy) & 28 & 0.88 (21) & 0.12 (11) & 1.00 (26) \\
+Gaussian process (19 geo) & 27 & 0.67 (16) & 0.46 (42) & 1.00 (26) \\
+PointNet: points + 19 geo & 30 & 0.83 (20) & 0.49 (45) & 0.96 (25) \\
+GCAG: points + 19 geo & 27 & 0.83 (20) & 0.46 (42) & 0.96 (25) \\
+U-Net, full dose map & 27 & 0.58 (14) & 0.47 (43) & 0.92 (24) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\definecolor{cblue}{HTML}{2F6DB5}\definecolor{corange}{HTML}{D9792B}\definecolor{cgray}{HTML}{7A7A7A}
+% panel A: still under 4 Gy
+\begin{scope}
+\draw[gray!40] (0,0) grid[xstep=2,ystep=1] (6,4);
+\draw (0,0) rectangle (6,4);
+\foreach \y/\l in {0/0,1/0.25,2/0.5,3/0.75,4/1} \node[left] at (0,\y) {\l};
+\foreach \x/\s/\n in {0/0.5/111,2/1.0/92,4/1.5/63,6/2.0/38} \node[below,align=center] at (\x,0) {\s\\[-2pt]\scriptsize n=\n};
+\node[above] at (3,4) {\textbf{A}\quad Worsened plans still under 4\,Gy};
+\node[rotate=90] at (-1.0,2) {share flagged};
+\draw[corange,very thick] (0,0)--(2,0)--(4,0)--(6,0);
+\draw[cgray,thick,dashed] (0,0.28)--(2,0.48)--(4,0.68)--(6,2.12);
+\draw[cblue,very thick] (0,0.84)--(2,1.84)--(4,2.68)--(6,3.28);
+\foreach \x/\y in {0/0.84,2/1.84,4/2.68,6/3.28} \fill[cblue] (\x,\y) circle (2pt);
+\node[cblue,anchor=west,align=left] at (0.2,3.55) {CochleAR (GCAG)};
+\node[cgray,anchor=west] at (3.3,1.15) {no anatomy};
+\node[corange,anchor=west] at (2.4,0.25) {4\,Gy rule};
+\end{scope}
+% panel B: pushed over 4 Gy
+\begin{scope}[xshift=8.2cm]
+\draw[gray!40] (0,0) grid[xstep=2,ystep=1] (6,4);
+\draw (0,0) rectangle (6,4);
+\foreach \y/\l in {0/0,1/0.25,2/0.5,3/0.75,4/1} \node[left] at (0,\y) {\l};
+\foreach \x/\s/\n in {0/0.5/5,2/1.0/24,4/1.5/53,6/2.0/78} \node[below,align=center] at (\x,0) {\s\\[-2pt]\scriptsize n=\n};
+\node[above] at (3,4) {\textbf{B}\quad Worsened plans pushed over 4\,Gy};
+\draw[corange,very thick] (0,4)--(2,4)--(4,4)--(6,4);
+\draw[cgray,thick,dashed] (0,3.2)--(2,3.52)--(4,3.84)--(6,3.96);
+\draw[cblue,very thick] (0,3.2)--(2,3.32)--(4,3.76)--(6,3.8);
+\foreach \x/\y in {0/3.2,2/3.32,4/3.76,6/3.8} \fill[cblue] (\x,\y) circle (2pt);
+\node[corange,anchor=west] at (0.2,3.75) {4\,Gy rule};
+\node[cblue,anchor=west] at (2.3,2.85) {CochleAR (GCAG)};
+\node[cgray,anchor=west] at (2.3,2.3) {no anatomy (dashed)};
+\end{scope}
+\node at (7.1,-1.15) {dose slid toward the cochlea (mm)};
+\end{tikzpicture}
+\caption{Worsened-plan test: share of deliberately worsened plans that each rule flags, by how far the dose was slid toward the cochlea. (A) Plans still under 4\,Gy after worsening: the 4\,Gy rule never flags them; CochleAR flags 21 to 82\%, the no-anatomy model (Median guess) 7 to 53\%. (B) Plans pushed over 4\,Gy: the 4\,Gy rule flags all by definition; CochleAR flags 80 to 95\%. On the unchanged plans CochleAR raises 27 alarms and the 4\,Gy rule 26.}
+\label{fig:worsened}
+\end{figure}
+
+At 1\,mm CochleAR (GCAG) flagged 46\% of the worsened plans that stayed under 4\,Gy, which the 4\,Gy rule cannot see, with 27 alarms on the unchanged plans against 26 for the 4\,Gy rule: the pre-registered rule is met (Table~\ref{tab:worsened}, Figure~\ref{fig:worsened}).
+The anatomy is what makes this work: the model without anatomy (Median guess) flagged only 12\% of them.
+Of the worsened plans pushed over 4\,Gy, CochleAR flagged 83\%; the 4\,Gy rule flags all of them, so for crossing 4\,Gy the two rules complement each other.
+Across all 142 worsened plans, CochleAR flagged 61\% and the 4\,Gy rule 35\%.
+The worsened plans are a simulation (a rigid shift of the real dose), and part of such a worsening would also show as lower tumour coverage; real suboptimal plans may look different.
+
+\subsection{Should the bound be set per distance group? (21 December)}
+The bound covers 81\% of plans overall but only 72\% of Near plans (84\% middle, 86\% far, GCAG), so Near plans are flagged more often (12 of 43, against 8 of 50 and 7 of 49).
+Setting the conformal quantile separately per distance third makes coverage even (84, 82, 82\%) and flags 7, 9 and 9 plans, with the same total (pre-registered rule met by all 5 models); the Near shortfall itself is within chance (95\% interval 0.57 to 0.83).
+Two follow-up checks, both with rules fixed before running, rejected it.
+As a 4\,Gy warning it is worse (GCAG net benefit 0.096 against 0.105: the same 20 of 26 caught with 45 instead of 40 patients warned; better for only 1 of 5 models).
+And it catches fewer known-worse plans near the cochlea: when each real dose map is shifted 1\,mm toward the cochlea (adding a median 0.77\,Gy, 1.42\,Gy for Near), the current bound flags 65\% of the shifted Near plans and the per-group bound 53\%, a drop of 12 points against a limit of 10; every model lost Near detections, while overall detection (61 against 60\%) and false alarms (27 against 25) barely changed.
+Since a worse plan near the cochlea does the most harm, we keep the single bound and accept that Near plans are flagged somewhat more often.
+
+\subsection{Where does the error come from? (jobs 105 to 108)}
+\begin{itemize}
+\item \textbf{The error is shared}: the models' errors correlate at 0.84 to 0.95 and point the same way for 107 of 142 patients; 15 patients where every model is off by more than 1\,Gy hold 30\% of all error.
+\item \textbf{Near and high-dose}: about half of all error comes from Near patients; high-dose plans are under-predicted by 1.1 to 1.2\,Gy and the rest over-predicted by 0.17 to 0.28\,Gy (Figure~\ref{fig:scatter}).
+\item \textbf{Not overall plan style}: how much dose the plan spills just outside the tumour, or how hot the tumour is, explains 0 to 1\% of the errors.
+\item \textbf{Label definition is a small part}: T1 versus T2 outline changes the label by 0.115\,Gy on average (0.18 near the cochlea); the 9 patients above 0.3\,Gy hold 9 to 13\% of the error.
+\end{itemize}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.82\textwidth]{gcag_error_scatter.png}
+\caption{GCAG error per patient against planned dose. Dashed horizontal line: no error. Right of the 4\,Gy line almost every plan is predicted too low; Near patients (blue) spread the widest.}
+\label{fig:scatter}
+\end{figure}
+
+\subsection{Are high-dose plans really under-predicted? (21 December)}
+Grouped by the true dose, GCAG looks biased: plans below 2\,Gy are predicted 0.71\,Gy too high (10 plans), plans between 2 and 4\,Gy 0.12\,Gy too high (106) and plans above 4\,Gy 1.16\,Gy too low (26).
+Grouped by what GCAG predicts, it is nearly honest: when it predicts below 2.5\,Gy, 2.5 to 3.5\,Gy or 3.5 to 4\,Gy, the plans average within 0.02 to 0.09\,Gy of the prediction; only when it predicts 4\,Gy or more (13 plans) do they average 0.36\,Gy higher.
+Both views hold at once because of regression to the mean: two patients with the same anatomy can get 3 or 5\,Gy depending on planning choices the model cannot see, so its best estimate sits in the middle and the plans that turned out high look under-predicted.
+For a plan check this is the intended behaviour, since the expected dose should be the typical one and the high plans are what the check should raise.
+A pre-registered linear recalibration (fitted on the other folds) made GCAG worse overall ($+0.021$\,Gy, $+0.001$ to $+0.041$) and on Near ($+0.065$, $+0.015$ to $+0.119$), with no clear gain above 4\,Gy ($-0.023$, $-0.091$ to $+0.056$); the fitted slope varied from 0.99 to 1.22 between folds.
+Relative to the anatomy, 19\% of plans are more than 0.57\,Gy hotter than expected and 19\% more than 0.57\,Gy colder, but beyond 1\,Gy the large surprises are mostly hot (11\% hotter, 6\% colder).
+
+\subsection{What the models rely on (ablations)}
+Switching off one part at a time (difference from the full model, positive = worse, 95\% interval):
+\begin{table}[h]
+\centering\small
+\caption{Ablations. GCAG rows from job 108, PointNet rows from jobs 92 and 93.}
+\label{tab:ablation}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llccc@{}}
+\toprule
+Part removed & Model & All & Near & Above 4\,Gy \\
+\midrule
+19 geometry features & PointNet & +0.133 (+0.045, +0.224) & +0.150 ($-$0.098, +0.410) & +0.579 (+0.285, +0.900) \\
+19 geometry features & GCAG & +0.123 (+0.041, +0.209) & +0.157 ($-$0.076, +0.403) & +0.518 (+0.250, +0.822) \\
+surface points & PointNet & +0.098 (+0.043, +0.156) & +0.162 (+0.040, +0.292) & +0.116 ($-$0.067, +0.302) \\
+surface points & GCAG & +0.098 (+0.033, +0.163) & +0.141 ($-$0.013, +0.288) & +0.025 ($-$0.212, +0.239) \\
+geometric attention bias & GCAG & +0.030 (+0.010, +0.051) & +0.068 (+0.023, +0.116) & +0.093 (+0.027, +0.162) \\
+direction terms only & GCAG & +0.015 ($-$0.012, +0.043) & +0.049 ($-$0.017, +0.119) & +0.097 ($-$0.008, +0.204) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+The 19 geometry features carry the high-dose predictions; the learned surface shape helps mainly Near patients; GCAG's distance-based attention bias helps a little everywhere.
+Two additions to GCAG (a whole-tumour summary and learning the dose at each cochlea point) made it worse (0.604\,Gy, $+0.032$, $+0.001$ to $+0.065$); the summary was the part that hurt.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.82\textwidth]{gcag_inside_ablation.png}
+\caption{What each part is worth. A bar fully right of the dashed line means removing the part really hurts.}
+\label{fig:ablation}
+\end{figure}
+
+\subsection{Can the near-cochlea error be won back?}
+If PointNet's Near error fell from 0.87 to 0.70\,Gy, the overall MAE would fall from 0.573 to 0.522\,Gy.
+But near the cochlea the dose falls by 1.3\,Gy per mm (0.45 for far tumours), so a 0.5\,mm difference in an outline or a shot edge moves the cochlear dose by about 0.65\,Gy.
+Two Near patients with the most similar geometry differ by about 1.0\,Gy per patient (0.52 middle, 0.35 far), and PointNet's Near error (0.87\,Gy) is already at or below this rough floor.
+
+\subsection{Q10: a cleaner label from the original outlines (21 December)}
+The label uses the cochlea outline in the T1 structure set, which GammaPlan resampled from an outline mostly drawn on T2.
+The dataset's supplementary files hold the original, non-interpolated outlines \cite{shapey2021}.
+We recomputed the cochlear mean dose from every outline with the same slice-by-slice fill as the label; the pipeline reproduced the official label exactly (mean difference 0.000\,Gy, 138 patients).
+The original T2 outlines are practically identical to GammaPlan's T2 copy (overlap 99.8\%), while 42\% of the original T1 outlines do not lie on a T1 slice (they were transferred from T2), so the T2-outline label is the cleanest available.
+It differs from the official label by 0.097\,Gy on average (0.137 for Near), by more than 0.3\,Gy for 7 patients, and moves 5 patients across 4\,Gy; this difference tracks GCAG's error (correlation $+0.26$, $p=0.002$).
+All five models, trained on the official label, agree slightly better with the T2-outline label (by 0.006 to 0.011\,Gy overall and 0.02 to 0.035\,Gy for Near; GCAG 0.577 to 0.571\,Gy on 140 patients), each within chance.
+We keep the official label for comparability and report the T2-outline label as a sensitivity check; no conclusion changes.
+
+\subsection{Q2: the smallest detectable improvement}
+From the real spread of paired errors (80\% power, two-sided 5\% level), the smallest detectable gain is about 0.06\,Gy overall (0.03 to 0.07 depending on the pair, about 9\% of the baseline error), about 0.16\,Gy for Near patients and about 0.20\,Gy for high-dose plans.
+A simulation of our actual test agreed (a true 0.06\,Gy gain found 76\% of the time, 0.08\,Gy 94\%).
+Ties in the Near and high-dose groups should therefore be read as ``no detectable difference''.
+
+%======================================================================
+\section{Answers to the questions}
+
+\begin{table}[h]
+\centering\small
+\caption{Summary of answers.}
+\label{tab:answers}
+\begin{tabularx}{\textwidth}{@{}lY@{}}
+\toprule
+Question & Answer \\
+\midrule
+Main & Partly yes. Anatomy gives a reference cochlear dose with about 0.57\,Gy error; used as a per-patient upper bound it flags about 1 in 5 plans, including most plans above 4\,Gy and some below. Plans above 4\,Gy are systematically under-predicted. In a worsened-plan test it caught 46\% of worsened plans still below 4\,Gy (the 4\,Gy rule: none) at the same alarm rate. \\
+Q1 & About 0.5\,Gy is a realistic floor; label noise is about 0.07\,Gy per patient. \\
+Q2 & About 0.06\,Gy overall, 0.16\,Gy (Near) and 0.20\,Gy (above 4\,Gy). \\
+Q3 & Near the cochlea (half of all error) and in high-dose plans (always too low); shared by every model. \\
+Q4 & Clinical checks matter; all models sort high-dose plans equally; a better MAE did not give a better warning. \\
+Q5 & No gain on the number; the only model that gives a believable dose map. \\
+Q6 & No (blurred prior and Lichun's shot-packing prior). \\
+Q7 & Learned surface shape helps a little (mainly Near); hand-made shape features do not; GCAG's direction terms are unproven; a hierarchical point network (PointNet++) adds nothing. \\
+Q8 & Age, sex and protocol do not help; overall plan style and a fluid cap at the canal end do not explain the error; the likely source is local planning choices at the cochlea (not verified). \\
+Q9 & Open: single centre, no external data. \\
+Q10 & Mostly reliable; the T1 versus T2 outline shifts the label by 0.10 to 0.12\,Gy on average and by up to 1.15\,Gy for one patient (VS-SEG-128). The label from the original T2 outline is slightly cleaner, but every model's error stays at about 0.57\,Gy with it. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+%======================================================================
+\section{Discussion}
+
+\paragraph{What the anatomy can tell.}
+Geometry, mainly distance and overlap, carries most of the predictable signal; learning the surface shape adds a small, near-cochlea-focused gain.
+Everything else we and Lichun tried (MRI in four forms, physics priors, patient fields, graph refinements, a newer point network (PointNet++), dense supervision for the number, a fluid-cap measure at the canal end, recalibration and a cleaner label) did not move the error in a detectable way.
+
+\paragraph{What it cannot tell.}
+The remaining error is shared by every model, concentrated where the dose gradient is steepest, and not explained by overall plan style.
+The most likely source is local planning decisions at the cochlea, such as how a tumour tail in the canal is covered, which are not visible before planning.
+This is why the pre-planning framing (``tell the planner the dose in advance'') is limited, and why the plan-check framing fits better: the systematic under-prediction of high-dose plans is exactly the signal a plan check should raise.
+
+\paragraph{Which model for CochleAR.}
+For the flag itself, the model choice matters little; the Gaussian process with a conformal bound is as good as any.
+PointNet or GCAG give the most accurate expected dose for the typical patient, and the full-map U-Net is the only model that can show where a plan's dose exceeds the typical dose.
+
+%======================================================================
+\section{How CochleAR could be used in the clinic}
+\label{sec:clinic}
+
+This section describes how the models could fit into Gamma Knife planning, based on what our results support.
+None of it has been tested in a clinic; the steps needed before that are listed at the end.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{clinical_workflow.png}
+\caption{Where CochleAR would sit in the planning workflow. Gray: existing clinical steps; blue: CochleAR. The plan check (step 4) is the main use; the before-planning output (step 2) is advisory.}
+\label{fig:workflow}
+\end{figure}
+
+\paragraph{What it needs and what it gives.}
+The input is what the clinic already produces for planning: the tumour and cochlea outlines and the prescription. No MRI intensities, no physics model and no patient details are needed, since none of them helped.
+The outputs per patient are: the expected cochlear mean dose for this anatomy, a per-patient 80\% upper range (wider when the tumour is close to the cochlea), the probability that the dose exceeds 4\,Gy, and, from the full-map U-Net, a dose map around the cochlea.
+Lichun's pipeline already runs from raw DICOM to the Gaussian process outputs (expected dose, upper range, probability above 4\,Gy and flag) for a new patient \cite{lichun2026}; the deep learning models would still need to be added to it.
+
+\paragraph{Main use: a plan check after planning.}
+Once the planner has finished, the planned cochlear mean dose is compared with the patient's upper range.
+If it is above, the plan is flagged for review (Figure~\ref{fig:workflow}, step 4).
+On our 142 patients this flags about 1 in 5 plans (26 to 30, depending on the model), including 17 to 19 of the 26 plans above 4\,Gy and 8 to 11 plans that already meet the 4\,Gy objective but are higher than usual for their anatomy (Table~\ref{tab:plancheck}).
+The reviewer, a physicist or clinician, sees how far the plan is above the expectation and, with the U-Net, where around the cochlea the plan's dose exceeds the typical dose.
+They then either accept the plan with a reason (for example, covering a tumour tail in the canal, or protecting tumour coverage) or ask for a replanning attempt.
+A flag is a prompt to look, not a verdict: about 20\% of plans exceed an 80\% range by normal variation, and in a head and neck study that used deep learning dose prediction to flag organs, even physicians disagreed on which organs needed improvement \cite{gronberg2023}.
+This use fits our results best, because the systematic under-prediction of high-dose plans is exactly what such a check should raise.
+It complements the 4\,Gy objective rather than replacing it: in the worsened-plan test the 4\,Gy rule caught every plan pushed over 4\,Gy, and CochleAR additionally caught 46\% of the worsened plans that stayed below it (Table~\ref{tab:worsened}).
+The bound is set once for all patients, not per distance group: Near plans are therefore flagged somewhat more often (12 of 43 with GCAG), which we accept because a per-group bound missed more deliberately worsened plans near the cochlea, where extra dose matters most.
+
+\paragraph{Second use: a heads-up before planning.}
+Before planning starts, the expected dose, upper range and probability above 4\,Gy can tell the planner that an anatomy is hard (step 2).
+With the Gaussian process and a per-patient 80\% upper range, this caught 22 to 23 of the 26 high-dose plans while flagging 30 to 32\% of patients.
+The expected dose itself should not be used as a target: every model predicts high-dose plans about 1.1\,Gy too low, so the upper range is the more useful number.
+In IMRT, showing planners a predicted achievable dose lowered organ dose and variation between clinicians \cite{moore2011}; whether this carries over to Gamma Knife has not been shown.
+
+\paragraph{Third use: lighter review for clearly low-dose patients.}
+Patients whose whole 90\% range lies below 4\,Gy could need less attention to the cochlea.
+The full-map U-Net cleared 43 of 142 patients this way without wrongly clearing a high-dose plan, but the ranges were calibrated on our own cross-validation, so this is slightly optimistic and should not be relied on before validation.
+
+\begin{table}[h]
+\centering\small
+\caption{Which model for which job.}
+\label{tab:modeljob}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}p{4.3cm}Y@{}}
+\toprule
+Job & Model & Why \\
+\midrule
+Expected cochlear dose (number) & PointNet or GCAG: points + 19 geo & lowest error (0.57\,Gy), mainly better for typical patients \\
+4\,Gy heads-up and plan-check range & Gaussian process (19 geo) with a normalised conformal range & catches as many high-dose plans as any model; simple; already built and saved \\
+Showing where the dose is high & U-Net, full dose map & the only model with a believable dose map near the cochlea \\
+Lighter review (rule-out) & U-Net, full dose map with a 90\% range & cleared the most patients without a miss \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Before clinical use.}
+\begin{itemize}
+\item \textbf{Local validation}: test on plans from the clinic that would use it, recalibrate the upper ranges on its own plans, and retrain if its planning style differs (Q9).
+\item \textbf{Review of flagged plans}: have physicists or clinicians judge whether flagged plans could have been improved without losing tumour coverage, ideally with replanning attempts. This is the main open question for the plan check.
+\item \textbf{Silent trial}: run CochleAR in the background for a period, record its flags next to the reviewers' own judgements, and only then show it to planners.
+\item \textbf{Outline quality}: near the cochlea the dose changes by about 1.3\,Gy per mm, so outline differences of half a millimetre move the expectation noticeably; the outlines should follow the clinic's normal contouring standard.
+\item \textbf{Role}: decision support only. CochleAR never changes a plan; the planner and reviewer remain responsible.
+\item \textbf{Monitoring}: check over time that about the expected share of plans stays inside their ranges, and recalibrate if planning practice changes.
+\end{itemize}
+
+%======================================================================
+\section{Limitations}
+\begin{itemize}
+\item Single centre and era (Q9); the model learned this centre's planning habits. No external cohort is available.
+\item 142 patients; small effects in the Near (43) and high-dose (26) groups are undetectable (Q2). Many comparisons were made; secondary results are hints.
+\item The label is the planned TMR10 dose on the T1 copy of a cochlea mostly drawn on T2. A label from the original T2 outline differs by 0.097\,Gy on average and leaves every result unchanged.
+\item The bound under-covers Near plans (72\% for an 80\% bound with GCAG); we kept it rather than lose detections near the cochlea.
+\item A flag means ``higher than usual for this anatomy''. Whether flagged plans could have been improved without losing tumour coverage could not be tested: no alternative plans, no outcomes, and shot data were removed from the dataset.
+\item Conformal bounds were calibrated on the other outer folds, and cutoffs were selected on the same cross-validated data, so clinical numbers are slightly optimistic.
+\item The deep learning gain over geometry holds only for 5-seed averages and is at the edge of detectability.
+\end{itemize}
+
+\section{Conclusion}
+Tumour and cochlea anatomy predicts the planned cochlear mean dose to about 0.57\,Gy, and learned surface shape is the only addition that helped.
+The remaining error comes from near-cochlea plans with steep dose gradients and is shared by every model, so it reflects planning choices rather than missing anatomy.
+This makes the model more useful as a plan check than as a planning forecast: a per-patient upper bound flags about 1 in 5 plans as higher than expected for their anatomy, for review by a physicist or clinician (Section~\ref{sec:clinic}), and in a worsened-plan test it caught almost half of the worsened plans that a 4\,Gy rule cannot see.
+The next steps are a review of flagged plans by a clinician or physicist, and validation on data from another centre.
+
+\section*{Acknowledgements}
+Geometry features and baselines by Rizki Awanta Jordhie; the physics prior, tissue maps, patient-field sweep and conformal warning by Lim Li Chuin \cite{lichun2026}.
+Analysis code was drafted with an AI assistant (Claude) and checked against logged outputs.
+
+%======================================================================
+\appendix
+\section{Reproducibility}
+All files are relative to the project folder; the research log is in \texttt{experiment\_notes/} (18 to 21 December 2026).
+\begin{table}[h]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}lY@{}}
+\toprule
+Result & Script and output \\
+\midrule
+Cochlea sparing check & \texttt{server\_checks/cochlea\_check.py} \\
+Q1, Q3 & \texttt{server\_checks/q1\_q3\_check.py}, \texttt{server\_checks/q1\_q3/} \\
+Aperture, surface shape & \texttt{aperture\_check.py}, \texttt{aperture\_nonlinear\_check.py}, \texttt{surface\_shape\_check.py} \\
+PointNet, ablation, MRI (jobs 92, 93, 96) & \texttt{pointnet\_l0\_check.py}, \texttt{pointnet\_ablation\_check.py} \\
+GCAG (jobs 94, 103 to 108) & \texttt{gcag\_l0\_check.py}, \texttt{gcag\_inputs\_check.py}, \texttt{gcag\_v2\_check.py} \\
+PointNet++ & \texttt{pointnet2\_check.py}, \texttt{server\_checks/pointnet2/} \\
+Q5 (jobs 98, 99, 101) & \texttt{q5\_feasibility\_check.py}, \texttt{q5\_dense\_unet\_check.py}, \texttt{q5\_dose\_map\_figure.py} \\
+Clinical checks & \texttt{clinical\_flag/flag\_metrics*.py}, \texttt{warning\_conformal.py}, \texttt{plan\_check\_flags.py} \\
+Error sources, near floor, Q2 & \texttt{error\_sources.py}, \texttt{near\_floor\_check.py}, \texttt{q2\_power\_check.py}, \texttt{error\_ablation\_figures.py} \\
+Recalibration & \texttt{recalibration\_check.py} \\
+Fluid cap (jobs 109, 111) & \texttt{fundus\_proxy\_check.py}, \texttt{server\_checks/fundus\_proxy/} \\
+Per-group bound, warning, planted plans & \texttt{clinical\_flag/group\_flag\_check.py}, \texttt{warning\_group\_check.py}, \texttt{plan\_check\_planted.py}, \texttt{plan\_check\_planted\_groups.py} \\
+Worsened-plan test (Table~\ref{tab:worsened}, Figure~\ref{fig:worsened}) & \texttt{clinical\_flag/plan\_check\_cross4.py}, \texttt{plan\_check\_cross4.txt}, \texttt{plan\_check\_cross4\_patients.csv} \\
+Label from original outlines & \texttt{label\_json\_check.py}, \texttt{server\_checks/label\_json/} \\
+Figure~\ref{fig:mae} & \texttt{reports/make\_report\_figures.py} \\
+Figure~\ref{fig:workflow} & \texttt{reports/make\_clinical\_workflow.py} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Model name key}
+Scripts and output columns use short codes: Elastic Net normalized = G2b, Gaussian process = G3, Elastic Net = G2, PointNet: points + 19 geo = B, PointNet: points only = A, Network: 19 geo only = C0, PointNet + T2 MRI = C2, GCAG: points + 19 geo = \texttt{GCAG\_L0\_FGEOM} or \texttt{gcag\_rerun}, PointNet++: points + 19 geo = \texttt{pointnet2}.
+
+\begin{thebibliography}{99}\small
+\bibitem{balossier2023} Balossier et al. Meta-analysis of hearing preservation after radiosurgery for vestibular schwannoma (23 studies, 1409 patients). \emph{Neurosurgery} 2023. \url{https://europepmc.org/article/PMC/PMC10150847}
+\bibitem{balossier2024} Balossier et al. ISRS practice guideline. \emph{Neuro-Oncology} 2024. \url{https://europepmc.org/article/PMC/PMC10912008}
+\bibitem{jacob2014} Jacob et al. \emph{Neurosurgery} 2014. \url{https://pubmed.ncbi.nlm.nih.gov/24476904/}
+\bibitem{nelms2012} Nelms et al. \emph{Practical Radiation Oncology} 2012. \url{https://pubmed.ncbi.nlm.nih.gov/24674168/}
+\bibitem{moore2011} Moore et al. \emph{Int J Radiat Oncol Biol Phys} 2011. \url{https://europepmc.org/article/MED/21277097}
+\bibitem{gronberg2023} Gronberg et al. \emph{Practical Radiation Oncology} 2023. \url{https://pubmed.ncbi.nlm.nih.gov/36697347/}
+\bibitem{zhang2023} Zhang et al. Gamma Knife 3D dose prediction (preprint) 2023. \url{https://arxiv.org/pdf/2301.02640}
+\bibitem{zhang2026} Zhang, Ruschin, Chan et al. 2026. \url{https://europepmc.org/article/PMC/PMC13175956}
+\bibitem{liu2022} Liu et al. 2022. \url{https://pubmed.ncbi.nlm.nih.gov/35213936/}
+\bibitem{huynh2026} Huynh et al. 2026. \url{https://europepmc.org/article/PMC/PMC13316974}
+\bibitem{shapey2021} Shapey J et al. Segmentation of vestibular schwannoma from MRI: an open annotated dataset and baseline algorithm. \emph{Sci Data} 2021;8:286. \url{https://doi.org/10.1038/s41597-021-01064-w}
+\bibitem{fager2025} Fager et al. \emph{Acta Oncologica} 2025. \url{https://doi.org/10.2340/1651-226x.2025.41924}
+\bibitem{qi2017} Qi CR, Su H, Mo K, Guibas LJ. PointNet: deep learning on point sets for 3D classification and segmentation. \emph{CVPR} 2017.
+\bibitem{qi2017b} Qi CR, Yi L, Su H, Guibas LJ. PointNet++: deep hierarchical feature learning on point sets in a metric space. \emph{NeurIPS} 2017. \url{https://arxiv.org/abs/1706.02413}
+\bibitem{lei2018} Lei J, G'Sell M, Rinaldo A, Tibshirani RJ, Wasserman L. Distribution-free predictive inference for regression. \emph{JASA} 2018;113:1094 to 1111. \url{https://doi.org/10.1080/01621459.2017.1307116}
+\bibitem{vickers2006} Vickers AJ, Elkin EB. Decision curve analysis: a novel method for evaluating prediction models. \emph{Med Decis Making} 2006;26:565 to 574. \url{https://doi.org/10.1177/0272989X06295361}
+\bibitem{lichun2026} Lim LC. Does extra pre-planning information improve prediction of the planned mean cochlear dose in Gamma Knife radiosurgery for vestibular schwannoma? Group 4 internal report, 20 December 2026.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,57 @@
+== Index: 1928 folders, 242 patients
+== Cohort: 142 kept  [audit: 142]
+  excluded   1  VS-SEG-001: T1 dose displaced (audit)
+  excluded  96  no whole-cochlea contour
+  excluded   2  no VS target (meningioma only)
+  excluded   1  VS-SEG-222: Rx exported as 100 (audit)
+  smoke test: first 3 patients only
+wrote /home/<user>/aiim-final-project/checks/cochlea/per_bundle.csv
+
+== Bundles analysed: 6 ok, 0 failed
+  bundle labels: {'T2': 3, 'T1': 3}
+
+== T1 vs T2 copy, cochlea mean dose |difference| (Gy): n=3 mean=0.18 sd=0.08 median=0.14 [0.14, 0.21]  max=0.27
+
+== T1 copy: cohort numbers (audit values in brackets)
+  patients: 3  [142]
+  cochlea mean dose Gy: n=3 mean=3.39 sd=1.55 median=2.64 [2.49, 3.91]  [3.13 +/- 1.07, median 2.86]
+  over 4 Gy: 1 = 33.3%  [18.3%]
+  gap mm: n=3 mean=2.35 sd=2.15 median=1.95 [1.19, 3.31]  [median 2.06]
+  gap < 3 mm: 66.7%  [73.2%]
+  gap tertile cut points: 1.44, 2.86  [1.61, 2.70]
+  tumour coverage %: n=3 mean=91.91 sd=2.15 median=92.54 [91.03, 93.11]  [93.32 +/- 2.75]
+  tumour D95 Gy: n=3 mean=12.08 sd=0.59 median=11.95 [11.76, 12.34]  [12.57]
+  cochlea voxels: n=3 mean=42.17 sd=24.11 median=47.75 [31.75, 55.38]  [~40]
+  max contour z-spread mm (0 = planar): 0.00
+
+== T1 copy: is the cochlea dose lower than the same-distance dose?
+  patients with a reference shell: 3
+  observed Gy: n=3 mean=3.39 sd=1.55 median=2.64 [2.49, 3.91]
+  expected Gy: n=3 mean=4.47 sd=2.41 median=4.10 [3.18, 5.57]
+  observed - expected Gy: n=3 mean=-1.08 sd=1.03 median=-1.46 [-1.66, -0.69]
+  ratio observed / expected: n=3 mean=0.80 sd=0.21 median=0.73 [0.69, 0.89]
+  gap < 1.61  n=  1  median obs-exp=-1.87 Gy  median percentile=0.15
+  1.61-2.70   n=  1  median obs-exp=-1.46 Gy  median percentile=0.14
+  gap > 2.70  n=  1  median obs-exp=+0.08 Gy  median percentile=0.46
+
+== T2 copy: cohort numbers (audit values in brackets)
+  patients: 3  [142]
+  cochlea mean dose Gy: n=3 mean=3.48 sd=1.70 median=2.50 [2.50, 3.97]  [3.13 +/- 1.07, median 2.86]
+  over 4 Gy: 1 = 33.3%  [18.3%]
+  gap mm: n=3 mean=2.42 sd=2.24 median=1.95 [1.20, 3.40]  [median 2.06]
+  gap < 3 mm: 66.7%  [73.2%]
+  gap tertile cut points: 1.45, 2.92  [1.61, 2.70]
+  tumour coverage %: n=3 mean=93.13 sd=2.24 median=93.61 [92.15, 94.35]  [93.32 +/- 2.75]
+  tumour D95 Gy: n=3 mean=12.27 sd=0.40 median=12.08 [12.04, 12.40]  [12.57]
+  cochlea voxels: n=3 mean=56.21 sd=25.68 median=63.44 [45.56, 70.47]  [~40]
+  max contour z-spread mm (0 = planar): 0.00
+
+== T2 copy: is the cochlea dose lower than the same-distance dose?
+  patients with a reference shell: 3
+  observed Gy: n=3 mean=3.48 sd=1.70 median=2.50 [2.50, 3.97]
+  expected Gy: n=3 mean=4.68 sd=2.63 median=4.15 [3.26, 5.84]
+  observed - expected Gy: n=3 mean=-1.21 sd=1.18 median=-1.65 [-1.87, -0.76]
+  ratio observed / expected: n=3 mean=0.79 sd=0.23 median=0.72 [0.66, 0.89]
+  gap < 1.61  n=  1  median obs-exp=-2.10 Gy  median percentile=0.11
+  1.61-2.70   n=  1  median obs-exp=-1.65 Gy  median percentile=0.07
+  gap > 2.70  n=  1  median obs-exp=+0.13 Gy  median percentile=0.49

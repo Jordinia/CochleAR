@@ -1,0 +1,58 @@
+{
+  "decision": "DOES NOT MEET THE RULE",
+  "beats_gp": false,
+  "beats_scalar": false,
+  "near_cut_mm": 1.834274512792796,
+  "results": [
+    {
+      "model": "U-Net, full dose map",
+      "mae_All": 0.5991252703041258,
+      "mae_Near": 0.9296206366877222,
+      "mae_gt4Gy": 1.2773232550575184
+    },
+    {
+      "model": "U-Net, cochlea average only",
+      "mae_All": 0.6021625797093755,
+      "mae_Near": 0.9769620691621027,
+      "mae_gt4Gy": 1.5134646215117893
+    },
+    {
+      "model": "Prior only (blur)",
+      "mae_All": 0.7031777100892463,
+      "mae_Near": 1.005641112618266,
+      "mae_gt4Gy": 1.3956164603477732
+    },
+    {
+      "model": "Gaussian process (19 geo)",
+      "mae_All": 0.624134866747186,
+      "mae_Near": 1.0201696429884357,
+      "mae_gt4Gy": 1.2037623130754809
+    },
+    {
+      "model": "Elastic Net, normalized (19 geo)",
+      "mae_All": 0.6262726795403029,
+      "mae_Near": 1.0049684424458105,
+      "mae_gt4Gy": 1.233635926291662
+    },
+    {
+      "model": "PointNet: points + 19 geo",
+      "mae_All": 0.5727693485332207,
+      "mae_Near": 0.8672863280357318,
+      "mae_gt4Gy": 1.117841726197646
+    }
+  ],
+  "voxel_ring_dense_minus_scalar": [
+    -0.5797752091472129,
+    -0.6294681520309483,
+    -0.5313057017896298
+  ],
+  "seeds": [
+    42,
+    123,
+    2026,
+    7,
+    99
+  ],
+  "epochs": 100,
+  "minutes": 36.3
+}

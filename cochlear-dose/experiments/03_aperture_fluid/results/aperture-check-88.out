@@ -1,0 +1,107 @@
+repo commit: e45ea5f
+== Index: 1928 folders, 242 patients; cohort 142
+wrote /home/<user>/aiim-final-project/checks/aperture/aperture_features.csv
+errors: 0
+frame used: {'T2': 141, 'T1': 1}
+fluid notes: {'': 141, 'T1 frame only, fluid not measured': 1}
+       gap_mask_mm  gap_fluid_frac  gap_fluid_index  tv_near2_cc  coc_contact_frac  region_voxels  coc_voxels
+count      142.000         141.000          141.000      142.000           142.000        142.000     142.000
+mean         2.937           0.033           -0.419        0.003             0.001        177.373     180.338
+std          1.871           0.051            0.361        0.006             0.005        202.285      61.055
+min          0.469           0.000           -2.010        0.000             0.000         12.000      85.000
+25%          1.690           0.000           -0.466        0.000             0.000         81.250     139.000
+50%          2.485           0.012           -0.341        0.000             0.000        127.000     164.000
+75%          3.638           0.046           -0.220        0.003             0.000        197.750     214.000
+max          8.971           0.335            0.109        0.029             0.030       1986.000     388.000
+
+gap_fluid_frac by MR protocol:
+         count   mean    std  min    25%    50%    75%    max
+mr_desc                                                      
+t1_fl3     0.0    NaN    NaN  NaN    NaN    NaN    NaN    NaN
+t2_ci3   124.0  0.026  0.044  0.0  0.000  0.009  0.039  0.335
+t2_tse    17.0  0.086  0.062  0.0  0.038  0.083  0.148  0.163
+
+== Jordhie's run_core_ladder_on_df (to check how features are passed) ==
+def run_core_ladder_on_df(d: pd.DataFrame, target_override: np.ndarray | None = None) -> dict[str, np.ndarray]:
+    y = d["co_dmean_gy"].to_numpy(float) if target_override is None else target_override.copy()
+    rx = d["rx_gy"].to_numpy(float)
+    d50 = d["dth_p50_mm"].to_numpy(float)
+    d_q = d[DTH_FALLOFF_COLS].to_numpy(float)
+    X_d1 = d[["min_dist_mm"]].to_numpy(float)
+    X_d2 = d[F_DIST].to_numpy(float)
+    X_g = d[F_GEOM].to_numpy(float)
+    folds = d["fold"].to_numpy(int)
+
+    ridge_pipe = GridSearchCV(Pipeline([("scaler", StandardScaler()), ("model", Ridge())]), {"model__alpha": np.logspace(-2, 3, 40)}, cv=4, n_jobs=8, scoring="neg_mean_absolute_error")
+    enet_pipe = GridSearchCV(Pipeline([("scaler", StandardScaler()), ("model", ElasticNet(tol=1e-6, max_iter=50000, random_state=42))]), {"model__l1_ratio": ENET_L1_GRID, "model__alpha": ENET_ALPHA_GRID}, cv=4, n_jobs=8, scoring="neg_mean_absolute_error")
+    gpr_pipe = Pipeline([("scaler", StandardScaler()), ("model", GaussianProcessRegressor(kernel=ConstantKernel(1.0, (0.1, 20.0)) * Matern(1.0, (0.1, 50.0), nu=1.5) + WhiteKernel(0.3, (1e-3, 5.0)), n_restarts_optimizer=5, normalize_y=True, random_state=42))])
+
+    models = ["B0_Median", "B1a_Linear_DistOnly", "B1_Linear_Dist_Rx", "B2_Wang2020_OVH50", "B2b_Wang2020_OVH50_NormRx", "B3_Falloff_Curve", "G1_Ridge_Geom", "G2_ElasticNet_Geom", "G2b_ElasticNet_NormRx", "G3_GPR_Geom", "H_Hybrid_Falloff_ElasticNet_CrossFit"]
+    out = {m: np.full(len(d), np.nan, dtype=float) for m in models}
+    for f in range(5):
+        tr, te = folds != f, folds == f
+        out["B0_Median"][te] = float(np.median(y[tr]))
+        out["B1a_Linear_DistOnly"][te] = np.maximum(0.0, LinearRegression().fit(X_d1[tr], y[tr]).predict(X_d1[te]))
+        out["B1_Linear_Dist_Rx"][te] = np.maximum(0.0, LinearRegression().fit(X_d2[tr], y[tr]).predict(X_d2[te]))
+        out["B2_Wang2020_OVH50"][te] = fit_predict_wang2020(d50[tr], rx[tr], y[tr], d50[te], rx[te], False)[0]
+        out["B2b_Wang2020_OVH50_NormRx"][te] = fit_predict_wang2020(d50[tr], rx[tr], y[tr], d50[te], rx[te], True)[0]
+        out["B3_Falloff_Curve"][te] = fit_predict_falloff_prior(d_q[tr], rx[tr], y[tr], d_q[te], rx[te])[1]
+        out["G1_Ridge_Geom"][te] = np.maximum(0.0, clone(ridge_pipe).fit(X_g[tr], y[tr]).predict(X_g[te]))
+        out["G2_ElasticNet_Geom"][te] = np.maximum(0.0, clone(enet_pipe).fit(X_g[tr], y[tr]).predict(X_g[te]))
+        out["G2b_ElasticNet_NormRx"][te] = np.maximum(0.0, clone(enet_pipe).fit(X_g[tr], y[tr] / rx[tr]).predict(X_g[te]) * rx[te])
+        out["G3_GPR_Geom"][te] = np.maximum(0.0, clone(gpr_pipe).fit(X_g[tr], y[tr]).predict(X_g[te]))
+        out["H_Hybrid_Falloff_ElasticNet_CrossFit"][te] = fit_crossfit_hybrid(d_q[tr], rx[tr], y[tr], X_g[tr], d_q[te], rx[te], X_g[te])[0]
+    for m in models:
+        assert np.isfinite(out[m]).all()
+    return out
+
+
+F_GEOM (19): ['rx_gy', 'min_dist_mm', 'log_min_dist_mm', 'dth_mean_mm', 'dth_p10_mm', 'dth_p90_mm', 'dth_std_mm', 'ovh_1mm', 'ovh_2mm', 'ovh_3mm', 'ovh_5mm', 'ovh_auc_10mm', 'log_tv_vol_cc', 'cochlea_vol_cc', 'tv_elongation', 'tv_extent_toward_coch_mm', 'rel_ml_mm', 'rel_ap_mm', 'rel_si_mm']
+
+missing per feature (filled with the cohort median, label-free): {'gap_fluid_frac': 1, 'tv_near2_cc': 0, 'coc_contact_frac': 0}
+check: gap_mask_mm vs repo min_dist_mm, Spearman 0.975 (should be high)
+near = min_dist < 1.83 mm (n=43), gt4 n=26, CISS n=124  (t2_family values: ['CISS', 'TSE'])
+/home/<user>/aiim-final-project/env-q1q3/lib/python3.11/site-packages/sklearn/gaussian_process/kernels.py:455: ConvergenceWarning: The optimal value found for dimension 0 of parameter k1__k1__constant_value is close to the specified upper bound 20.0. Increasing the bound and calling fit again may find a better value.
+  warnings.warn(
+
+== Check: plain G2b v2 MAE 0.6263 vs repo 0.62627 -> OK
+
+== Patching check (each variant must change G2b's predictions, else the feature was not used)
+  fluid changed=True  lists=['reproduce_geometry_baselines.F_GEOM', 'run_geometry_literature_extensions.F_GEOM']
+  mask  changed=True  lists=['reproduce_geometry_baselines.F_GEOM', 'run_geometry_literature_extensions.F_GEOM']
+  all   changed=True  lists=['reproduce_geometry_baselines.F_GEOM', 'run_geometry_literature_extensions.F_GEOM']
+
+== 1. Spearman: feature vs G2b signed error (pred - true), dose, min distance
+group          feature   n  rho_vs_G2b_err  p_err  rho_vs_dose  rho_vs_min_dist
+  all   gap_fluid_frac 141           0.102  0.231       -0.252            0.484
+  all      tv_near2_cc 142           0.037  0.662        0.309           -0.891
+  all coc_contact_frac 142          -0.039  0.643        0.231           -0.392
+  all  gap_fluid_index 141          -0.107  0.206       -0.075           -0.044
+  all      min_dist_mm 142          -0.036  0.674       -0.340              NaN
+ near   gap_fluid_frac  43           0.224  0.150       -0.435            0.474
+ near      tv_near2_cc  43          -0.166  0.287        0.401           -0.688
+ near coc_contact_frac  43          -0.172  0.270        0.368           -0.417
+ near  gap_fluid_index  43          -0.209  0.179       -0.037           -0.019
+ near      min_dist_mm  43           0.053  0.736       -0.299              NaN
+  gt4   gap_fluid_frac  26           0.101  0.623       -0.428            0.570
+  gt4      tv_near2_cc  26          -0.092  0.654        0.251           -0.845
+  gt4 coc_contact_frac  26           0.011  0.958        0.341           -0.566
+  gt4  gap_fluid_index  26          -0.076  0.711       -0.207            0.031
+  gt4      min_dist_mm  26           0.043  0.834       -0.392              NaN
+ ciss   gap_fluid_frac 124           0.070  0.439       -0.213            0.480
+ ciss      tv_near2_cc 124          -0.012  0.892        0.291           -0.890
+ ciss coc_contact_frac 124          -0.040  0.657        0.193           -0.351
+ ciss  gap_fluid_index 124          -0.042  0.642       -0.103           -0.045
+ ciss      min_dist_mm 124          -0.003  0.977       -0.329              NaN
+
+== 2. G2b + features vs plain G2b (diff < 0 = better), same v2 folds
+variant                                    features group   n  mae_G2b  mae_new  diff_new_minus_G2b   ci_lo  ci_hi  wilcoxon_p  features_used  flag_gt4_caught_G2b  flag_gt4_caught_new
+  fluid                              gap_fluid_frac   all 142   0.6263   0.6200             -0.0063 -0.0278 0.0142      0.6185           True                  NaN                  NaN
+  fluid                              gap_fluid_frac  near  43   1.0050   0.9902             -0.0147 -0.0593 0.0346      0.5618           True                  NaN                  NaN
+  fluid                              gap_fluid_frac   gt4  26   1.2336   1.1938             -0.0399 -0.0993 0.0157      0.1651           True                 12.0                 11.0
+   mask                tv_near2_cc+coc_contact_frac   all 142   0.6263   0.6408              0.0146 -0.0388 0.0801      0.6726           True                  NaN                  NaN
+   mask                tv_near2_cc+coc_contact_frac  near  43   1.0050   1.0863              0.0813 -0.0751 0.2954      0.9857           True                  NaN                  NaN
+   mask                tv_near2_cc+coc_contact_frac   gt4  26   1.2336   1.2545              0.0209 -0.1183 0.1606      0.5153           True                 12.0                 10.0
+    all gap_fluid_frac+tv_near2_cc+coc_contact_frac   all 142   0.6263   0.6415              0.0152 -0.0358 0.0776      0.8698           True                  NaN                  NaN
+    all gap_fluid_frac+tv_near2_cc+coc_contact_frac  near  43   1.0050   1.0830              0.0780 -0.0719 0.2805      0.8813           True                  NaN                  NaN
+    all gap_fluid_frac+tv_near2_cc+coc_contact_frac   gt4  26   1.2336   1.2667              0.0330 -0.0841 0.1594      0.3533           True                 12.0                 10.0

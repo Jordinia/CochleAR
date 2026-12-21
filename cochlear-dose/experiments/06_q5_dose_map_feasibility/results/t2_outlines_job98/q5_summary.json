@@ -1,0 +1,136 @@
+{
+  "n_ok": 142,
+  "n_error": 0,
+  "errors": {},
+  "spacing_counts": {
+    "1.0x1.0x1.0": 142
+  },
+  "fov_contained_all": true,
+  "cube_covered_min": 1.0,
+  "edge_max_over_rx_max": 0.35172250866889954,
+  "cube_vs_label_mae_gy": 0.11542820762580547,
+  "native_vs_label_mae_gy": 0.11368248664157492,
+  "near_cut_mm": 1.834274512792796,
+  "prior_results": [
+    {
+      "model": "Prior (Rx x blurred tumour, sigma 2 mm)",
+      "role": "sensitivity",
+      "mae_All": 0.6937168632996318,
+      "mae_Near": 0.9630555459787483,
+      "mae_gt4Gy": 1.3638366802538837
+    },
+    {
+      "model": "Prior (Rx x blurred tumour, sigma 3 mm)",
+      "role": "sensitivity",
+      "mae_All": 0.6927098152372408,
+      "mae_Near": 0.9676877361881794,
+      "mae_gt4Gy": 1.3718778304608747
+    },
+    {
+      "model": "Prior (Rx x blurred tumour, sigma 4 mm)",
+      "role": "main",
+      "mae_All": 0.6943987364546584,
+      "mae_Near": 0.989454744543234,
+      "mae_gt4Gy": 1.397034182144297
+    },
+    {
+      "model": "Prior (Rx x blurred tumour, sigma 5 mm)",
+      "role": "sensitivity",
+      "mae_All": 0.6873098633385591,
+      "mae_Near": 1.0087141406510771,
+      "mae_gt4Gy": 1.437806604428462
+    },
+    {
+      "model": "Gaussian process (19 geo)",
+      "mae_All": 0.624134866747186,
+      "mae_Near": 1.0201696429884357,
+      "mae_gt4Gy": 1.2037623130754809
+    },
+    {
+      "model": "Elastic Net, normalized (19 geo)",
+      "mae_All": 0.6262726795403029,
+      "mae_Near": 1.0049684424458105,
+      "mae_gt4Gy": 1.233635926291662
+    },
+    {
+      "model": "PointNet: points + 19 geo",
+      "mae_All": 0.5727693485332207,
+      "mae_Near": 0.8672863280357318,
+      "mae_gt4Gy": 1.117841726197646
+    }
+  ],
+  "prior_comparisons": [
+    {
+      "vs": "Gaussian process (19 geo)",
+      "subgroup": "All",
+      "n": 142,
+      "diff_gy": 0.06990314782705806,
+      "ci_lo": -0.023890135796581547,
+      "ci_hi": 0.16765624946675453
+    },
+    {
+      "vs": "Gaussian process (19 geo)",
+      "subgroup": "Near",
+      "n": 43,
+      "diff_gy": -0.029427261072935994,
+      "ci_lo": -0.2717737534714807,
+      "ci_hi": 0.22824574102605205
+    },
+    {
+      "vs": "Gaussian process (19 geo)",
+      "subgroup": "gt4Gy",
+      "n": 26,
+      "diff_gy": 0.19125732701332598,
+      "ci_lo": -0.14909030214812663,
+      "ci_hi": 0.5602969765581969
+    },
+    {
+      "vs": "Elastic Net, normalized (19 geo)",
+      "subgroup": "All",
+      "n": 142,
+      "diff_gy": 0.06849890962455726,
+      "ci_lo": -0.021268261898596097,
+      "ci_hi": 0.15659586491141256
+    },
+    {
+      "vs": "Elastic Net, normalized (19 geo)",
+      "subgroup": "Near",
+      "n": 43,
+      "diff_gy": -0.015892035277355932,
+      "ci_lo": -0.2355063769357551,
+      "ci_hi": 0.20266265147223772
+    },
+    {
+      "vs": "Elastic Net, normalized (19 geo)",
+      "subgroup": "gt4Gy",
+      "n": 26,
+      "diff_gy": 0.16310874740701317,
+      "ci_lo": -0.15521428108312574,
+      "ci_hi": 0.47872603222994836
+    },
+    {
+      "vs": "PointNet: points + 19 geo",
+      "subgroup": "All",
+      "n": 142,
+      "diff_gy": 0.12174128671860192,
+      "ci_lo": 0.024593257549390825,
+      "ci_hi": 0.2205355435463733
+    },
+    {
+      "vs": "PointNet: points + 19 geo",
+      "subgroup": "Near",
+      "n": 43,
+      "diff_gy": 0.12305036638434971,
+      "ci_lo": -0.13738225277086216,
+      "ci_hi": 0.3981767061393482
+    },
+    {
+      "vs": "PointNet: points + 19 geo",
+      "subgroup": "gt4Gy",
+      "n": 26,
+      "diff_gy": 0.2788634057108558,
+      "ci_lo": -0.11489824898040844,
+      "ci_hi": 0.6888984850145856
+    }
+  ]
+}

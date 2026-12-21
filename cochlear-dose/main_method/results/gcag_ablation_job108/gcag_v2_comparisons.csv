@@ -1,0 +1,46 @@
+model,vs,subgroup,diff_gy,ci_lo,ci_hi,better
+GCAG without geometric bias,GCAG: points + 19 geo (rerun),All,0.02996672076651955,0.00982199929129908,0.05053400425214159,False
+GCAG without geometric bias,GCAG: points + 19 geo (rerun),Near,0.06833195295254159,0.02306321613490587,0.11557184274286728,False
+GCAG without geometric bias,GCAG: points + 19 geo (rerun),gt4Gy,0.09322073168468015,0.026711310068002047,0.16224582826575407,False
+GCAG distance-only edges,GCAG: points + 19 geo (rerun),All,0.015426765857487902,-0.012178630540803283,0.0431799879108726,False
+GCAG distance-only edges,GCAG: points + 19 geo (rerun),Near,0.04867664170105096,-0.0165840030132338,0.11937809293353277,False
+GCAG distance-only edges,GCAG: points + 19 geo (rerun),gt4Gy,0.09666012033522128,-0.008169952702636882,0.2043527762763775,False
+GCAG without 19 geo (points + Rx),GCAG: points + 19 geo (rerun),All,0.1234047994723895,0.04302919501884722,0.2073035532566653,False
+GCAG without 19 geo (points + Rx),GCAG: points + 19 geo (rerun),Near,0.15756254153627297,-0.0779181233083092,0.40256099330651207,False
+GCAG without 19 geo (points + Rx),GCAG: points + 19 geo (rerun),gt4Gy,0.5197129366789072,0.24788356305601522,0.833740508080675,False
+GCAG: points + 19 geo (rerun),Gaussian process (19 geo),All,-0.051843595235718735,-0.0970281003126728,-0.00847110841901661,True
+GCAG: points + 19 geo (rerun),Gaussian process (19 geo),Near,-0.1320014967959489,-0.2420979952190507,-0.032503414494571795,True
+GCAG: points + 19 geo (rerun),Gaussian process (19 geo),gt4Gy,0.006966431641808423,-0.16370280913120372,0.14904993012975107,False
+GCAG: points + 19 geo (rerun),"Elastic Net, normalized (19 geo)",All,-0.05390268641062899,-0.10582490343488925,-0.005778053923821231,True
+GCAG: points + 19 geo (rerun),"Elastic Net, normalized (19 geo)",Near,-0.11635362153430792,-0.24644567391429595,-0.004900376728838821,True
+GCAG: points + 19 geo (rerun),"Elastic Net, normalized (19 geo)",gt4Gy,-0.020606685873056755,-0.22519280315907034,0.1437741452357316,False
+GCAG: points + 19 geo (rerun),PointNet: points + 19 geo,All,-0.00042079826996774966,-0.03621467394098424,0.03947495002561894,False
+GCAG: points + 19 geo (rerun),PointNet: points + 19 geo,Near,0.02037312001892302,-0.08042689877887102,0.14299956946178918,False
+GCAG: points + 19 geo (rerun),PointNet: points + 19 geo,gt4Gy,0.09137508095671361,-0.037749915082867194,0.2628410995379091,False
+GCAG without geometric bias,Gaussian process (19 geo),All,-0.02186555521321605,-0.06799792883301743,0.022408012694879652,False
+GCAG without geometric bias,Gaussian process (19 geo),Near,-0.06435856614164345,-0.17982596371879578,0.045556990114867524,False
+GCAG without geometric bias,Gaussian process (19 geo),gt4Gy,0.10113080825779737,-0.056937056649403316,0.22906877467392678,False
+GCAG without geometric bias,"Elastic Net, normalized (19 geo)",All,-0.023908029215998824,-0.07502338609860733,0.024060499169284492,False
+GCAG without geometric bias,"Elastic Net, normalized (19 geo)",Near,-0.04865336642153324,-0.16162762448634366,0.06003979054452793,False
+GCAG without geometric bias,"Elastic Net, normalized (19 geo)",gt4Gy,0.07043306061200852,-0.10273707989632547,0.21621174252686423,False
+GCAG without geometric bias,PointNet: points + 19 geo,All,0.029137384533424644,-0.010386942106128526,0.07556181492415114,False
+GCAG without geometric bias,PointNet: points + 19 geo,Near,0.0891464580722396,-0.02067649926037291,0.2251650734661624,False
+GCAG without geometric bias,PointNet: points + 19 geo,gt4Gy,0.18526569087782738,0.03545700258933587,0.38076708379846347,False
+GCAG distance-only edges,Gaussian process (19 geo),All,-0.03658720750128712,-0.0892233397417833,0.013829589164370562,False
+GCAG distance-only edges,Gaussian process (19 geo),Near,-0.08327675083352208,-0.21770406119022517,0.04567167393547685,False
+GCAG distance-only edges,Gaussian process (19 geo),gt4Gy,0.10512151392500452,-0.0855791058103844,0.2687774462071163,False
+GCAG distance-only edges,"Elastic Net, normalized (19 geo)",All,-0.03890178154071051,-0.08909842764106408,0.010507663038385549,False
+GCAG distance-only edges,"Elastic Net, normalized (19 geo)",Near,-0.06897079519387991,-0.182487509125932,0.03812843467341932,False
+GCAG distance-only edges,"Elastic Net, normalized (19 geo)",gt4Gy,0.07746473233936199,-0.07142123801443044,0.2063542016123575,False
+GCAG distance-only edges,PointNet: points + 19 geo,All,0.015461776994909653,-0.0290266096507999,0.06556360406669938,False
+GCAG distance-only edges,PointNet: points + 19 geo,Near,0.06981199751976619,-0.048561019074431624,0.20883348096248702,False
+GCAG distance-only edges,PointNet: points + 19 geo,gt4Gy,0.19221427239736694,0.02408968358372276,0.3906175179693561,False
+GCAG without 19 geo (points + Rx),Gaussian process (19 geo),All,0.07112729548522909,-0.02067517017713296,0.1654071988935254,False
+GCAG without 19 geo (points + Rx),Gaussian process (19 geo),Near,0.024461691472864446,-0.21834113201758257,0.27579984631326554,False
+GCAG without 19 geo (points + Rx),Gaussian process (19 geo),gt4Gy,0.5275513384370318,0.2758323554717789,0.8187470777442519,False
+GCAG without 19 geo (points + Rx),"Elastic Net, normalized (19 geo)",All,0.06958373993364972,-0.01806852085375801,0.1560029919144782,False
+GCAG without 19 geo (points + Rx),"Elastic Net, normalized (19 geo)",Near,0.040044957804914724,-0.18717129947104172,0.2568775933385561,False
+GCAG without 19 geo (points + Rx),"Elastic Net, normalized (19 geo)",gt4Gy,0.49693188549318273,0.27500111151340134,0.7154113118728034,False
+GCAG without 19 geo (points + Rx),PointNet: points + 19 geo,All,0.12315617236061002,0.030412542577045915,0.22139512279503787,False
+GCAG without 19 geo (points + Rx),PointNet: points + 19 geo,Near,0.17540342174108642,-0.09521480423939781,0.4637235057267339,False
+GCAG without 19 geo (points + Rx),PointNet: points + 19 geo,gt4Gy,0.6134838640709682,0.2926627673208715,0.9692762155802205,False

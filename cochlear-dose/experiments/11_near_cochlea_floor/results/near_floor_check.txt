@@ -1,0 +1,11 @@
+PointNet: Near 0.867, rest 0.445, all 0.573 Gy
+  if Near error fell to 0.80: overall 0.552
+  if Near error fell to 0.70: overall 0.522
+  if Near error fell to 0.60: overall 0.492
+  if Near error fell to 0.51: overall 0.465
+
+closest geometry twin |dose difference| / sqrt(2): Near 1.01 | middle 0.52 | far 0.35 Gy
+dose steepness at the cochlea (Gy per mm): Near median 1.30 | middle 0.80 | far 0.45
+  a 0.5 mm shift moves the cochlear dose by about 0.65 Gy (Near) vs 0.22 (far)
+  within Near, PointNet error vs steepness rho -0.01 (p 0.93)
+label ambiguity |T2 - T1|: Near 0.18 | middle 0.11 | far 0.07 Gy

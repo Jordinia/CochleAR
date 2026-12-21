@@ -1,0 +1,114 @@
+SLURM_JOB_ID: 101
+repo commit: e45ea5f
+torch: 2.16.0+cu132 | cuda: True
+Inputs built in 164 s | n=142 | mirrored to +x: 80
+PyTorch 2.16.0+cu132 | device=cuda | params=1,404,129 | seeds=[42, 123, 2026, 7, 99] | epochs=100 | folds=[0, 1, 2, 3, 4]
+{"arm": "dense", "seed": 42, "fold": 0, "best_epoch": 61, "inner_val_mae_gy": 0.602, "test_mae_gy": 0.5279, "sec": 38.7}
+{"arm": "dense", "seed": 42, "fold": 1, "best_epoch": 21, "inner_val_mae_gy": 0.5764, "test_mae_gy": 0.5936, "sec": 38.1}
+{"arm": "dense", "seed": 42, "fold": 2, "best_epoch": 34, "inner_val_mae_gy": 0.4774, "test_mae_gy": 0.7628, "sec": 38.3}
+{"arm": "dense", "seed": 42, "fold": 3, "best_epoch": 48, "inner_val_mae_gy": 0.5065, "test_mae_gy": 0.6147, "sec": 38.2}
+{"arm": "dense", "seed": 42, "fold": 4, "best_epoch": 48, "inner_val_mae_gy": 0.4749, "test_mae_gy": 0.5481, "sec": 38.2}
+U-Net, full dose map, seed 42: OOF MAE = 0.6088 Gy
+{"arm": "dense", "seed": 123, "fold": 0, "best_epoch": 77, "inner_val_mae_gy": 0.5807, "test_mae_gy": 0.5536, "sec": 37.2}
+{"arm": "dense", "seed": 123, "fold": 1, "best_epoch": 50, "inner_val_mae_gy": 0.5986, "test_mae_gy": 0.6264, "sec": 39.2}
+{"arm": "dense", "seed": 123, "fold": 2, "best_epoch": 23, "inner_val_mae_gy": 0.5165, "test_mae_gy": 0.8231, "sec": 40.6}
+{"arm": "dense", "seed": 123, "fold": 3, "best_epoch": 24, "inner_val_mae_gy": 0.5335, "test_mae_gy": 0.5532, "sec": 40.5}
+{"arm": "dense", "seed": 123, "fold": 4, "best_epoch": 94, "inner_val_mae_gy": 0.5524, "test_mae_gy": 0.5635, "sec": 41.0}
+U-Net, full dose map, seed 123: OOF MAE = 0.6235 Gy
+{"arm": "dense", "seed": 2026, "fold": 0, "best_epoch": 48, "inner_val_mae_gy": 0.5569, "test_mae_gy": 0.56, "sec": 40.1}
+{"arm": "dense", "seed": 2026, "fold": 1, "best_epoch": 33, "inner_val_mae_gy": 0.5928, "test_mae_gy": 0.6645, "sec": 40.7}
+{"arm": "dense", "seed": 2026, "fold": 2, "best_epoch": 40, "inner_val_mae_gy": 0.5345, "test_mae_gy": 0.6662, "sec": 40.9}
+{"arm": "dense", "seed": 2026, "fold": 3, "best_epoch": 46, "inner_val_mae_gy": 0.5056, "test_mae_gy": 0.5533, "sec": 41.0}
+{"arm": "dense", "seed": 2026, "fold": 4, "best_epoch": 91, "inner_val_mae_gy": 0.4663, "test_mae_gy": 0.5835, "sec": 41.2}
+U-Net, full dose map, seed 2026: OOF MAE = 0.6056 Gy
+{"arm": "dense", "seed": 7, "fold": 0, "best_epoch": 78, "inner_val_mae_gy": 0.6034, "test_mae_gy": 0.5791, "sec": 40.3}
+{"arm": "dense", "seed": 7, "fold": 1, "best_epoch": 88, "inner_val_mae_gy": 0.6433, "test_mae_gy": 0.6068, "sec": 40.8}
+{"arm": "dense", "seed": 7, "fold": 2, "best_epoch": 56, "inner_val_mae_gy": 0.5102, "test_mae_gy": 0.7687, "sec": 41.1}
+{"arm": "dense", "seed": 7, "fold": 3, "best_epoch": 42, "inner_val_mae_gy": 0.521, "test_mae_gy": 0.5643, "sec": 41.0}
+{"arm": "dense", "seed": 7, "fold": 4, "best_epoch": 86, "inner_val_mae_gy": 0.5213, "test_mae_gy": 0.5353, "sec": 40.9}
+U-Net, full dose map, seed 7: OOF MAE = 0.6106 Gy
+{"arm": "dense", "seed": 99, "fold": 0, "best_epoch": 24, "inner_val_mae_gy": 0.5888, "test_mae_gy": 0.5417, "sec": 40.2}
+{"arm": "dense", "seed": 99, "fold": 1, "best_epoch": 34, "inner_val_mae_gy": 0.577, "test_mae_gy": 0.6634, "sec": 40.5}
+{"arm": "dense", "seed": 99, "fold": 2, "best_epoch": 28, "inner_val_mae_gy": 0.5086, "test_mae_gy": 0.7461, "sec": 41.0}
+{"arm": "dense", "seed": 99, "fold": 3, "best_epoch": 28, "inner_val_mae_gy": 0.5015, "test_mae_gy": 0.5157, "sec": 40.9}
+{"arm": "dense", "seed": 99, "fold": 4, "best_epoch": 63, "inner_val_mae_gy": 0.5252, "test_mae_gy": 0.5757, "sec": 41.0}
+U-Net, full dose map, seed 99: OOF MAE = 0.6085 Gy
+{"arm": "scalar", "seed": 42, "fold": 0, "best_epoch": 70, "inner_val_mae_gy": 0.5729, "test_mae_gy": 0.5993, "sec": 39.9}
+{"arm": "scalar", "seed": 42, "fold": 1, "best_epoch": 41, "inner_val_mae_gy": 0.7149, "test_mae_gy": 0.6497, "sec": 40.6}
+{"arm": "scalar", "seed": 42, "fold": 2, "best_epoch": 26, "inner_val_mae_gy": 0.5039, "test_mae_gy": 0.7524, "sec": 40.8}
+{"arm": "scalar", "seed": 42, "fold": 3, "best_epoch": 23, "inner_val_mae_gy": 0.5343, "test_mae_gy": 0.4582, "sec": 40.6}
+{"arm": "scalar", "seed": 42, "fold": 4, "best_epoch": 38, "inner_val_mae_gy": 0.597, "test_mae_gy": 0.5606, "sec": 40.7}
+U-Net, cochlea average only, seed 42: OOF MAE = 0.6043 Gy
+{"arm": "scalar", "seed": 123, "fold": 0, "best_epoch": 75, "inner_val_mae_gy": 0.5664, "test_mae_gy": 0.5686, "sec": 39.9}
+{"arm": "scalar", "seed": 123, "fold": 1, "best_epoch": 50, "inner_val_mae_gy": 0.7351, "test_mae_gy": 0.6588, "sec": 40.5}
+{"arm": "scalar", "seed": 123, "fold": 2, "best_epoch": 30, "inner_val_mae_gy": 0.4974, "test_mae_gy": 0.7465, "sec": 40.8}
+{"arm": "scalar", "seed": 123, "fold": 3, "best_epoch": 56, "inner_val_mae_gy": 0.5536, "test_mae_gy": 0.5178, "sec": 40.9}
+{"arm": "scalar", "seed": 123, "fold": 4, "best_epoch": 48, "inner_val_mae_gy": 0.6012, "test_mae_gy": 0.5777, "sec": 40.9}
+U-Net, cochlea average only, seed 123: OOF MAE = 0.6139 Gy
+{"arm": "scalar", "seed": 2026, "fold": 0, "best_epoch": 39, "inner_val_mae_gy": 0.5735, "test_mae_gy": 0.5787, "sec": 39.8}
+{"arm": "scalar", "seed": 2026, "fold": 1, "best_epoch": 21, "inner_val_mae_gy": 0.7035, "test_mae_gy": 0.6144, "sec": 40.6}
+{"arm": "scalar", "seed": 2026, "fold": 2, "best_epoch": 48, "inner_val_mae_gy": 0.4905, "test_mae_gy": 0.801, "sec": 40.7}
+{"arm": "scalar", "seed": 2026, "fold": 3, "best_epoch": 51, "inner_val_mae_gy": 0.4923, "test_mae_gy": 0.6091, "sec": 40.7}
+{"arm": "scalar", "seed": 2026, "fold": 4, "best_epoch": 53, "inner_val_mae_gy": 0.5963, "test_mae_gy": 0.565, "sec": 40.7}
+U-Net, cochlea average only, seed 2026: OOF MAE = 0.6331 Gy
+{"arm": "scalar", "seed": 7, "fold": 0, "best_epoch": 42, "inner_val_mae_gy": 0.5816, "test_mae_gy": 0.5654, "sec": 40.0}
+{"arm": "scalar", "seed": 7, "fold": 1, "best_epoch": 29, "inner_val_mae_gy": 0.7291, "test_mae_gy": 0.6036, "sec": 40.4}
+{"arm": "scalar", "seed": 7, "fold": 2, "best_epoch": 28, "inner_val_mae_gy": 0.4992, "test_mae_gy": 0.7897, "sec": 40.8}
+{"arm": "scalar", "seed": 7, "fold": 3, "best_epoch": 69, "inner_val_mae_gy": 0.5345, "test_mae_gy": 0.5685, "sec": 40.9}
+{"arm": "scalar", "seed": 7, "fold": 4, "best_epoch": 53, "inner_val_mae_gy": 0.5824, "test_mae_gy": 0.5678, "sec": 40.9}
+U-Net, cochlea average only, seed 7: OOF MAE = 0.6185 Gy
+{"arm": "scalar", "seed": 99, "fold": 0, "best_epoch": 54, "inner_val_mae_gy": 0.5827, "test_mae_gy": 0.5387, "sec": 40.1}
+{"arm": "scalar", "seed": 99, "fold": 1, "best_epoch": 75, "inner_val_mae_gy": 0.677, "test_mae_gy": 0.5641, "sec": 40.4}
+{"arm": "scalar", "seed": 99, "fold": 2, "best_epoch": 26, "inner_val_mae_gy": 0.5137, "test_mae_gy": 0.7221, "sec": 40.5}
+{"arm": "scalar", "seed": 99, "fold": 3, "best_epoch": 46, "inner_val_mae_gy": 0.5608, "test_mae_gy": 0.6241, "sec": 40.7}
+{"arm": "scalar", "seed": 99, "fold": 4, "best_epoch": 89, "inner_val_mae_gy": 0.5825, "test_mae_gy": 0.6068, "sec": 40.6}
+U-Net, cochlea average only, seed 99: OOF MAE = 0.6103 Gy
+
+== Cochlear mean dose, MAE (Gy) | Near: min_dist < 1.834 mm (n=43) | >4 Gy n=26
+  U-Net, full dose map                 All 0.5991 | Near 0.9296 | >4 Gy 1.2773
+  U-Net, cochlea average only          All 0.6022 | Near 0.9770 | >4 Gy 1.5135
+  Prior only (blur)                    All 0.7032 | Near 1.0056 | >4 Gy 1.3956
+  Gaussian process (19 geo)            All 0.6241 | Near 1.0202 | >4 Gy 1.2038
+  Elastic Net, normalized (19 geo)     All 0.6263 | Near 1.0050 | >4 Gy 1.2336
+  PointNet: points + 19 geo            All 0.5728 | Near 0.8673 | >4 Gy 1.1178
+  single seeds, U-Net, full dose map: 0.6088, 0.6235, 0.6056, 0.6106, 0.6085
+  single seeds, U-Net, cochlea average only: 0.6043, 0.6139, 0.6331, 0.6185, 0.6103
+
+== Paired bootstrap (diff < 0 = first model better), 10,000 draws
+  U-Net, full dose map           vs U-Net, cochlea average only        All   : -0.003 Gy [-0.044, +0.035]
+  U-Net, full dose map           vs U-Net, cochlea average only        Near  : -0.047 Gy [-0.165, +0.066]
+  U-Net, full dose map           vs U-Net, cochlea average only        gt4Gy : -0.236 Gy [-0.366, -0.115]
+  U-Net, full dose map           vs Prior only (blur)                  All   : -0.104 Gy [-0.172, -0.036]
+  U-Net, full dose map           vs Prior only (blur)                  Near  : -0.075 Gy [-0.231, +0.076]
+  U-Net, full dose map           vs Prior only (blur)                  gt4Gy : -0.117 Gy [-0.335, +0.097]
+  U-Net, cochlea average only    vs Prior only (blur)                  All   : -0.101 Gy [-0.167, -0.034]
+  U-Net, cochlea average only    vs Prior only (blur)                  Near  : -0.027 Gy [-0.188, +0.141]
+  U-Net, cochlea average only    vs Prior only (blur)                  gt4Gy : +0.118 Gy [-0.105, +0.330]
+  U-Net, full dose map           vs Gaussian process (19 geo)          All   : -0.025 Gy [-0.094, +0.045]
+  U-Net, full dose map           vs Gaussian process (19 geo)          Near  : -0.090 Gy [-0.280, +0.099]
+  U-Net, full dose map           vs Gaussian process (19 geo)          gt4Gy : +0.076 Gy [-0.171, +0.333]
+  U-Net, full dose map           vs Elastic Net, normalized (19 geo)   All   : -0.027 Gy [-0.096, +0.040]
+  U-Net, full dose map           vs Elastic Net, normalized (19 geo)   Near  : -0.074 Gy [-0.258, +0.105]
+  U-Net, full dose map           vs Elastic Net, normalized (19 geo)   gt4Gy : +0.046 Gy [-0.204, +0.302]
+  U-Net, full dose map           vs PointNet: points + 19 geo          All   : +0.026 Gy [-0.043, +0.095]
+  U-Net, full dose map           vs PointNet: points + 19 geo          Near  : +0.061 Gy [-0.128, +0.253]
+  U-Net, full dose map           vs PointNet: points + 19 geo          gt4Gy : +0.158 Gy [-0.106, +0.434]
+  U-Net, cochlea average only    vs Gaussian process (19 geo)          All   : -0.021 Gy [-0.095, +0.054]
+  U-Net, cochlea average only    vs Gaussian process (19 geo)          Near  : -0.043 Gy [-0.249, +0.166]
+  U-Net, cochlea average only    vs Gaussian process (19 geo)          gt4Gy : +0.311 Gy [+0.100, +0.549]
+  U-Net, cochlea average only    vs Elastic Net, normalized (19 geo)   All   : -0.024 Gy [-0.094, +0.044]
+  U-Net, cochlea average only    vs Elastic Net, normalized (19 geo)   Near  : -0.028 Gy [-0.216, +0.156]
+  U-Net, cochlea average only    vs Elastic Net, normalized (19 geo)   gt4Gy : +0.280 Gy [+0.099, +0.481]
+  U-Net, cochlea average only    vs PointNet: points + 19 geo          All   : +0.029 Gy [-0.040, +0.104]
+  U-Net, cochlea average only    vs PointNet: points + 19 geo          Near  : +0.111 Gy [-0.089, +0.327]
+  U-Net, cochlea average only    vs PointNet: points + 19 geo          gt4Gy : +0.395 Gy [+0.148, +0.680]
+  single seeds of U-Net, full dose map with lower All MAE than the Gaussian process: 5/5
+  single seeds of U-Net, cochlea average only with lower All MAE than the Gaussian process: 4/5
+
+== Dose error within 10 mm of the cochlea (Gy, mean over voxels, then over patients)
+  U-Net, full dose map           mean 0.813 | median 0.775
+  U-Net, cochlea average only    mean 1.393 | median 1.329
+  dense - scalar: -0.580 Gy [-0.629, -0.531]
+
+== DECISION: DOES NOT MEET THE RULE | dense beats Gaussian process (All/Near): False | dense beats scalar (All/Near): False
+Done in 36.3 min

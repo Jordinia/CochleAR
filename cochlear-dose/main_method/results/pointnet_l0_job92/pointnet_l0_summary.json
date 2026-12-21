@@ -1,0 +1,100 @@
+{
+  "decision": "CONTINUE_TO_GRAPH_L0",
+  "decision_rule": "CONTINUE_TO_GRAPH_L0 if A or B beats G2b with diff < 0 and 95% CI upper bound < 0 on All or Near; else DROP_GRAPH_APPROACH",
+  "qualifying_hits": [
+    {
+      "variant": "B_Points_Rx_FGEOM",
+      "baseline": "G2b",
+      "subgroup": "All",
+      "diff_new_minus_base": -0.05350333100708216,
+      "ci_lo": -0.10657340442196311,
+      "ci_hi": -0.00625105843657885
+    },
+    {
+      "variant": "B_Points_Rx_FGEOM",
+      "baseline": "G2b",
+      "subgroup": "Near",
+      "diff_new_minus_base": -0.13768211441007897,
+      "ci_lo": -0.2756489613732164,
+      "ci_hi": -0.02661964182666692
+    }
+  ],
+  "param_counts": {
+    "A_Points_Rx": 17665,
+    "B_Points_Rx_FGEOM": 18817
+  },
+  "baseline_mae_gy": {
+    "G2b": 0.6262726795403027,
+    "G3": 0.624134866747186
+  },
+  "seed_summary": {
+    "A_Points_Rx": {
+      "mean_patient_seed_std_gy": 0.2889973614057709,
+      "median_patient_seed_std_gy": 0.2764812007394144,
+      "single_seed_oof_maes_gy": [
+        0.7968645972055448,
+        0.7225254404712731,
+        0.7273174021655405,
+        0.7128546750041801,
+        0.7793527246570923
+      ],
+      "single_seed_oof_mae_mean_gy": 0.7477829679007262,
+      "single_seed_oof_mae_std_gy": 0.033711789018826765
+    },
+    "B_Points_Rx_FGEOM": {
+      "mean_patient_seed_std_gy": 0.21149271016772772,
+      "median_patient_seed_std_gy": 0.18598227443863147,
+      "single_seed_oof_maes_gy": [
+        0.611562825214695,
+        0.61462620341442,
+        0.6093201902760587,
+        0.5789455136572811,
+        0.5986944224003335
+      ],
+      "single_seed_oof_mae_mean_gy": 0.6026298309925576,
+      "single_seed_oof_mae_std_gy": 0.012999281309556457
+    }
+  },
+  "shuffled_control": {
+    "variant": "B_Points_Rx_FGEOM",
+    "shuffle_seed": 999,
+    "shuffled_oof_mae_gy": 0.9322523710103663,
+    "always_mean_mae_gy": 0.8048376771429115,
+    "ratio": 1.158311045178406,
+    "limit": 0.88,
+    "passed": true
+  },
+  "near_cutoff_mm": 1.834274512792796,
+  "n_boot": 10000,
+  "boot_seed": 42,
+  "hyperparams": {
+    "max_epochs": 300,
+    "patience": 30,
+    "batch_size": 16,
+    "lr": 0.001,
+    "weight_decay": 0.001,
+    "dropout": 0.3,
+    "rot_deg": 10.0,
+    "jitter_mm": 0.2,
+    "seeds": 5,
+    "inner_val_frac": 0.2
+  },
+  "slurm_job_id": "92",
+  "repo_commit": "e45ea5f",
+  "torch_version": "2.16.0+cu132",
+  "device": "cuda",
+  "cloud_meta": {
+    "source": "/home/<user>/aiim-final-project/server_checks/pointnet_l0/point_clouds_142.npz",
+    "n_mirrored": 62,
+    "n_fallback_closest256": 4,
+    "n_patch10_min": 108,
+    "n_patch10_median": 939.5,
+    "backends": [
+      "flux_faces"
+    ],
+    "seq_used_counts": {
+      "T2": 141,
+      "T1": 1
+    }
+  }
+}

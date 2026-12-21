@@ -1,0 +1,7 @@
+PyTorch 2.16.0+cu132 | device cuda | folds 2 | n 142
+{"fold": 2, "seed": 242, "best_epoch": 42, "n_params": 42433, "test_mae_gy": 0.6365, "inner_val_mae_gy": 0.3773, "sec": 9.8}
+{"fold": 2, "seed": 243, "best_epoch": 78, "n_params": 42433, "test_mae_gy": 0.6108, "inner_val_mae_gy": 0.4357, "sec": 12.0}
+{"fold": 2, "seed": 244, "best_epoch": 21, "n_params": 42433, "test_mae_gy": 0.7205, "inner_val_mae_gy": 0.5498, "sec": 5.8}
+{"fold": 2, "seed": 245, "best_epoch": 26, "n_params": 42433, "test_mae_gy": 0.812, "inner_val_mae_gy": 0.595, "sec": 6.0}
+{"fold": 2, "seed": 246, "best_epoch": 101, "n_params": 42433, "test_mae_gy": 0.6598, "inner_val_mae_gy": 0.524, "sec": 9.6}
+Parts saved.

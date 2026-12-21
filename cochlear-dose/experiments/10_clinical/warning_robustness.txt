@@ -1,0 +1,37 @@
+n=142  >4 Gy=26  warning = 80% upper bound > 4 Gy (flags fixed)
+outline difference d = T2-cube - T1-cube cochlear mean; set to 0 for []
+mean |d| by group: Near 0.16 | middle 0.13 | far 0.06 Gy
+
+== Part 1a: T2-outline label. >4 Gy: 26 (T1) vs 22 (T2); status flips for 4: VS-SEG-015 (4.21->3.96), VS-SEG-021 (4.09->3.90), VS-SEG-046 (4.08->3.74), VS-SEG-131 (4.06->3.67)
+model                               caught T1  sens  spec |  caught T2  sens  spec
+Gaussian process (19 geo)             22/26    0.85  0.83 |    19/22    0.86  0.81
+Elastic Net, normalized (19 geo)      19/26    0.73  0.84 |    17/22    0.77  0.82
+PointNet: points + 19 geo             18/26    0.69  0.84 |    16/22    0.73  0.82
+GCAG: points + 19 geo                 20/26    0.77  0.83 |    18/22    0.82  0.82
+U-Net, full dose map                  22/26    0.85  0.76 |    21/22    0.95  0.76
+
+== Part 1b: label noise drawn from each distance group's outline differences (2000 draws)
+patients > 4 Gy per draw: median 26 [23, 28]
+model                                        caught          sensitivity          specificity
+Gaussian process (19 geo)             22 [20, 24]      0.85 [0.81, 0.88]    0.83 [0.81, 0.84]
+Elastic Net, normalized (19 geo)      19 [17, 20]      0.72 [0.68, 0.77]    0.83 [0.82, 0.84]
+PointNet: points + 19 geo             18 [16, 19]      0.68 [0.63, 0.73]    0.83 [0.82, 0.84]
+GCAG: points + 19 geo                 20 [18, 21]      0.76 [0.71, 0.81]    0.83 [0.81, 0.83]
+U-Net, full dose map                  22 [21, 23]      0.85 [0.79, 0.92]    0.76 [0.75, 0.77]
+
+borderline (|y - 4| < group 95th pct |d|: Near 0.39, middle 0.36, far 0.13 Gy): 9 patients, 5 of them > 4 Gy
+missed > 4 Gy patients per model (* = borderline):
+  Gaussian process (19 geo)          VS-SEG-046 4.08*, VS-SEG-155 4.63, VS-SEG-198 4.85, VS-SEG-200 5.27
+  Elastic Net, normalized (19 geo)   VS-SEG-015 4.21*, VS-SEG-020 4.88, VS-SEG-046 4.08*, VS-SEG-155 4.63, VS-SEG-198 4.85, VS-SEG-200 5.27, VS-SEG-221 4.35*
+  PointNet: points + 19 geo          VS-SEG-015 4.21*, VS-SEG-017 4.37, VS-SEG-020 4.88, VS-SEG-046 4.08*, VS-SEG-155 4.63, VS-SEG-198 4.85, VS-SEG-200 5.27, VS-SEG-221 4.35*
+  GCAG: points + 19 geo              VS-SEG-015 4.21*, VS-SEG-020 4.88, VS-SEG-046 4.08*, VS-SEG-155 4.63, VS-SEG-200 5.27, VS-SEG-221 4.35*
+  U-Net, full dose map               VS-SEG-015 4.21*, VS-SEG-021 4.09*, VS-SEG-046 4.08*, VS-SEG-221 4.35*
+
+== Part 2: does the signal track |error|? Spearman rho, 95% bootstrap CI; rule: CI > 0 overall and rho > 0 in Near
+signal                              all            95% CI   Near  middle    far  verdict
+PointNet seed spread              +0.34 [+0.17, +0.48]  +0.02   +0.26  +0.43  counts
+PointNet conformal sigma (ref)    +0.31 [+0.15, +0.45]  -0.09   +0.25  -0.25  does not count
+GCAG seed spread                  +0.28 [+0.12, +0.42]  +0.10   +0.16  +0.10  counts
+GCAG attention entropy            -0.21 [-0.37, -0.03]  -0.26   +0.02  -0.07  does not count
+GCAG conformal sigma (ref)        +0.32 [+0.16, +0.47]  +0.05   +0.34  -0.13  counts
+(reference: seed spread median PointNet 0.186 Gy, GCAG 0.248 Gy; attention entropy median 5.51 of max 5.55)

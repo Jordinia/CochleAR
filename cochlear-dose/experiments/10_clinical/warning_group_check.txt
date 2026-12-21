@@ -1,0 +1,15 @@
+4 Gy warning: current vs per-group 80% line (v2, n = 142, above 4 Gy = 26). Rule fixed before running (see docstring). Perfect net benefit = 0.183
+
+  model                              line       net benefit  caught  warned  sens  spec  cleared (missed)
+  Gaussian process (19 geo)          current          0.119   22/26      42  0.85  0.83       100 (4)
+  Gaussian process (19 geo)          per-group        0.106   22/26      49  0.85  0.77        93 (4)
+  Elastic Net, normalized (19 geo)   current          0.099   19/26      38  0.73  0.84       104 (7)
+  Elastic Net, normalized (19 geo)   per-group        0.108   22/26      48  0.85  0.78        94 (4)
+  PointNet: points + 19 geo          current          0.092   18/26      37  0.69  0.84       105 (8)
+  PointNet: points + 19 geo          per-group        0.090   19/26      43  0.73  0.79        99 (7)
+  GCAG: points + 19 geo              current          0.105   20/26      40  0.77  0.83       102 (6)
+  GCAG: points + 19 geo              per-group        0.096   20/26      45  0.77  0.78        97 (6)
+  U-Net, full dose map               current          0.104   22/26      50  0.85  0.76        92 (4)
+  U-Net, full dose map               per-group        0.101   22/26      52  0.85  0.74        90 (4)
+
+== Verdict: GCAG per-group >= current: no (0.096 vs 0.105); models not worse: 1/5 -> KEEP the current line for the warning

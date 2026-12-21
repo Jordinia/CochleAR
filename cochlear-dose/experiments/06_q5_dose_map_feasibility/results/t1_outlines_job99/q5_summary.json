@@ -1,0 +1,45 @@
+{
+  "n_ok": 142,
+  "n_error": 0,
+  "errors": {},
+  "spacing_counts": {
+    "1.0x1.0x1.0": 142
+  },
+  "fov_contained_all": true,
+  "cube_covered_min": 1.0,
+  "edge_max_over_rx_max": 0.35008707642555237,
+  "cube_vs_label_mae_gy": 0.04715956768519443,
+  "native_vs_label_mae_gy": 0.07374895038739059,
+  "near_cut_mm": 1.834274512792796,
+  "prior_results": [
+    {
+      "model": "Prior (Rx x blurred tumour, sigma 2 mm)",
+      "role": "sensitivity",
+      "mae_All": 0.7080290294241324,
+      "mae_Near": 1.003485710875479,
+      "mae_gt4Gy": 1.3755114347886546
+    },
+    {
+      "model": "Prior (Rx x blurred tumour, sigma 3 mm)",
+      "role": "sensitivity",
+      "mae_All": 0.7047524269795111,
+      "mae_Near": 0.997075743585474,
+      "mae_gt4Gy": 1.3750515632632305
+    },
+    {
+      "model": "Prior (Rx x blurred tumour, sigma 4 mm)",
+      "role": "main",
+      "mae_All": 0.7031777100892463,
+      "mae_Near": 1.005641112618266,
+      "mae_gt4Gy": 1.3956164603477732
+    },
+    {
+      "model": "Prior (Rx x blurred tumour, sigma 5 mm)",
+      "role": "sensitivity",
+      "mae_All": 0.6957087960974291,
+      "mae_Near": 1.022328695579811,
+      "mae_gt4Gy": 1.4258562198136742
+    }
+  ],
+  "prior_comparisons": []
+}

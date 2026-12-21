@@ -1,0 +1,10 @@
+PyTorch 2.16.0+cu132 | device=cuda | arms=['gcag_no_edge_bias'] | seeds=5 | n=142 | T1 usable 134, T2 usable 141, point doses 141
+
+== GCAG without geometric bias ({'no_edge_bias': True})
+{"arm": "gcag_no_edge_bias", "fold": 2, "seed": 0, "best_epoch": 43, "inner_val_mae_gy": 0.3935, "test_mae_gy": 0.7767, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 6.1}
+{"arm": "gcag_no_edge_bias", "fold": 2, "seed": 1, "best_epoch": 69, "inner_val_mae_gy": 0.2985, "test_mae_gy": 0.7772, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 5.0}
+{"arm": "gcag_no_edge_bias", "fold": 2, "seed": 2, "best_epoch": 63, "inner_val_mae_gy": 0.4384, "test_mae_gy": 0.7944, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 4.9}
+{"arm": "gcag_no_edge_bias", "fold": 2, "seed": 3, "best_epoch": 124, "inner_val_mae_gy": 0.4521, "test_mae_gy": 0.7999, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 8.0}
+{"arm": "gcag_no_edge_bias", "fold": 2, "seed": 4, "best_epoch": 7, "inner_val_mae_gy": 0.6356, "test_mae_gy": 0.9421, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 1.9}
+GCAG without geometric bias (folds [2]): MAE on these folds = 0.72549 Gy
+Parts saved; run --merge-only when all arms are done.

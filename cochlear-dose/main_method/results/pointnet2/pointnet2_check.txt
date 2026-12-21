@@ -1,0 +1,23 @@
+PointNet++ vs PointNet (v2, n = 142; Near n = 43, above 4 Gy n = 26). Rule fixed 2026-12-21 before the run (see docstring).
+Parameters: PointNet++ 42433; mean best epoch 37; PointNet reference MAE 0.57277 (job 93 = 0.57277)
+
+== MAE (Gy)
+  model                                      All        Near  Above 4 Gy
+  PointNet++: points + 19 geo             0.5959      0.9310      1.2519
+  PointNet: points + 19 geo               0.5728      0.8673      1.1178
+  GCAG: points + 19 geo                   0.5723      0.8877      1.2113
+  Gaussian process (19 geo)               0.6241      1.0202      1.2038
+  PointNet++ single seeds: 0.616, 0.631, 0.599, 0.670, 0.634
+
+== PointNet++ minus each model (negative = PointNet++ better), 95% CI, paired bootstrap 10000
+  vs PointNet: points + 19 geo      All         +0.0230 [-0.0062, +0.0537]
+  vs PointNet: points + 19 geo      Near        +0.0633 [-0.0022, +0.1329]
+  vs PointNet: points + 19 geo      Above 4 Gy  +0.1341 [+0.0410, +0.2342]
+  vs GCAG: points + 19 geo          All         +0.0237 [-0.0082, +0.0552]
+  vs GCAG: points + 19 geo          Near        +0.0431 [-0.0403, +0.1194]
+  vs GCAG: points + 19 geo          Above 4 Gy  +0.0404 [-0.0771, +0.1482]
+  vs Gaussian process (19 geo)      All         -0.0282 [-0.0704, +0.0111]
+  vs Gaussian process (19 geo)      Near        -0.0902 [-0.2026, +0.0119]
+  vs Gaussian process (19 geo)      Above 4 Gy  +0.0472 [-0.1262, +0.1909]
+
+== Verdict (vs PointNet): No detectable difference

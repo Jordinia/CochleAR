@@ -1,0 +1,47 @@
+SLURM_JOB_ID: 92
+repo commit: e45ea5f
+torch: 2.16.0+cu132 | cuda: True
+== Index: 1928 folders, 242 patients; cohort 142
+/home/<user>/aiim-final-project/env-pointnet/lib/python3.11/site-packages/sklearn/gaussian_process/kernels.py:455: ConvergenceWarning: The optimal value found for dimension 0 of parameter k1__k1__constant_value is close to the specified upper bound 20.0. Increasing the bound and calling fit again may find a better value.
+  warnings.warn(
+Extracted 142 patients | errors=0
+Mirrored to +x: 62/142 | patch10 < 256 (closest-256 fallback): 4/142 | backends: {'flux_faces': 142} | frames: {'T2': 141, 'T1': 1}
+Saved cached point clouds: /home/<user>/aiim-final-project/server_checks/pointnet_l0/point_clouds_142.npz
+PyTorch 2.16.0+cu132 | device=cuda | seeds=5 | max_epochs=300 | patience=30
+Cohort n=142 | Near: min_dist < 1.834 mm (n=43) | >4 Gy: n=26
+Baseline check G2b: MAE = 0.62627 Gy vs repo v2 0.62627 Gy -> OK
+Baseline check G3: MAE = 0.62413 Gy vs repo v2 0.62413 Gy -> OK
+Global dims: Variant A = 1 (rx_gy), Variant B = 19 (F_GEOM incl. rx_gy once)
+
+== Shuffled-target leakage control (Variant B, 1 seed/fold) ==
+Shuffled OOF MAE = 0.9323 Gy vs always-predict-mean MAE = 0.8048 Gy (ratio = 1.158)
+
+== Training A_Points_Rx (5 seeds x 5 folds) ==
+A_Points_Rx: params=17665 | ensemble MAE=0.70646 Gy | single-seed MAE=0.74778 +/- 0.03371 Gy | mean patient seed std=0.2890 Gy
+
+== Training B_Points_Rx_FGEOM (5 seeds x 5 folds) ==
+B_Points_Rx_FGEOM: params=18817 | ensemble MAE=0.57277 Gy | single-seed MAE=0.60263 +/- 0.01300 Gy | mean patient seed std=0.2115 Gy
+
+== Results vs G2b and G3 (diff < 0 = better, 10,000-draw paired bootstrap) ==
+          variant baseline subgroup   n  mae_base  mae_new  diff_new_minus_base   ci_lo   ci_hi  ci_excl_zero_better  wilcoxon_p  gt4_caught_base  gt4_caught_new  gt4_caught_G2b
+      A_Points_Rx      G2b      All 142    0.6263   0.7065               0.0802 -0.0096  0.1685                False      0.0253              NaN             NaN             NaN
+      A_Points_Rx      G2b     Near  43    1.0050   1.0172               0.0123 -0.2285  0.2517                False      0.9381              NaN             NaN             NaN
+      A_Points_Rx      G2b    gt4Gy  26    1.2336   1.6977               0.4640  0.1713  0.7463                False      0.0051             12.0             2.0            12.0
+      A_Points_Rx       G3      All 142    0.6241   0.7065               0.0823 -0.0043  0.1665                False      0.0124              NaN             NaN             NaN
+      A_Points_Rx       G3     Near  43    1.0202   1.0172              -0.0029 -0.2240  0.2171                False      0.9381              NaN             NaN             NaN
+      A_Points_Rx       G3    gt4Gy  26    1.2038   1.6977               0.4939  0.2774  0.7215                False      0.0003              9.0             2.0            12.0
+B_Points_Rx_FGEOM      G2b      All 142    0.6263   0.5728              -0.0535 -0.1066 -0.0063                 True      0.1429              NaN             NaN             NaN
+B_Points_Rx_FGEOM      G2b     Near  43    1.0050   0.8673              -0.1377 -0.2756 -0.0266                 True      0.0410              NaN             NaN             NaN
+B_Points_Rx_FGEOM      G2b    gt4Gy  26    1.2336   1.1178              -0.1158 -0.3460  0.0698                False      0.8613             12.0            11.0            12.0
+B_Points_Rx_FGEOM       G3      All 142    0.6241   0.5728              -0.0514 -0.1051 -0.0048                 True      0.1110              NaN             NaN             NaN
+B_Points_Rx_FGEOM       G3     Near  43    1.0202   0.8673              -0.1529 -0.3005 -0.0262                 True      0.0599              NaN             NaN             NaN
+B_Points_Rx_FGEOM       G3    gt4Gy  26    1.2038   1.1178              -0.0859 -0.3342  0.1099                False      0.7265              9.0            11.0            12.0
+
+== Per-fold MAE & overfitting check (train vs inner-val Gy) ==
+            model  overall_mae  single_seed_mae_mean  single_seed_mae_std  fold_0_mae  fold_0_train_mae  fold_0_inner_val_mae  fold_0_best_epoch  fold_1_mae  fold_1_train_mae  fold_1_inner_val_mae  fold_1_best_epoch  fold_2_mae  fold_2_train_mae  fold_2_inner_val_mae  fold_2_best_epoch  fold_3_mae  fold_3_train_mae  fold_3_inner_val_mae  fold_3_best_epoch  fold_4_mae  fold_4_train_mae  fold_4_inner_val_mae  fold_4_best_epoch
+       G2b (base)       0.6263                   NaN                  NaN      0.5873               NaN                   NaN                NaN      0.6106               NaN                   NaN                NaN      0.6861               NaN                   NaN                NaN      0.7247               NaN                   NaN                NaN      0.5246               NaN                   NaN                NaN
+        G3 (base)       0.6241                   NaN                  NaN      0.6144               NaN                   NaN                NaN      0.5864               NaN                   NaN                NaN      0.6726               NaN                   NaN                NaN      0.5881               NaN                   NaN                NaN      0.6608               NaN                   NaN                NaN
+      A_Points_Rx       0.7065                0.7478               0.0337      0.7174            0.5691                0.6418               47.8      0.6670            0.4731                0.5782               70.2      0.8072            0.4086                0.6122               73.0      0.5915            0.6100                0.7175               36.4      0.7502            0.3604                0.5564               80.4
+B_Points_Rx_FGEOM       0.5728                0.6026               0.0130      0.5288            0.3809                0.5366               72.8      0.6026            0.3737                0.4945               73.2      0.7246            0.3231                0.4483               75.0      0.5544            0.4137                0.5016               46.8      0.4540            0.4175                0.5966               38.4
+
+== DECISION: CONTINUE_TO_GRAPH_L0 (qualifying G2b All/Near hits: 2) ==

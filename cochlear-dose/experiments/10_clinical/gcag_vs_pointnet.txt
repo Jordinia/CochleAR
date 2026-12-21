@@ -1,0 +1,29 @@
+n=142  >4 Gy=26  reference: PointNet: points + 19 geo
+
+== MAE (Gy): PointNet: points + 19 geo 0.573 | GCAG plain (points + 19 geo) 0.572 | GCAG points only 0.696 | GCAG improved 0.604 | GCAG improved + MRI 0.587 | GCAG + tumour summary only 0.590 | GCAG + cochlea-point doses only 0.577 | GCAG without geometric bias 0.602 | GCAG distance-only edges 0.587 | GCAG without 19 geo 0.696
+
+== Before planning: 4 Gy warning (80% upper bound > 4 Gy)
+model                               caught flagged     NB  AUC P | vs PointNet: net benefit (primary), caught, flagged, AUC P
+PointNet: points + 19 geo            18/26      37  0.092  0.895
+GCAG plain (points + 19 geo)         20/26      40  0.105  0.913 | +0.012 [-0.007, +0.037] | +2 [+0, +5] | +3 [-3, +9] | +0.018 [-0.001, +0.038]
+GCAG points only                     20/26      46  0.094  0.843 | +0.001 [-0.041, +0.046] | +2 [-3, +8] | +9 [-2, +21] | -0.052 [-0.132, +0.018]
+GCAG improved                        18/26      41  0.085  0.889 | -0.007 [-0.018, +0.002] | +0 [+0, +0] | +4 [-1, +10] | -0.006 [-0.033, +0.019]
+GCAG improved + MRI                  20/26      40  0.105  0.885 | +0.012 [-0.007, +0.037] | +2 [+0, +5] | +3 [-3, +9] | -0.009 [-0.035, +0.014]
+GCAG + tumour summary only           20/26      39  0.106  0.896 | +0.014 [-0.004, +0.039] | +2 [+0, +5] | +2 [-3, +7] | +0.001 [-0.023, +0.024]
+GCAG + cochlea-point doses only      19/26      39  0.098  0.896 | +0.005 [-0.009, +0.025] | +1 [+0, +3] | +2 [-3, +8] | +0.002 [-0.029, +0.029]
+GCAG without geometric bias          21/26      44  0.106  0.891 | +0.014 [-0.009, +0.042] | +3 [+0, +7] | +7 [+1, +14] | -0.004 [-0.034, +0.023]
+GCAG distance-only edges             20/26      44  0.097  0.894 | +0.005 [-0.014, +0.030] | +2 [+0, +5] | +7 [+2, +13] | -0.001 [-0.023, +0.018]
+GCAG without 19 geo                  20/26      46  0.094  0.843 | +0.001 [-0.041, +0.046] | +2 [-3, +8] | +9 [-2, +21] | -0.052 [-0.132, +0.018]
+
+== After planning: planted worse plans, 1.0 mm shift (92 still <= 4 Gy); every model cut at 27 false alarms
+model                                 AUC caught  under 4 | vs PointNet: AUC (primary), caught, caught under 4
+PointNet: points + 19 geo           0.783     88    44/92
+GCAG plain (points + 19 geo)        0.788     84    40/92 | +0.005 [-0.007, +0.016] | -4 [-10, +1] | -4 [-9, +0]
+GCAG points only                    0.760     73    33/92 | -0.023 [-0.052, +0.006] | -15 [-27, -3] | -11 [-21, -2]
+GCAG improved                       0.780     83    42/92 | -0.003 [-0.016, +0.011] | -5 [-13, +3] | -2 [-9, +5]
+GCAG improved + MRI                 0.781     86    44/92 | -0.002 [-0.014, +0.011] | -2 [-8, +3] | +0 [-4, +4]
+GCAG + tumour summary only          0.784     87    41/92 | +0.001 [-0.011, +0.013] | -1 [-6, +4] | -3 [-7, +0]
+GCAG + cochlea-point doses only     0.786     89    44/92 | +0.003 [-0.010, +0.017] | +1 [-6, +8] | +0 [-6, +5]
+GCAG without geometric bias         0.783     90    46/92 | -0.000 [-0.013, +0.012] | +2 [-4, +8] | +2 [-3, +8]
+GCAG distance-only edges            0.786     86    43/92 | +0.003 [-0.012, +0.016] | -2 [-8, +4] | -1 [-5, +3]
+GCAG without 19 geo                 0.760     73    33/92 | -0.023 [-0.052, +0.006] | -15 [-27, -3] | -11 [-21, -2]
