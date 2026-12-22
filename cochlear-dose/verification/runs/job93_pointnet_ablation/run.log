@@ -1,0 +1,112 @@
+/home/r15h45013/aiim-final-project/GammaKnife_Cochlear_Dose/cochlear-dose/env-pointnet/lib/python3.11/site-packages/sklearn/gaussian_process/kernels.py:455: ConvergenceWarning: The optimal value found for dimension 0 of parameter k1__k1__constant_value is close to the specified upper bound 20.0. Increasing the bound and calling fit again may find a better value.
+  warnings.warn(
+SLURM_JOB_ID: 124 | PyTorch 2.16.0+cu132 | device=cuda
+Loaded cached point clouds: /home/r15h45013/aiim-final-project/GammaKnife_Cochlear_Dose/cochlear-dose/verification/runs/job92_pointnet/point_clouds_142.npz | shape=(142, 320, 8)
+Cohort n=142 | Near: min_dist < 1.834 mm (n=43) | >4 Gy: n=26
+Baseline check G2b: MAE = 0.62627 Gy vs repo v2 0.62627 Gy -> OK
+Baseline check G3: MAE = 0.62413 Gy vs repo v2 0.62413 Gy -> OK
+Loaded job-92 B OOF: ensemble MAE = 0.57277 Gy
+
+== Arm 1: B_rerun (5 seeds x 5 folds) ==
+B_rerun: params=18817 | ensemble MAE = 0.57277 Gy (job 92 ref: 0.57277 Gy)
+
+== Arm 2: C0_HeadOnly (5 seeds x 5 folds) ==
+C0_HeadOnly: params=1345 | ensemble MAE = 0.67046 Gy
+
+== Arm Summary (Ensemble & Single-Seed MAE + >4 Gy Flagging) ==
+        arm  n_params  ens_mae_All  ens_mae_Near  ens_mae_gt4Gy  seed_mae_All_mean  seed_mae_All_std  mean_patient_seed_std_gy  ens_gt4_sens  ens_gt4_spec  ens_gt4_auc  ens_gt4_tp  ens_gt4_fp
+        G2b        20       0.6263        1.0050         1.2336                NaN               NaN                       NaN        0.4615        0.9397       0.8747          12           7
+         G3        -1       0.6241        1.0202         1.2038                NaN               NaN                       NaN        0.3462        0.9310       0.8651           9           8
+    B_job92     18817       0.5728        0.8673         1.1178             0.6026            0.0130                    0.2115        0.4231        0.9569       0.8859          11           5
+    B_rerun     18817       0.5728        0.8673         1.1178             0.6026            0.0130                    0.2115        0.4231        0.9569       0.8859          11           5
+C0_HeadOnly      1345       0.6705        1.0296         1.2346             0.7117            0.0365                    0.2911        0.3462        0.9138       0.8263           9          10
+
+== Ensemble Paired Bootstrap Comparisons (diff < 0 = new better, 10,000 draws) ==
+            comparison subgroup   n  mae_ref  mae_new  diff_new_minus_ref   ci_lo   ci_hi  ci_excl_zero_better  wilcoxon_p
+         B_rerun vs G3      All 142   0.6241   0.5728             -0.0514 -0.1058 -0.0035                 True      0.1110
+         B_rerun vs G3     Near  43   1.0202   0.8673             -0.1529 -0.3024 -0.0293                 True      0.0599
+         B_rerun vs G3    gt4Gy  26   1.2038   1.1178             -0.0859 -0.3278  0.1074                False      0.7265
+        B_rerun vs G2b      All 142   0.6263   0.5728             -0.0535 -0.1059 -0.0068                 True      0.1429
+        B_rerun vs G2b     Near  43   1.0050   0.8673             -0.1377 -0.2756 -0.0253                 True      0.0410
+        B_rerun vs G2b    gt4Gy  26   1.2336   1.1178             -0.1158 -0.3348  0.0668                False      0.8613
+     C0_HeadOnly vs G3      All 142   0.6241   0.6705              0.0463 -0.0159  0.1055                False      0.0465
+     C0_HeadOnly vs G3     Near  43   1.0202   1.0296              0.0094 -0.1618  0.1656                False      0.5945
+     C0_HeadOnly vs G3    gt4Gy  26   1.2038   1.2346              0.0308 -0.2457  0.2752                False      0.1105
+    C0_HeadOnly vs G2b      All 142   0.6263   0.6705              0.0442 -0.0160  0.1042                False      0.0667
+    C0_HeadOnly vs G2b     Near  43   1.0050   1.0296              0.0246 -0.1175  0.1554                False      0.4838
+    C0_HeadOnly vs G2b    gt4Gy  26   1.2336   1.2346              0.0009 -0.2073  0.1850                False      0.3533
+B_rerun vs C0_HeadOnly      All 142   0.6705   0.5728             -0.0977 -0.1548 -0.0420                 True      0.0034
+B_rerun vs C0_HeadOnly     Near  43   1.0296   0.8673             -0.1623 -0.2901 -0.0434                 True      0.0423
+B_rerun vs C0_HeadOnly    gt4Gy  26   1.2346   1.1178             -0.1167 -0.3049  0.0637                False      0.2270
+         B_job92 vs G3      All 142   0.6241   0.5728             -0.0514 -0.1044 -0.0038                 True      0.1110
+         B_job92 vs G3     Near  43   1.0202   0.8673             -0.1529 -0.3056 -0.0254                 True      0.0599
+         B_job92 vs G3    gt4Gy  26   1.2038   1.1178             -0.0859 -0.3277  0.1086                False      0.7265
+        B_job92 vs G2b      All 142   0.6263   0.5728             -0.0535 -0.1070 -0.0060                 True      0.1429
+        B_job92 vs G2b     Near  43   1.0050   0.8673             -0.1377 -0.2746 -0.0263                 True      0.0410
+        B_job92 vs G2b    gt4Gy  26   1.2336   1.1178             -0.1158 -0.3464  0.0693                False      0.8613
+B_job92 vs C0_HeadOnly      All 142   0.6705   0.5728             -0.0977 -0.1558 -0.0425                 True      0.0034
+B_job92 vs C0_HeadOnly     Near  43   1.0296   0.8673             -0.1623 -0.2878 -0.0397                 True      0.0423
+B_job92 vs C0_HeadOnly    gt4Gy  26   1.2346   1.1178             -0.1167 -0.3048  0.0663                False      0.2270
+
+== Single-Seed Summary (count of seeds with 95% CI upper bound < 0) ==
+  B_rerun        vs G3          [All  ]: 0/5 seeds beat ref | mean diff=-0.0215 Gy
+  B_rerun        vs G3          [Near ]: 1/5 seeds beat ref | mean diff=-0.0992 Gy
+  B_rerun        vs G3          [gt4Gy]: 0/5 seeds beat ref | mean diff=-0.0243 Gy
+  B_rerun        vs G2b         [All  ]: 0/5 seeds beat ref | mean diff=-0.0236 Gy
+  B_rerun        vs G2b         [Near ]: 2/5 seeds beat ref | mean diff=-0.0840 Gy
+  B_rerun        vs G2b         [gt4Gy]: 0/5 seeds beat ref | mean diff=-0.0542 Gy
+  C0_HeadOnly    vs G3          [All  ]: 0/5 seeds beat ref | mean diff=+0.0875 Gy
+  C0_HeadOnly    vs G3          [Near ]: 0/5 seeds beat ref | mean diff=+0.0538 Gy
+  C0_HeadOnly    vs G3          [gt4Gy]: 0/5 seeds beat ref | mean diff=+0.0697 Gy
+  C0_HeadOnly    vs G2b         [All  ]: 0/5 seeds beat ref | mean diff=+0.0854 Gy
+  C0_HeadOnly    vs G2b         [Near ]: 0/5 seeds beat ref | mean diff=+0.0690 Gy
+  C0_HeadOnly    vs G2b         [gt4Gy]: 0/5 seeds beat ref | mean diff=+0.0398 Gy
+  B_rerun        vs C0_HeadOnly [All  ]: 4/5 seeds beat ref | mean diff=-0.1091 Gy
+  B_rerun        vs C0_HeadOnly [Near ]: 2/5 seeds beat ref | mean diff=-0.1530 Gy
+  B_rerun        vs C0_HeadOnly [gt4Gy]: 0/5 seeds beat ref | mean diff=-0.0940 Gy
+  B_job92        vs G3          [All  ]: 0/5 seeds beat ref | mean diff=-0.0215 Gy
+  B_job92        vs G3          [Near ]: 1/5 seeds beat ref | mean diff=-0.0992 Gy
+  B_job92        vs G3          [gt4Gy]: 0/5 seeds beat ref | mean diff=-0.0243 Gy
+  B_job92        vs G2b         [All  ]: 0/5 seeds beat ref | mean diff=-0.0236 Gy
+  B_job92        vs G2b         [Near ]: 2/5 seeds beat ref | mean diff=-0.0840 Gy
+  B_job92        vs G2b         [gt4Gy]: 0/5 seeds beat ref | mean diff=-0.0542 Gy
+  B_job92        vs C0_HeadOnly [All  ]: 4/5 seeds beat ref | mean diff=-0.1091 Gy
+  B_job92        vs C0_HeadOnly [Near ]: 2/5 seeds beat ref | mean diff=-0.1530 Gy
+  B_job92        vs C0_HeadOnly [gt4Gy]: 0/5 seeds beat ref | mean diff=-0.0940 Gy
+
+== Per-Fold MAE & Train vs Inner-Val Check ==
+        arm  overall_mae  fold_0_mae  fold_0_train_mae  fold_0_inner_val_mae  fold_0_best_epoch  fold_1_mae  fold_1_train_mae  fold_1_inner_val_mae  fold_1_best_epoch  fold_2_mae  fold_2_train_mae  fold_2_inner_val_mae  fold_2_best_epoch  fold_3_mae  fold_3_train_mae  fold_3_inner_val_mae  fold_3_best_epoch  fold_4_mae  fold_4_train_mae  fold_4_inner_val_mae  fold_4_best_epoch
+ G2b (base)       0.6263      0.5873               NaN                   NaN                NaN      0.6106               NaN                   NaN                NaN      0.6861               NaN                   NaN                NaN      0.7247               NaN                   NaN                NaN      0.5246               NaN                   NaN                NaN
+  G3 (base)       0.6241      0.6144               NaN                   NaN                NaN      0.5864               NaN                   NaN                NaN      0.6726               NaN                   NaN                NaN      0.5881               NaN                   NaN                NaN      0.6608               NaN                   NaN                NaN
+    B_rerun       0.5728      0.5288            0.3809                0.5366               72.8      0.6026            0.3737                0.4945               73.2      0.7246            0.3231                0.4483               75.0      0.5544            0.4137                0.5016               46.8      0.4540            0.4175                0.5966               38.4
+C0_HeadOnly       0.6705      0.6141            0.3893                0.5289               81.0      0.6158            0.4472                0.5974               83.4      0.8870            0.3965                0.4893               96.8      0.6929            0.4865                0.6430               65.4      0.5465            0.3822                0.6920               80.0
+
+== FIXED INTERPRETATION ==
+{
+  "dl_beats_geometry_B_vs_best": {
+    "ensemble_beats": true,
+    "ensemble_hit_subgroups": [
+      "All",
+      "Near"
+    ],
+    "single_seeds_beat_All": "0/5",
+    "single_seeds_beat_Near": "1/5"
+  },
+  "dl_beats_geometry_C0_vs_best": {
+    "ensemble_beats": false,
+    "ensemble_hit_subgroups": [],
+    "single_seeds_beat_All": "0/5",
+    "single_seeds_beat_Near": "0/5"
+  },
+  "shape_helps_B_vs_C0": {
+    "ensemble_beats": true,
+    "ensemble_hit_subgroups": [
+      "All",
+      "Near"
+    ],
+    "single_seeds_beat_All": "4/5",
+    "single_seeds_beat_Near": "2/5"
+  },
+  "recommend_geometric_cross_attention_graph": true,
+  "mri_helps_C2_vs_B": "not_run_yet"
+}

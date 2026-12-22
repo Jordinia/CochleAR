@@ -1,0 +1,5 @@
+model,role,mae_All,mae_Near,mae_gt4Gy
+"Prior (Rx x blurred tumour, sigma 2 mm)",sensitivity,0.7080290294241324,1.003485710875479,1.3755114347886546
+"Prior (Rx x blurred tumour, sigma 3 mm)",sensitivity,0.7047524269795111,0.997075743585474,1.3750515632632305
+"Prior (Rx x blurred tumour, sigma 4 mm)",main,0.7031777100892463,1.005641112618266,1.3956164603477732
+"Prior (Rx x blurred tumour, sigma 5 mm)",sensitivity,0.6957087960974291,1.022328695579811,1.4258562198136742

@@ -1,0 +1,138 @@
+PyTorch 2.16.0+cu132 | device=cuda | arms=['gcag_rerun', 'gcag_summary_only', 'gcag_pointdose_only'] | seeds=5 | n=142 | T1 usable 134, T2 usable 141, point doses 141
+
+== GCAG: points + 19 geo (rerun) ({})
+{"arm": "gcag_rerun", "fold": 0, "seed": 0, "best_epoch": 64, "inner_val_mae_gy": 0.5149, "test_mae_gy": 0.6219, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 5.2}
+{"arm": "gcag_rerun", "fold": 0, "seed": 1, "best_epoch": 136, "inner_val_mae_gy": 0.6176, "test_mae_gy": 0.6178, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 6.1}
+{"arm": "gcag_rerun", "fold": 0, "seed": 2, "best_epoch": 25, "inner_val_mae_gy": 0.4349, "test_mae_gy": 0.6254, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 2.0}
+{"arm": "gcag_rerun", "fold": 0, "seed": 3, "best_epoch": 28, "inner_val_mae_gy": 0.5496, "test_mae_gy": 0.6402, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 2.1}
+{"arm": "gcag_rerun", "fold": 0, "seed": 4, "best_epoch": 76, "inner_val_mae_gy": 0.4741, "test_mae_gy": 0.5584, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 3.8}
+{"arm": "gcag_rerun", "fold": 1, "seed": 0, "best_epoch": 127, "inner_val_mae_gy": 0.5729, "test_mae_gy": 0.532, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 5.9}
+{"arm": "gcag_rerun", "fold": 1, "seed": 1, "best_epoch": 12, "inner_val_mae_gy": 0.4655, "test_mae_gy": 0.6438, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 1.5}
+{"arm": "gcag_rerun", "fold": 1, "seed": 2, "best_epoch": 37, "inner_val_mae_gy": 0.5809, "test_mae_gy": 0.6343, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 2.4}
+{"arm": "gcag_rerun", "fold": 1, "seed": 3, "best_epoch": 85, "inner_val_mae_gy": 0.3931, "test_mae_gy": 0.5876, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 4.1}
+{"arm": "gcag_rerun", "fold": 1, "seed": 4, "best_epoch": 24, "inner_val_mae_gy": 0.4742, "test_mae_gy": 0.6417, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 1.9}
+{"arm": "gcag_rerun", "fold": 2, "seed": 0, "best_epoch": 38, "inner_val_mae_gy": 0.4084, "test_mae_gy": 0.7209, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 2.4}
+{"arm": "gcag_rerun", "fold": 2, "seed": 1, "best_epoch": 54, "inner_val_mae_gy": 0.329, "test_mae_gy": 0.7326, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 3.0}
+{"arm": "gcag_rerun", "fold": 2, "seed": 2, "best_epoch": 94, "inner_val_mae_gy": 0.4255, "test_mae_gy": 0.8586, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 4.4}
+{"arm": "gcag_rerun", "fold": 2, "seed": 3, "best_epoch": 178, "inner_val_mae_gy": 0.4506, "test_mae_gy": 0.821, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 7.4}
+{"arm": "gcag_rerun", "fold": 2, "seed": 4, "best_epoch": 16, "inner_val_mae_gy": 0.6156, "test_mae_gy": 0.792, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 1.7}
+{"arm": "gcag_rerun", "fold": 3, "seed": 0, "best_epoch": 120, "inner_val_mae_gy": 0.4658, "test_mae_gy": 0.5579, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 5.4}
+{"arm": "gcag_rerun", "fold": 3, "seed": 1, "best_epoch": 19, "inner_val_mae_gy": 0.6164, "test_mae_gy": 0.6699, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 1.8}
+{"arm": "gcag_rerun", "fold": 3, "seed": 2, "best_epoch": 37, "inner_val_mae_gy": 0.4401, "test_mae_gy": 0.5186, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 2.6}
+{"arm": "gcag_rerun", "fold": 3, "seed": 3, "best_epoch": 53, "inner_val_mae_gy": 0.4285, "test_mae_gy": 0.5315, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 3.2}
+{"arm": "gcag_rerun", "fold": 3, "seed": 4, "best_epoch": 61, "inner_val_mae_gy": 0.6139, "test_mae_gy": 0.5234, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 3.5}
+{"arm": "gcag_rerun", "fold": 4, "seed": 0, "best_epoch": 25, "inner_val_mae_gy": 0.7058, "test_mae_gy": 0.61, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 2.2}
+{"arm": "gcag_rerun", "fold": 4, "seed": 1, "best_epoch": 119, "inner_val_mae_gy": 0.5341, "test_mae_gy": 0.486, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 5.8}
+{"arm": "gcag_rerun", "fold": 4, "seed": 2, "best_epoch": 66, "inner_val_mae_gy": 0.6181, "test_mae_gy": 0.5086, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 3.7}
+{"arm": "gcag_rerun", "fold": 4, "seed": 3, "best_epoch": 61, "inner_val_mae_gy": 0.5922, "test_mae_gy": 0.5558, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 3.5}
+{"arm": "gcag_rerun", "fold": 4, "seed": 4, "best_epoch": 97, "inner_val_mae_gy": 0.4725, "test_mae_gy": 0.6779, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 4.9}
+GCAG: points + 19 geo (rerun) (folds [0, 1, 2, 3, 4]): MAE on these folds = 0.57227 Gy
+
+== GCAG + tumour summary only ({'summary': True})
+{"arm": "gcag_summary_only", "fold": 0, "seed": 0, "best_epoch": 13, "inner_val_mae_gy": 0.5755, "test_mae_gy": 0.7011, "gate_gap": NaN, "gate_points": NaN, "n_params": 27637, "sec": 1.9}
+{"arm": "gcag_summary_only", "fold": 0, "seed": 1, "best_epoch": 27, "inner_val_mae_gy": 0.5989, "test_mae_gy": 0.6049, "gate_gap": NaN, "gate_points": NaN, "n_params": 27637, "sec": 2.5}
+{"arm": "gcag_summary_only", "fold": 0, "seed": 2, "best_epoch": 40, "inner_val_mae_gy": 0.4092, "test_mae_gy": 0.5658, "gate_gap": NaN, "gate_points": NaN, "n_params": 27637, "sec": 3.0}
+{"arm": "gcag_summary_only", "fold": 0, "seed": 3, "best_epoch": 33, "inner_val_mae_gy": 0.544, "test_mae_gy": 0.6281, "gate_gap": NaN, "gate_points": NaN, "n_params": 27637, "sec": 2.6}
+{"arm": "gcag_summary_only", "fold": 0, "seed": 4, "best_epoch": 15, "inner_val_mae_gy": 0.4488, "test_mae_gy": 0.6505, "gate_gap": NaN, "gate_points": NaN, "n_params": 27637, "sec": 1.8}
+{"arm": "gcag_summary_only", "fold": 1, "seed": 0, "best_epoch": 50, "inner_val_mae_gy": 0.6479, "test_mae_gy": 0.6216, "gate_gap": NaN, "gate_points": NaN, "n_params": 27637, "sec": 3.2}
+{"arm": "gcag_summary_only", "fold": 1, "seed": 1, "best_epoch": 12, "inner_val_mae_gy": 0.541, "test_mae_gy": 0.7086, "gate_gap": NaN, "gate_points": NaN, "n_params": 27637, "sec": 1.7}
+{"arm": "gcag_summary_only", "fold": 1, "seed": 2, "best_epoch": 71, "inner_val_mae_gy": 0.5394, "test_mae_gy": 0.6589, "gate_gap": NaN, "gate_points": NaN, "n_params": 27637, "sec": 4.1}
+{"arm": "gcag_summary_only", "fold": 1, "seed": 3, "best_epoch": 11, "inner_val_mae_gy": 0.3602, "test_mae_gy": 0.6942, "gate_gap": NaN, "gate_points": NaN, "n_params": 27637, "sec": 1.7}
+{"arm": "gcag_summary_only", "fold": 1, "seed": 4, "best_epoch": 86, "inner_val_mae_gy": 0.5491, "test_mae_gy": 0.5539, "gate_gap": NaN, "gate_points": NaN, "n_params": 27637, "sec": 4.7}
+{"arm": "gcag_summary_only", "fold": 2, "seed": 0, "best_epoch": 131, "inner_val_mae_gy": 0.3836, "test_mae_gy": 0.7594, "gate_gap": NaN, "gate_points": NaN, "n_params": 27637, "sec": 6.5}
+{"arm": "gcag_summary_only", "fold": 2, "seed": 1, "best_epoch": 15, "inner_val_mae_gy": 0.3985, "test_mae_gy": 0.6926, "gate_gap": NaN, "gate_points": NaN, "n_params": 27637, "sec": 1.9}
+{"arm": "gcag_summary_only", "fold": 2, "seed": 2, "best_epoch": 8, "inner_val_mae_gy": 0.5052, "test_mae_gy": 0.66, "gate_gap": NaN, "gate_points": NaN, "n_params": 27637, "sec": 1.6}
+{"arm": "gcag_summary_only", "fold": 2, "seed": 3, "best_epoch": 139, "inner_val_mae_gy": 0.4739, "test_mae_gy": 0.8814, "gate_gap": NaN, "gate_points": NaN, "n_params": 27637, "sec": 6.9}
+{"arm": "gcag_summary_only", "fold": 2, "seed": 4, "best_epoch": 125, "inner_val_mae_gy": 0.4312, "test_mae_gy": 0.718, "gate_gap": NaN, "gate_points": NaN, "n_params": 27637, "sec": 6.3}
+{"arm": "gcag_summary_only", "fold": 3, "seed": 0, "best_epoch": 74, "inner_val_mae_gy": 0.4725, "test_mae_gy": 0.6357, "gate_gap": NaN, "gate_points": NaN, "n_params": 27637, "sec": 4.2}
+{"arm": "gcag_summary_only", "fold": 3, "seed": 1, "best_epoch": 80, "inner_val_mae_gy": 0.661, "test_mae_gy": 0.5205, "gate_gap": NaN, "gate_points": NaN, "n_params": 27637, "sec": 4.5}
+{"arm": "gcag_summary_only", "fold": 3, "seed": 2, "best_epoch": 12, "inner_val_mae_gy": 0.4714, "test_mae_gy": 0.7458, "gate_gap": NaN, "gate_points": NaN, "n_params": 27637, "sec": 1.7}
+{"arm": "gcag_summary_only", "fold": 3, "seed": 3, "best_epoch": 125, "inner_val_mae_gy": 0.4733, "test_mae_gy": 0.5887, "gate_gap": NaN, "gate_points": NaN, "n_params": 27637, "sec": 6.2}
+{"arm": "gcag_summary_only", "fold": 3, "seed": 4, "best_epoch": 22, "inner_val_mae_gy": 0.5349, "test_mae_gy": 0.6489, "gate_gap": NaN, "gate_points": NaN, "n_params": 27637, "sec": 2.1}
+{"arm": "gcag_summary_only", "fold": 4, "seed": 0, "best_epoch": 46, "inner_val_mae_gy": 0.6068, "test_mae_gy": 0.5297, "gate_gap": NaN, "gate_points": NaN, "n_params": 27637, "sec": 3.1}
+{"arm": "gcag_summary_only", "fold": 4, "seed": 1, "best_epoch": 31, "inner_val_mae_gy": 0.7149, "test_mae_gy": 0.4704, "gate_gap": NaN, "gate_points": NaN, "n_params": 27637, "sec": 2.5}
+{"arm": "gcag_summary_only", "fold": 4, "seed": 2, "best_epoch": 72, "inner_val_mae_gy": 0.6525, "test_mae_gy": 0.5496, "gate_gap": NaN, "gate_points": NaN, "n_params": 27637, "sec": 4.1}
+{"arm": "gcag_summary_only", "fold": 4, "seed": 3, "best_epoch": 65, "inner_val_mae_gy": 0.6374, "test_mae_gy": 0.5662, "gate_gap": NaN, "gate_points": NaN, "n_params": 27637, "sec": 3.8}
+{"arm": "gcag_summary_only", "fold": 4, "seed": 4, "best_epoch": 28, "inner_val_mae_gy": 0.5316, "test_mae_gy": 0.7169, "gate_gap": NaN, "gate_points": NaN, "n_params": 27637, "sec": 2.4}
+GCAG + tumour summary only (folds [0, 1, 2, 3, 4]): MAE on these folds = 0.59007 Gy
+
+== GCAG + cochlea-point doses only ({'point_dose': True})
+{"arm": "gcag_pointdose_only", "fold": 0, "seed": 0, "best_epoch": 15, "inner_val_mae_gy": 0.6028, "test_mae_gy": 0.6102, "gate_gap": NaN, "gate_points": NaN, "n_params": 24534, "sec": 2.1}
+{"arm": "gcag_pointdose_only", "fold": 0, "seed": 1, "best_epoch": 51, "inner_val_mae_gy": 0.6334, "test_mae_gy": 0.6374, "gate_gap": NaN, "gate_points": NaN, "n_params": 24534, "sec": 3.6}
+{"arm": "gcag_pointdose_only", "fold": 0, "seed": 2, "best_epoch": 32, "inner_val_mae_gy": 0.5019, "test_mae_gy": 0.5386, "gate_gap": NaN, "gate_points": NaN, "n_params": 24534, "sec": 2.8}
+{"arm": "gcag_pointdose_only", "fold": 0, "seed": 3, "best_epoch": 53, "inner_val_mae_gy": 0.5712, "test_mae_gy": 0.5669, "gate_gap": NaN, "gate_points": NaN, "n_params": 24534, "sec": 3.7}
+{"arm": "gcag_pointdose_only", "fold": 0, "seed": 4, "best_epoch": 39, "inner_val_mae_gy": 0.4812, "test_mae_gy": 0.5624, "gate_gap": NaN, "gate_points": NaN, "n_params": 24534, "sec": 3.0}
+{"arm": "gcag_pointdose_only", "fold": 1, "seed": 0, "best_epoch": 188, "inner_val_mae_gy": 0.4719, "test_mae_gy": 0.5, "gate_gap": NaN, "gate_points": NaN, "n_params": 24534, "sec": 9.6}
+{"arm": "gcag_pointdose_only", "fold": 1, "seed": 1, "best_epoch": 26, "inner_val_mae_gy": 0.474, "test_mae_gy": 0.6568, "gate_gap": NaN, "gate_points": NaN, "n_params": 24534, "sec": 2.5}
+{"arm": "gcag_pointdose_only", "fold": 1, "seed": 2, "best_epoch": 32, "inner_val_mae_gy": 0.5894, "test_mae_gy": 0.6581, "gate_gap": NaN, "gate_points": NaN, "n_params": 24534, "sec": 2.7}
+{"arm": "gcag_pointdose_only", "fold": 1, "seed": 3, "best_epoch": 52, "inner_val_mae_gy": 0.4633, "test_mae_gy": 0.601, "gate_gap": NaN, "gate_points": NaN, "n_params": 24534, "sec": 3.6}
+{"arm": "gcag_pointdose_only", "fold": 1, "seed": 4, "best_epoch": 35, "inner_val_mae_gy": 0.5081, "test_mae_gy": 0.6496, "gate_gap": NaN, "gate_points": NaN, "n_params": 24534, "sec": 2.8}
+{"arm": "gcag_pointdose_only", "fold": 2, "seed": 0, "best_epoch": 38, "inner_val_mae_gy": 0.4175, "test_mae_gy": 0.705, "gate_gap": NaN, "gate_points": NaN, "n_params": 24534, "sec": 3.0}
+{"arm": "gcag_pointdose_only", "fold": 2, "seed": 1, "best_epoch": 52, "inner_val_mae_gy": 0.3393, "test_mae_gy": 0.8103, "gate_gap": NaN, "gate_points": NaN, "n_params": 24534, "sec": 3.6}
+{"arm": "gcag_pointdose_only", "fold": 2, "seed": 2, "best_epoch": 52, "inner_val_mae_gy": 0.4423, "test_mae_gy": 0.8366, "gate_gap": NaN, "gate_points": NaN, "n_params": 24534, "sec": 3.7}
+{"arm": "gcag_pointdose_only", "fold": 2, "seed": 3, "best_epoch": 63, "inner_val_mae_gy": 0.5225, "test_mae_gy": 0.7959, "gate_gap": NaN, "gate_points": NaN, "n_params": 24534, "sec": 4.3}
+{"arm": "gcag_pointdose_only", "fold": 2, "seed": 4, "best_epoch": 7, "inner_val_mae_gy": 0.5772, "test_mae_gy": 0.8296, "gate_gap": NaN, "gate_points": NaN, "n_params": 24534, "sec": 1.7}
+{"arm": "gcag_pointdose_only", "fold": 3, "seed": 0, "best_epoch": 58, "inner_val_mae_gy": 0.4842, "test_mae_gy": 0.5742, "gate_gap": NaN, "gate_points": NaN, "n_params": 24534, "sec": 4.1}
+{"arm": "gcag_pointdose_only", "fold": 3, "seed": 1, "best_epoch": 52, "inner_val_mae_gy": 0.5355, "test_mae_gy": 0.5368, "gate_gap": NaN, "gate_points": NaN, "n_params": 24534, "sec": 3.8}
+{"arm": "gcag_pointdose_only", "fold": 3, "seed": 2, "best_epoch": 10, "inner_val_mae_gy": 0.4447, "test_mae_gy": 0.58, "gate_gap": NaN, "gate_points": NaN, "n_params": 24534, "sec": 1.8}
+{"arm": "gcag_pointdose_only", "fold": 3, "seed": 3, "best_epoch": 30, "inner_val_mae_gy": 0.4876, "test_mae_gy": 0.5155, "gate_gap": NaN, "gate_points": NaN, "n_params": 24534, "sec": 2.8}
+{"arm": "gcag_pointdose_only", "fold": 3, "seed": 4, "best_epoch": 60, "inner_val_mae_gy": 0.6225, "test_mae_gy": 0.6804, "gate_gap": NaN, "gate_points": NaN, "n_params": 24534, "sec": 4.1}
+{"arm": "gcag_pointdose_only", "fold": 4, "seed": 0, "best_epoch": 27, "inner_val_mae_gy": 0.6165, "test_mae_gy": 0.5946, "gate_gap": NaN, "gate_points": NaN, "n_params": 24534, "sec": 2.6}
+{"arm": "gcag_pointdose_only", "fold": 4, "seed": 1, "best_epoch": 11, "inner_val_mae_gy": 0.5569, "test_mae_gy": 0.5799, "gate_gap": NaN, "gate_points": NaN, "n_params": 24534, "sec": 1.9}
+{"arm": "gcag_pointdose_only", "fold": 4, "seed": 2, "best_epoch": 61, "inner_val_mae_gy": 0.653, "test_mae_gy": 0.4967, "gate_gap": NaN, "gate_points": NaN, "n_params": 24534, "sec": 4.2}
+{"arm": "gcag_pointdose_only", "fold": 4, "seed": 3, "best_epoch": 59, "inner_val_mae_gy": 0.5703, "test_mae_gy": 0.6353, "gate_gap": NaN, "gate_points": NaN, "n_params": 24534, "sec": 4.1}
+{"arm": "gcag_pointdose_only", "fold": 4, "seed": 4, "best_epoch": 54, "inner_val_mae_gy": 0.5129, "test_mae_gy": 0.7956, "gate_gap": NaN, "gate_points": NaN, "n_params": 24534, "sec": 3.8}
+GCAG + cochlea-point doses only (folds [0, 1, 2, 3, 4]): MAE on these folds = 0.57713 Gy
+
+== Cochlear mean dose, MAE (Gy) | Near < 1.834 mm (n=43) | >4 Gy n=26
+  GCAG: points + 19 geo (rerun)      All 0.5723 | Near 0.8877 | >4 Gy 1.2113
+  GCAG + tumour summary only         All 0.5901 | Near 0.9229 | >4 Gy 1.3071
+  GCAG + cochlea-point doses only    All 0.5771 | Near 0.8958 | >4 Gy 1.2118
+  Gaussian process (19 geo)          All 0.6241 | Near 1.0202 | >4 Gy 1.2038
+  Elastic Net, normalized (19 geo)   All 0.6263 | Near 1.0050 | >4 Gy 1.2336
+  PointNet: points + 19 geo          All 0.5728 | Near 0.8673 | >4 Gy 1.1178
+  single seeds GCAG: points + 19 geo (rerun): 0.6081, 0.6300, 0.6291, 0.6270, 0.6381
+  single seeds GCAG + tumour summary only: 0.6496, 0.6002, 0.6357, 0.6716, 0.6569
+  single seeds GCAG + cochlea-point doses only: 0.5962, 0.6443, 0.6217, 0.6224, 0.7022
+  rerun check vs job 94 (0.5723): 0.5723 -> OK
+
+== Paired bootstrap (diff < 0 = first better)
+  GCAG + tumour summary only     vs GCAG: points + 19 geo (rerun)    All   : +0.018 [-0.010, +0.047]
+  GCAG + tumour summary only     vs GCAG: points + 19 geo (rerun)    Near  : +0.035 [-0.033, +0.107]
+  GCAG + tumour summary only     vs GCAG: points + 19 geo (rerun)    gt4Gy : +0.096 [-0.005, +0.197]
+  GCAG + cochlea-point doses only vs GCAG: points + 19 geo (rerun)    All   : +0.005 [-0.025, +0.037]
+  GCAG + cochlea-point doses only vs GCAG: points + 19 geo (rerun)    Near  : +0.009 [-0.073, +0.097]
+  GCAG + cochlea-point doses only vs GCAG: points + 19 geo (rerun)    gt4Gy : -0.000 [-0.108, +0.124]
+  GCAG: points + 19 geo (rerun)  vs Gaussian process (19 geo)        All   : -0.052 [-0.096, -0.009]
+  GCAG: points + 19 geo (rerun)  vs Gaussian process (19 geo)        Near  : -0.133 [-0.246, -0.030]
+  GCAG: points + 19 geo (rerun)  vs Gaussian process (19 geo)        gt4Gy : +0.007 [-0.162, +0.149]
+  GCAG: points + 19 geo (rerun)  vs Elastic Net, normalized (19 geo) All   : -0.054 [-0.106, -0.006]
+  GCAG: points + 19 geo (rerun)  vs Elastic Net, normalized (19 geo) Near  : -0.118 [-0.248, -0.008]
+  GCAG: points + 19 geo (rerun)  vs Elastic Net, normalized (19 geo) gt4Gy : -0.023 [-0.232, +0.142]
+  GCAG: points + 19 geo (rerun)  vs PointNet: points + 19 geo        All   : -0.000 [-0.036, +0.040]
+  GCAG: points + 19 geo (rerun)  vs PointNet: points + 19 geo        Near  : +0.021 [-0.080, +0.140]
+  GCAG: points + 19 geo (rerun)  vs PointNet: points + 19 geo        gt4Gy : +0.094 [-0.037, +0.268]
+  GCAG + tumour summary only     vs Gaussian process (19 geo)        All   : -0.034 [-0.077, +0.009]
+  GCAG + tumour summary only     vs Gaussian process (19 geo)        Near  : -0.097 [-0.193, -0.006]
+  GCAG + tumour summary only     vs Gaussian process (19 geo)        gt4Gy : +0.103 [-0.024, +0.221]
+  GCAG + tumour summary only     vs Elastic Net, normalized (19 geo) All   : -0.037 [-0.084, +0.009]
+  GCAG + tumour summary only     vs Elastic Net, normalized (19 geo) Near  : -0.082 [-0.195, +0.020]
+  GCAG + tumour summary only     vs Elastic Net, normalized (19 geo) gt4Gy : +0.073 [-0.103, +0.213]
+  GCAG + tumour summary only     vs PointNet: points + 19 geo        All   : +0.017 [-0.021, +0.061]
+  GCAG + tumour summary only     vs PointNet: points + 19 geo        Near  : +0.056 [-0.048, +0.180]
+  GCAG + tumour summary only     vs PointNet: points + 19 geo        gt4Gy : +0.189 [+0.031, +0.375]
+  GCAG + cochlea-point doses only vs Gaussian process (19 geo)        All   : -0.047 [-0.100, +0.004]
+  GCAG + cochlea-point doses only vs Gaussian process (19 geo)        Near  : -0.125 [-0.265, +0.011]
+  GCAG + cochlea-point doses only vs Gaussian process (19 geo)        gt4Gy : +0.008 [-0.196, +0.199]
+  GCAG + cochlea-point doses only vs Elastic Net, normalized (19 geo) All   : -0.049 [-0.099, -0.001]
+  GCAG + cochlea-point doses only vs Elastic Net, normalized (19 geo) Near  : -0.109 [-0.220, -0.002]
+  GCAG + cochlea-point doses only vs Elastic Net, normalized (19 geo) gt4Gy : -0.021 [-0.165, +0.116]
+  GCAG + cochlea-point doses only vs PointNet: points + 19 geo        All   : +0.005 [-0.037, +0.048]
+  GCAG + cochlea-point doses only vs PointNet: points + 19 geo        Near  : +0.028 [-0.091, +0.150]
+  GCAG + cochlea-point doses only vs PointNet: points + 19 geo        gt4Gy : +0.093 [-0.051, +0.254]
+
+== DECISIONS: {}
+  GCAG: points + 19 geo (rerun) attention vs distance: mean rho -0.287, negative in 94% of patients
+  GCAG + tumour summary only attention vs distance: mean rho -0.375, negative in 90% of patients
+  GCAG + cochlea-point doses only cochlea-point dose error (test patients): mean 0.780 Gy | median 0.590
+  GCAG + cochlea-point doses only attention vs distance: mean rho -0.463, negative in 92% of patients

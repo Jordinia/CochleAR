@@ -1,0 +1,180 @@
+PyTorch 2.16.0+cu132 | device=cuda | arms=['gcag_rerun', 'gcag_no_edge_bias', 'gcag_distance_only', 'gcag_no_geo'] | seeds=5 | n=142 | T1 usable 134, T2 usable 141, point doses 141
+
+== GCAG: points + 19 geo (rerun) ({})
+{"arm": "gcag_rerun", "fold": 0, "seed": 0, "best_epoch": 64, "inner_val_mae_gy": 0.5149, "test_mae_gy": 0.6219, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 5.2}
+{"arm": "gcag_rerun", "fold": 0, "seed": 1, "best_epoch": 136, "inner_val_mae_gy": 0.6176, "test_mae_gy": 0.6178, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 6.4}
+{"arm": "gcag_rerun", "fold": 0, "seed": 2, "best_epoch": 25, "inner_val_mae_gy": 0.4349, "test_mae_gy": 0.6254, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 2.0}
+{"arm": "gcag_rerun", "fold": 0, "seed": 3, "best_epoch": 28, "inner_val_mae_gy": 0.5496, "test_mae_gy": 0.6402, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 2.1}
+{"arm": "gcag_rerun", "fold": 0, "seed": 4, "best_epoch": 76, "inner_val_mae_gy": 0.4741, "test_mae_gy": 0.5584, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 3.8}
+{"arm": "gcag_rerun", "fold": 1, "seed": 0, "best_epoch": 127, "inner_val_mae_gy": 0.5729, "test_mae_gy": 0.532, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 6.0}
+{"arm": "gcag_rerun", "fold": 1, "seed": 1, "best_epoch": 12, "inner_val_mae_gy": 0.4655, "test_mae_gy": 0.6438, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 1.6}
+{"arm": "gcag_rerun", "fold": 1, "seed": 2, "best_epoch": 37, "inner_val_mae_gy": 0.5809, "test_mae_gy": 0.6343, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 2.6}
+{"arm": "gcag_rerun", "fold": 1, "seed": 3, "best_epoch": 85, "inner_val_mae_gy": 0.3931, "test_mae_gy": 0.5876, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 4.4}
+{"arm": "gcag_rerun", "fold": 1, "seed": 4, "best_epoch": 24, "inner_val_mae_gy": 0.4742, "test_mae_gy": 0.6417, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 2.1}
+{"arm": "gcag_rerun", "fold": 2, "seed": 0, "best_epoch": 38, "inner_val_mae_gy": 0.4084, "test_mae_gy": 0.7209, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 2.6}
+{"arm": "gcag_rerun", "fold": 2, "seed": 1, "best_epoch": 54, "inner_val_mae_gy": 0.329, "test_mae_gy": 0.7326, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 3.2}
+{"arm": "gcag_rerun", "fold": 2, "seed": 2, "best_epoch": 94, "inner_val_mae_gy": 0.4255, "test_mae_gy": 0.8586, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 4.8}
+{"arm": "gcag_rerun", "fold": 2, "seed": 3, "best_epoch": 178, "inner_val_mae_gy": 0.4506, "test_mae_gy": 0.821, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 8.0}
+{"arm": "gcag_rerun", "fold": 2, "seed": 4, "best_epoch": 16, "inner_val_mae_gy": 0.6156, "test_mae_gy": 0.792, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 1.8}
+{"arm": "gcag_rerun", "fold": 3, "seed": 0, "best_epoch": 120, "inner_val_mae_gy": 0.4658, "test_mae_gy": 0.5579, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 5.7}
+{"arm": "gcag_rerun", "fold": 3, "seed": 1, "best_epoch": 19, "inner_val_mae_gy": 0.6164, "test_mae_gy": 0.6699, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 1.9}
+{"arm": "gcag_rerun", "fold": 3, "seed": 2, "best_epoch": 37, "inner_val_mae_gy": 0.4401, "test_mae_gy": 0.5186, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 2.6}
+{"arm": "gcag_rerun", "fold": 3, "seed": 3, "best_epoch": 53, "inner_val_mae_gy": 0.4285, "test_mae_gy": 0.5315, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 3.2}
+{"arm": "gcag_rerun", "fold": 3, "seed": 4, "best_epoch": 61, "inner_val_mae_gy": 0.6139, "test_mae_gy": 0.5234, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 3.5}
+{"arm": "gcag_rerun", "fold": 4, "seed": 0, "best_epoch": 25, "inner_val_mae_gy": 0.7058, "test_mae_gy": 0.61, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 2.1}
+{"arm": "gcag_rerun", "fold": 4, "seed": 1, "best_epoch": 119, "inner_val_mae_gy": 0.5341, "test_mae_gy": 0.486, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 5.7}
+{"arm": "gcag_rerun", "fold": 4, "seed": 2, "best_epoch": 66, "inner_val_mae_gy": 0.6181, "test_mae_gy": 0.5086, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 3.7}
+{"arm": "gcag_rerun", "fold": 4, "seed": 3, "best_epoch": 61, "inner_val_mae_gy": 0.5922, "test_mae_gy": 0.5558, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 3.5}
+{"arm": "gcag_rerun", "fold": 4, "seed": 4, "best_epoch": 97, "inner_val_mae_gy": 0.4725, "test_mae_gy": 0.6779, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 4.9}
+GCAG: points + 19 geo (rerun) (folds [0, 1, 2, 3, 4]): MAE on these folds = 0.57227 Gy
+
+== GCAG without geometric bias ({'no_edge_bias': True})
+{"arm": "gcag_no_edge_bias", "fold": 0, "seed": 0, "best_epoch": 58, "inner_val_mae_gy": 0.5118, "test_mae_gy": 0.7209, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 3.4}
+{"arm": "gcag_no_edge_bias", "fold": 0, "seed": 1, "best_epoch": 13, "inner_val_mae_gy": 0.6962, "test_mae_gy": 0.6709, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 1.7}
+{"arm": "gcag_no_edge_bias", "fold": 0, "seed": 2, "best_epoch": 23, "inner_val_mae_gy": 0.442, "test_mae_gy": 0.6499, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 2.1}
+{"arm": "gcag_no_edge_bias", "fold": 0, "seed": 3, "best_epoch": 71, "inner_val_mae_gy": 0.5638, "test_mae_gy": 0.5757, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 3.9}
+{"arm": "gcag_no_edge_bias", "fold": 0, "seed": 4, "best_epoch": 42, "inner_val_mae_gy": 0.4811, "test_mae_gy": 0.6078, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 2.8}
+{"arm": "gcag_no_edge_bias", "fold": 1, "seed": 0, "best_epoch": 88, "inner_val_mae_gy": 0.6309, "test_mae_gy": 0.544, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 4.6}
+{"arm": "gcag_no_edge_bias", "fold": 1, "seed": 1, "best_epoch": 31, "inner_val_mae_gy": 0.4648, "test_mae_gy": 0.6721, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 2.4}
+{"arm": "gcag_no_edge_bias", "fold": 1, "seed": 2, "best_epoch": 39, "inner_val_mae_gy": 0.5359, "test_mae_gy": 0.6784, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 2.7}
+{"arm": "gcag_no_edge_bias", "fold": 1, "seed": 3, "best_epoch": 81, "inner_val_mae_gy": 0.348, "test_mae_gy": 0.6034, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 4.3}
+{"arm": "gcag_no_edge_bias", "fold": 1, "seed": 4, "best_epoch": 13, "inner_val_mae_gy": 0.494, "test_mae_gy": 0.6799, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 1.7}
+{"arm": "gcag_no_edge_bias", "fold": 2, "seed": 0, "best_epoch": 43, "inner_val_mae_gy": 0.3935, "test_mae_gy": 0.7767, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 2.8}
+{"arm": "gcag_no_edge_bias", "fold": 2, "seed": 1, "best_epoch": 69, "inner_val_mae_gy": 0.2985, "test_mae_gy": 0.7772, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 3.8}
+{"arm": "gcag_no_edge_bias", "fold": 2, "seed": 2, "best_epoch": 63, "inner_val_mae_gy": 0.4384, "test_mae_gy": 0.7944, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 3.6}
+{"arm": "gcag_no_edge_bias", "fold": 2, "seed": 3, "best_epoch": 124, "inner_val_mae_gy": 0.4521, "test_mae_gy": 0.7999, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 5.9}
+{"arm": "gcag_no_edge_bias", "fold": 2, "seed": 4, "best_epoch": 7, "inner_val_mae_gy": 0.6356, "test_mae_gy": 0.9421, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 1.4}
+{"arm": "gcag_no_edge_bias", "fold": 3, "seed": 0, "best_epoch": 120, "inner_val_mae_gy": 0.4614, "test_mae_gy": 0.5314, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 5.8}
+{"arm": "gcag_no_edge_bias", "fold": 3, "seed": 1, "best_epoch": 59, "inner_val_mae_gy": 0.6652, "test_mae_gy": 0.5437, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 3.4}
+{"arm": "gcag_no_edge_bias", "fold": 3, "seed": 2, "best_epoch": 10, "inner_val_mae_gy": 0.4807, "test_mae_gy": 0.6694, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 1.6}
+{"arm": "gcag_no_edge_bias", "fold": 3, "seed": 3, "best_epoch": 45, "inner_val_mae_gy": 0.436, "test_mae_gy": 0.6159, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 2.9}
+{"arm": "gcag_no_edge_bias", "fold": 3, "seed": 4, "best_epoch": 102, "inner_val_mae_gy": 0.6227, "test_mae_gy": 0.5308, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 5.1}
+{"arm": "gcag_no_edge_bias", "fold": 4, "seed": 0, "best_epoch": 17, "inner_val_mae_gy": 0.7067, "test_mae_gy": 0.6394, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 1.8}
+{"arm": "gcag_no_edge_bias", "fold": 4, "seed": 1, "best_epoch": 22, "inner_val_mae_gy": 0.6553, "test_mae_gy": 0.4504, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 2.0}
+{"arm": "gcag_no_edge_bias", "fold": 4, "seed": 2, "best_epoch": 99, "inner_val_mae_gy": 0.6551, "test_mae_gy": 0.5764, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 5.0}
+{"arm": "gcag_no_edge_bias", "fold": 4, "seed": 3, "best_epoch": 123, "inner_val_mae_gy": 0.5666, "test_mae_gy": 0.5912, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 5.9}
+{"arm": "gcag_no_edge_bias", "fold": 4, "seed": 4, "best_epoch": 118, "inner_val_mae_gy": 0.4669, "test_mae_gy": 0.7932, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 5.7}
+GCAG without geometric bias (folds [0, 1, 2, 3, 4]): MAE on these folds = 0.60210 Gy
+
+== GCAG distance-only edges ({'edge_distance_only': True})
+{"arm": "gcag_distance_only", "fold": 0, "seed": 0, "best_epoch": 55, "inner_val_mae_gy": 0.5617, "test_mae_gy": 0.5972, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 3.4}
+{"arm": "gcag_distance_only", "fold": 0, "seed": 1, "best_epoch": 43, "inner_val_mae_gy": 0.7384, "test_mae_gy": 0.6733, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 2.9}
+{"arm": "gcag_distance_only", "fold": 0, "seed": 2, "best_epoch": 23, "inner_val_mae_gy": 0.488, "test_mae_gy": 0.6058, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 2.1}
+{"arm": "gcag_distance_only", "fold": 0, "seed": 3, "best_epoch": 28, "inner_val_mae_gy": 0.5598, "test_mae_gy": 0.6531, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 2.3}
+{"arm": "gcag_distance_only", "fold": 0, "seed": 4, "best_epoch": 57, "inner_val_mae_gy": 0.4459, "test_mae_gy": 0.5938, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 3.5}
+{"arm": "gcag_distance_only", "fold": 1, "seed": 0, "best_epoch": 25, "inner_val_mae_gy": 0.707, "test_mae_gy": 0.6244, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 2.2}
+{"arm": "gcag_distance_only", "fold": 1, "seed": 1, "best_epoch": 23, "inner_val_mae_gy": 0.4771, "test_mae_gy": 0.6586, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 2.1}
+{"arm": "gcag_distance_only", "fold": 1, "seed": 2, "best_epoch": 80, "inner_val_mae_gy": 0.566, "test_mae_gy": 0.6189, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 4.4}
+{"arm": "gcag_distance_only", "fold": 1, "seed": 3, "best_epoch": 72, "inner_val_mae_gy": 0.3626, "test_mae_gy": 0.6557, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 4.1}
+{"arm": "gcag_distance_only", "fold": 1, "seed": 4, "best_epoch": 13, "inner_val_mae_gy": 0.5101, "test_mae_gy": 0.6402, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 1.7}
+{"arm": "gcag_distance_only", "fold": 2, "seed": 0, "best_epoch": 47, "inner_val_mae_gy": 0.3959, "test_mae_gy": 0.7318, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 3.1}
+{"arm": "gcag_distance_only", "fold": 2, "seed": 1, "best_epoch": 31, "inner_val_mae_gy": 0.3435, "test_mae_gy": 0.6723, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 2.5}
+{"arm": "gcag_distance_only", "fold": 2, "seed": 2, "best_epoch": 64, "inner_val_mae_gy": 0.4322, "test_mae_gy": 0.7918, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 3.8}
+{"arm": "gcag_distance_only", "fold": 2, "seed": 3, "best_epoch": 126, "inner_val_mae_gy": 0.4744, "test_mae_gy": 0.7673, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 6.3}
+{"arm": "gcag_distance_only", "fold": 2, "seed": 4, "best_epoch": 7, "inner_val_mae_gy": 0.6055, "test_mae_gy": 0.8083, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 1.5}
+{"arm": "gcag_distance_only", "fold": 3, "seed": 0, "best_epoch": 85, "inner_val_mae_gy": 0.4514, "test_mae_gy": 0.5638, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 4.7}
+{"arm": "gcag_distance_only", "fold": 3, "seed": 1, "best_epoch": 86, "inner_val_mae_gy": 0.6442, "test_mae_gy": 0.5337, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 4.7}
+{"arm": "gcag_distance_only", "fold": 3, "seed": 2, "best_epoch": 17, "inner_val_mae_gy": 0.468, "test_mae_gy": 0.5736, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 1.9}
+{"arm": "gcag_distance_only", "fold": 3, "seed": 3, "best_epoch": 61, "inner_val_mae_gy": 0.4243, "test_mae_gy": 0.5192, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 3.7}
+{"arm": "gcag_distance_only", "fold": 3, "seed": 4, "best_epoch": 107, "inner_val_mae_gy": 0.5967, "test_mae_gy": 0.5639, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 5.5}
+{"arm": "gcag_distance_only", "fold": 4, "seed": 0, "best_epoch": 25, "inner_val_mae_gy": 0.7312, "test_mae_gy": 0.5312, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 2.2}
+{"arm": "gcag_distance_only", "fold": 4, "seed": 1, "best_epoch": 73, "inner_val_mae_gy": 0.5575, "test_mae_gy": 0.5155, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 4.2}
+{"arm": "gcag_distance_only", "fold": 4, "seed": 2, "best_epoch": 102, "inner_val_mae_gy": 0.6466, "test_mae_gy": 0.6504, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 5.4}
+{"arm": "gcag_distance_only", "fold": 4, "seed": 3, "best_epoch": 82, "inner_val_mae_gy": 0.5935, "test_mae_gy": 0.6364, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 4.5}
+{"arm": "gcag_distance_only", "fold": 4, "seed": 4, "best_epoch": 56, "inner_val_mae_gy": 0.5058, "test_mae_gy": 0.8007, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 3.5}
+GCAG distance-only edges (folds [0, 1, 2, 3, 4]): MAE on these folds = 0.58745 Gy
+
+== GCAG without 19 geo (points + Rx) ({'glob': 'rx'})
+{"arm": "gcag_no_geo", "fold": 0, "seed": 0, "best_epoch": 33, "inner_val_mae_gy": 0.6686, "test_mae_gy": 0.7619, "gate_gap": NaN, "gate_points": NaN, "n_params": 21781, "sec": 2.5}
+{"arm": "gcag_no_geo", "fold": 0, "seed": 1, "best_epoch": 101, "inner_val_mae_gy": 0.6661, "test_mae_gy": 0.6759, "gate_gap": NaN, "gate_points": NaN, "n_params": 21781, "sec": 5.2}
+{"arm": "gcag_no_geo", "fold": 0, "seed": 2, "best_epoch": 79, "inner_val_mae_gy": 0.5349, "test_mae_gy": 0.5743, "gate_gap": NaN, "gate_points": NaN, "n_params": 21781, "sec": 4.1}
+{"arm": "gcag_no_geo", "fold": 0, "seed": 3, "best_epoch": 25, "inner_val_mae_gy": 0.5635, "test_mae_gy": 0.7489, "gate_gap": NaN, "gate_points": NaN, "n_params": 21781, "sec": 2.1}
+{"arm": "gcag_no_geo", "fold": 0, "seed": 4, "best_epoch": 30, "inner_val_mae_gy": 0.5747, "test_mae_gy": 0.8843, "gate_gap": NaN, "gate_points": NaN, "n_params": 21781, "sec": 2.2}
+{"arm": "gcag_no_geo", "fold": 1, "seed": 0, "best_epoch": 87, "inner_val_mae_gy": 0.5492, "test_mae_gy": 0.5682, "gate_gap": NaN, "gate_points": NaN, "n_params": 21781, "sec": 4.3}
+{"arm": "gcag_no_geo", "fold": 1, "seed": 1, "best_epoch": 16, "inner_val_mae_gy": 0.6683, "test_mae_gy": 0.8121, "gate_gap": NaN, "gate_points": NaN, "n_params": 21781, "sec": 1.7}
+{"arm": "gcag_no_geo", "fold": 1, "seed": 2, "best_epoch": 69, "inner_val_mae_gy": 0.6697, "test_mae_gy": 0.6526, "gate_gap": NaN, "gate_points": NaN, "n_params": 21781, "sec": 3.7}
+{"arm": "gcag_no_geo", "fold": 1, "seed": 3, "best_epoch": 30, "inner_val_mae_gy": 0.4487, "test_mae_gy": 0.7555, "gate_gap": NaN, "gate_points": NaN, "n_params": 21781, "sec": 2.2}
+{"arm": "gcag_no_geo", "fold": 1, "seed": 4, "best_epoch": 73, "inner_val_mae_gy": 0.6691, "test_mae_gy": 0.7166, "gate_gap": NaN, "gate_points": NaN, "n_params": 21781, "sec": 3.8}
+{"arm": "gcag_no_geo", "fold": 2, "seed": 0, "best_epoch": 34, "inner_val_mae_gy": 0.6232, "test_mae_gy": 0.8715, "gate_gap": NaN, "gate_points": NaN, "n_params": 21781, "sec": 2.4}
+{"arm": "gcag_no_geo", "fold": 2, "seed": 1, "best_epoch": 80, "inner_val_mae_gy": 0.5932, "test_mae_gy": 0.7719, "gate_gap": NaN, "gate_points": NaN, "n_params": 21781, "sec": 4.1}
+{"arm": "gcag_no_geo", "fold": 2, "seed": 2, "best_epoch": 96, "inner_val_mae_gy": 0.5931, "test_mae_gy": 0.73, "gate_gap": NaN, "gate_points": NaN, "n_params": 21781, "sec": 4.7}
+{"arm": "gcag_no_geo", "fold": 2, "seed": 3, "best_epoch": 101, "inner_val_mae_gy": 0.6934, "test_mae_gy": 0.8241, "gate_gap": NaN, "gate_points": NaN, "n_params": 21781, "sec": 4.9}
+{"arm": "gcag_no_geo", "fold": 2, "seed": 4, "best_epoch": 29, "inner_val_mae_gy": 0.3908, "test_mae_gy": 0.9225, "gate_gap": NaN, "gate_points": NaN, "n_params": 21781, "sec": 2.2}
+{"arm": "gcag_no_geo", "fold": 3, "seed": 0, "best_epoch": 132, "inner_val_mae_gy": 0.5339, "test_mae_gy": 0.6782, "gate_gap": NaN, "gate_points": NaN, "n_params": 21781, "sec": 6.0}
+{"arm": "gcag_no_geo", "fold": 3, "seed": 1, "best_epoch": 73, "inner_val_mae_gy": 0.5991, "test_mae_gy": 0.6006, "gate_gap": NaN, "gate_points": NaN, "n_params": 21781, "sec": 3.9}
+{"arm": "gcag_no_geo", "fold": 3, "seed": 2, "best_epoch": 36, "inner_val_mae_gy": 0.4754, "test_mae_gy": 0.5986, "gate_gap": NaN, "gate_points": NaN, "n_params": 21781, "sec": 2.5}
+{"arm": "gcag_no_geo", "fold": 3, "seed": 3, "best_epoch": 26, "inner_val_mae_gy": 0.6443, "test_mae_gy": 0.6144, "gate_gap": NaN, "gate_points": NaN, "n_params": 21781, "sec": 2.1}
+{"arm": "gcag_no_geo", "fold": 3, "seed": 4, "best_epoch": 72, "inner_val_mae_gy": 0.8284, "test_mae_gy": 0.7482, "gate_gap": NaN, "gate_points": NaN, "n_params": 21781, "sec": 3.8}
+{"arm": "gcag_no_geo", "fold": 4, "seed": 0, "best_epoch": 47, "inner_val_mae_gy": 0.5908, "test_mae_gy": 0.8515, "gate_gap": NaN, "gate_points": NaN, "n_params": 21781, "sec": 2.9}
+{"arm": "gcag_no_geo", "fold": 4, "seed": 1, "best_epoch": 99, "inner_val_mae_gy": 0.5192, "test_mae_gy": 0.6499, "gate_gap": NaN, "gate_points": NaN, "n_params": 21781, "sec": 4.8}
+{"arm": "gcag_no_geo", "fold": 4, "seed": 2, "best_epoch": 42, "inner_val_mae_gy": 0.5969, "test_mae_gy": 0.6839, "gate_gap": NaN, "gate_points": NaN, "n_params": 21781, "sec": 2.7}
+{"arm": "gcag_no_geo", "fold": 4, "seed": 3, "best_epoch": 53, "inner_val_mae_gy": 0.4871, "test_mae_gy": 0.7698, "gate_gap": NaN, "gate_points": NaN, "n_params": 21781, "sec": 3.1}
+{"arm": "gcag_no_geo", "fold": 4, "seed": 4, "best_epoch": 32, "inner_val_mae_gy": 0.6265, "test_mae_gy": 0.654, "gate_gap": NaN, "gate_points": NaN, "n_params": 21781, "sec": 2.3}
+GCAG without 19 geo (points + Rx) (folds [0, 1, 2, 3, 4]): MAE on these folds = 0.69553 Gy
+
+== Cochlear mean dose, MAE (Gy) | Near < 1.834 mm (n=43) | >4 Gy n=26
+  GCAG: points + 19 geo (rerun)      All 0.5723 | Near 0.8877 | >4 Gy 1.2113
+  GCAG without geometric bias        All 0.6021 | Near 0.9560 | >4 Gy 1.3044
+  GCAG distance-only edges           All 0.5875 | Near 0.9362 | >4 Gy 1.3091
+  GCAG without 19 geo (points + Rx)  All 0.6955 | Near 1.0445 | >4 Gy 1.7304
+  Gaussian process (19 geo)          All 0.6241 | Near 1.0202 | >4 Gy 1.2038
+  Elastic Net, normalized (19 geo)   All 0.6263 | Near 1.0050 | >4 Gy 1.2336
+  PointNet: points + 19 geo          All 0.5728 | Near 0.8673 | >4 Gy 1.1178
+  single seeds GCAG: points + 19 geo (rerun): 0.6081, 0.6300, 0.6291, 0.6270, 0.6381
+  single seeds GCAG without geometric bias: 0.6423, 0.6236, 0.6736, 0.6366, 0.7098
+  single seeds GCAG distance-only edges: 0.6097, 0.6115, 0.6476, 0.6465, 0.6805
+  single seeds GCAG without 19 geo (points + Rx): 0.7451, 0.7027, 0.6474, 0.7427, 0.7853
+  rerun check vs job 94 (0.5723): 0.5723 -> OK
+
+== Paired bootstrap (diff < 0 = first better)
+  GCAG without geometric bias    vs GCAG: points + 19 geo (rerun)    All   : +0.030 [+0.010, +0.051]
+  GCAG without geometric bias    vs GCAG: points + 19 geo (rerun)    Near  : +0.068 [+0.023, +0.116]
+  GCAG without geometric bias    vs GCAG: points + 19 geo (rerun)    gt4Gy : +0.093 [+0.027, +0.162]
+  GCAG distance-only edges       vs GCAG: points + 19 geo (rerun)    All   : +0.015 [-0.012, +0.043]
+  GCAG distance-only edges       vs GCAG: points + 19 geo (rerun)    Near  : +0.049 [-0.017, +0.119]
+  GCAG distance-only edges       vs GCAG: points + 19 geo (rerun)    gt4Gy : +0.097 [-0.008, +0.204]
+  GCAG without 19 geo (points + Rx) vs GCAG: points + 19 geo (rerun)    All   : +0.123 [+0.043, +0.207]
+  GCAG without 19 geo (points + Rx) vs GCAG: points + 19 geo (rerun)    Near  : +0.158 [-0.078, +0.403]
+  GCAG without 19 geo (points + Rx) vs GCAG: points + 19 geo (rerun)    gt4Gy : +0.520 [+0.248, +0.834]
+  GCAG: points + 19 geo (rerun)  vs Gaussian process (19 geo)        All   : -0.052 [-0.097, -0.008]
+  GCAG: points + 19 geo (rerun)  vs Gaussian process (19 geo)        Near  : -0.132 [-0.242, -0.033]
+  GCAG: points + 19 geo (rerun)  vs Gaussian process (19 geo)        gt4Gy : +0.007 [-0.164, +0.149]
+  GCAG: points + 19 geo (rerun)  vs Elastic Net, normalized (19 geo) All   : -0.054 [-0.106, -0.006]
+  GCAG: points + 19 geo (rerun)  vs Elastic Net, normalized (19 geo) Near  : -0.116 [-0.246, -0.005]
+  GCAG: points + 19 geo (rerun)  vs Elastic Net, normalized (19 geo) gt4Gy : -0.021 [-0.225, +0.144]
+  GCAG: points + 19 geo (rerun)  vs PointNet: points + 19 geo        All   : -0.000 [-0.036, +0.039]
+  GCAG: points + 19 geo (rerun)  vs PointNet: points + 19 geo        Near  : +0.020 [-0.080, +0.143]
+  GCAG: points + 19 geo (rerun)  vs PointNet: points + 19 geo        gt4Gy : +0.091 [-0.038, +0.263]
+  GCAG without geometric bias    vs Gaussian process (19 geo)        All   : -0.022 [-0.068, +0.022]
+  GCAG without geometric bias    vs Gaussian process (19 geo)        Near  : -0.064 [-0.180, +0.046]
+  GCAG without geometric bias    vs Gaussian process (19 geo)        gt4Gy : +0.101 [-0.057, +0.229]
+  GCAG without geometric bias    vs Elastic Net, normalized (19 geo) All   : -0.024 [-0.075, +0.024]
+  GCAG without geometric bias    vs Elastic Net, normalized (19 geo) Near  : -0.049 [-0.162, +0.060]
+  GCAG without geometric bias    vs Elastic Net, normalized (19 geo) gt4Gy : +0.070 [-0.103, +0.216]
+  GCAG without geometric bias    vs PointNet: points + 19 geo        All   : +0.029 [-0.010, +0.076]
+  GCAG without geometric bias    vs PointNet: points + 19 geo        Near  : +0.089 [-0.021, +0.225]
+  GCAG without geometric bias    vs PointNet: points + 19 geo        gt4Gy : +0.185 [+0.035, +0.381]
+  GCAG distance-only edges       vs Gaussian process (19 geo)        All   : -0.037 [-0.089, +0.014]
+  GCAG distance-only edges       vs Gaussian process (19 geo)        Near  : -0.083 [-0.218, +0.046]
+  GCAG distance-only edges       vs Gaussian process (19 geo)        gt4Gy : +0.105 [-0.086, +0.269]
+  GCAG distance-only edges       vs Elastic Net, normalized (19 geo) All   : -0.039 [-0.089, +0.011]
+  GCAG distance-only edges       vs Elastic Net, normalized (19 geo) Near  : -0.069 [-0.182, +0.038]
+  GCAG distance-only edges       vs Elastic Net, normalized (19 geo) gt4Gy : +0.077 [-0.071, +0.206]
+  GCAG distance-only edges       vs PointNet: points + 19 geo        All   : +0.015 [-0.029, +0.066]
+  GCAG distance-only edges       vs PointNet: points + 19 geo        Near  : +0.070 [-0.049, +0.209]
+  GCAG distance-only edges       vs PointNet: points + 19 geo        gt4Gy : +0.192 [+0.024, +0.391]
+  GCAG without 19 geo (points + Rx) vs Gaussian process (19 geo)        All   : +0.071 [-0.021, +0.165]
+  GCAG without 19 geo (points + Rx) vs Gaussian process (19 geo)        Near  : +0.024 [-0.218, +0.276]
+  GCAG without 19 geo (points + Rx) vs Gaussian process (19 geo)        gt4Gy : +0.528 [+0.276, +0.819]
+  GCAG without 19 geo (points + Rx) vs Elastic Net, normalized (19 geo) All   : +0.070 [-0.018, +0.156]
+  GCAG without 19 geo (points + Rx) vs Elastic Net, normalized (19 geo) Near  : +0.040 [-0.187, +0.257]
+  GCAG without 19 geo (points + Rx) vs Elastic Net, normalized (19 geo) gt4Gy : +0.497 [+0.275, +0.715]
+  GCAG without 19 geo (points + Rx) vs PointNet: points + 19 geo        All   : +0.123 [+0.030, +0.221]
+  GCAG without 19 geo (points + Rx) vs PointNet: points + 19 geo        Near  : +0.175 [-0.095, +0.464]
+  GCAG without 19 geo (points + Rx) vs PointNet: points + 19 geo        gt4Gy : +0.613 [+0.293, +0.969]
+
+== DECISIONS: {}
+  GCAG: points + 19 geo (rerun) attention vs distance: mean rho -0.287, negative in 94% of patients
+  GCAG without geometric bias attention vs distance: mean rho -0.302, negative in 94% of patients
+  GCAG distance-only edges attention vs distance: mean rho -0.363, negative in 96% of patients
+  GCAG without 19 geo (points + Rx) attention vs distance: mean rho -0.249, negative in 79% of patients

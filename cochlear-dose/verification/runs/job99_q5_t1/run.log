@@ -1,0 +1,27 @@
+== Index: 1929 folders, 242 patients; processing 142
+== Frame: T1
+
+== Dose grid
+  spacing x 1.0 / y 1.0 / z 1.0 mm: 142 patients
+  grid sizes (top 5): {'193x196x157': 1, '176x180x162': 1, '186x188x161': 1, '189x197x157': 1, '176x188x151': 1}
+  bundles used: {'T1': 138, 'T1*': 4} | fallback bundle: 0
+  Rx plan vs CSV: max |diff| 0.000 Gy
+
+== Cube (64^3, 1 mm)
+  all contours inside cube: True (max half-extent 18.7 mm)
+  cube covered by dose grid: min 1.000, median 1.000
+  cochlea covered by dose grid: min 1.000
+  highest dose on cube faces / Rx: median 0.108, max 0.350
+  tumour median dose / Rx: median 1.311 (sanity, expect >= 1)
+
+== Target check: cochlear mean vs v2 label (co_dmean_gy)
+  native dose grid: mean diff -0.0127 Gy | MAE 0.0737 | max |diff| 0.6357 | worst VS-SEG-053
+  1 mm cube       : mean diff +0.0182 Gy | MAE 0.0472 | max |diff| 0.2841 | worst VS-SEG-162
+
+== Prior-only arm | Near: min_dist < 1.834 mm (n=43) | >4 Gy n=26
+  sigma 2 mm (sensitivity): MAE All 0.7080 | Near 1.0035 | >4 Gy 1.3755 Gy
+  sigma 3 mm (sensitivity): MAE All 0.7048 | Near 0.9971 | >4 Gy 1.3751 Gy
+  sigma 4 mm (main): MAE All 0.7032 | Near 1.0056 | >4 Gy 1.3956 Gy
+  sigma 5 mm (sensitivity): MAE All 0.6957 | Near 1.0223 | >4 Gy 1.4259 Gy
+
+Saved /home/r15h45013/aiim-final-project/GammaKnife_Cochlear_Dose/cochlear-dose/verification/runs/job99_q5_t1/q5_cubes_142.npz
