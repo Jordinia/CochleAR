@@ -28,3 +28,7 @@ venv/
 .env
 .DS_Store
 Thumbs.db
+
+# CochleAR webapp local artifacts & demo upload ZIPs (never commit)
+webapp/artifacts/
+webapp/sample_uploads/

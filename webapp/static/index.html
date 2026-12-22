@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>CochleAR · Live Clinical QA (G3 / G2b)</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap top-inner">
+      <div class="brand">
+        <span class="mark" aria-hidden="true"></span>
+        <div>
+          <strong>CochleAR</strong>
+          <span class="brand-sub">Gamma Knife Cochlear Dose QA</span>
+        </div>
+      </div>
+      <div class="top-right">
+        <span class="live-badge" id="liveBadge">Loading model...</span>
+        <label class="model-pick">
+          <span class="sr-only">Prediction model</span>
+          <select id="modelSelect" aria-label="Prediction model">
+            <option value="g3_gp">G3 Gaussian Process (0.624 Gy)</option>
+            <option value="g2b_enet">G2b Elastic Net (0.626 Gy)</option>
+            <option value="gcag" disabled>GCAG 3D Graph (0.572 Gy · awaiting weights)</option>
+          </select>
+        </label>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="control-strip" aria-label="Patient selection and upload">
+      <div class="preset-group" id="presetGroup" role="group" aria-label="Demo preset cases"></div>
+      <div class="control-right">
+        <label class="case-select-wrap">
+          <span class="micro">All 142 cases</span>
+          <select id="caseSelect" aria-label="Select patient from 142 cohort cases"></select>
+        </label>
+        <button type="button" class="btn btn-primary" id="toggleUploadBtn" aria-expanded="false" aria-controls="uploadDrawer">
+          Upload DICOM (.zip)
+        </button>
+      </div>
+    </section>
+
+    <section class="upload-drawer" id="uploadDrawer" hidden aria-label="Upload de-identified DICOM ZIP">
+      <form id="uploadForm" class="upload-form">
+        <div class="dropzone" id="dropzone">
+          <input type="file" id="dicomFile" name="file" accept=".zip" required>
+          <div>
+            <strong id="fileLabel">Drop de-identified DICOM .zip here or click to browse</strong>
+            <p class="micro">Include T1 MR slices + RTSTRUCT (optional RTDOSE). Processed locally in memory/tempdir.</p>
+          </div>
+        </div>
+        <div class="upload-fields">
+          <label>
+            <span>Prescription Rx (Gy)</span>
+            <input type="number" id="uploadRx" name="rx_gy" value="12.0" min="4" max="30" step="0.1" required>
+          </label>
+          <label>
+            <span>Candidate Dose (Gy, optional)</span>
+            <input type="number" id="uploadCandidate" name="candidate_dose_gy" placeholder="Auto from RTDOSE" min="0" max="30" step="0.01">
+          </label>
+          <button type="submit" class="btn btn-primary" id="uploadSubmit">Run Live Extraction</button>
+        </div>
+      </form>
+      <p class="upload-status" id="uploadStatus" role="status" aria-live="polite" hidden></p>
+    </section>
+
+    <div class="error-bar" id="errorBar" role="alert" hidden></div>
+
+    <div class="workbench">
+      <section class="panel anatomy-panel" aria-labelledby="anatomyTitle">
+        <div class="panel-head">
+          <div>
+            <h2 id="anatomyTitle">Patient Anatomy &amp; Geometry</h2>
+            <p class="micro" id="caseMeta">Loading case...</p>
+          </div>
+          <div class="seg-group" role="group" aria-label="Anatomy view mode">
+            <button type="button" class="seg-btn" id="viewAxial" aria-pressed="true">Zoomed Axial T1</button>
+            <button type="button" class="seg-btn" id="view3d" aria-pressed="false">3D Contours</button>
+          </div>
+        </div>
+
+        <div class="viewport" id="viewport">
+          <canvas id="anatomyCanvas" role="img" aria-label="Zoomed axial T1 MRI showing tumor and cochlea outlines"></canvas>
+          <span class="overlay top-left" id="anatomyOverlayTop">AXIAL T1 · ZOOMED</span>
+          <span class="overlay bottom-right" id="anatomyOverlayBottom">Scale bar in mm</span>
+          <div class="empty-preview" id="emptyPreview" hidden>
+            MRI preview unavailable for this case (local IDC series not cached). Tabular geometry and live model inference remain active.
+          </div>
+        </div>
+
+        <div class="anatomy-foot">
+          <div class="legend">
+            <span><i class="swatch tumor"></i>Tumor</span>
+            <span><i class="swatch cochlea"></i>Cochlea</span>
+            <span id="gapLegend" hidden><i class="swatch gap"></i>Shortest gap</span>
+          </div>
+          <span class="micro" id="sliceInfo">T1 RTSTRUCT contours</span>
+        </div>
+
+        <dl class="anat-metrics">
+          <div>
+            <dt>Prescription (Rx)</dt>
+            <dd class="rx-control">
+              <input type="number" id="rxInput" min="4" max="30" step="0.5" value="12" aria-label="Prescription dose in Gy">
+              <span class="unit">Gy</span>
+              <span class="rx-quick">
+                <button type="button" class="chip" data-rx="12">12</button>
+                <button type="button" class="chip" data-rx="13">13</button>
+              </span>
+            </dd>
+          </div>
+          <div>
+            <dt>Min Gap (EDT)</dt>
+            <dd><span id="minGapVal">--</span><span class="unit">mm</span></dd>
+          </div>
+          <div>
+            <dt>Tumor Volume</dt>
+            <dd><span id="tvVolVal">--</span><span class="unit">cm&sup3;</span></dd>
+          </div>
+        </dl>
+
+        <details class="features-details">
+          <summary>19 extracted v2 geometry features (live model input)</summary>
+          <div class="features-table-wrap">
+            <table class="features-table">
+              <thead>
+                <tr><th>Feature</th><th>Value</th></tr>
+              </thead>
+              <tbody id="featuresBody"></tbody>
+            </table>
+          </div>
+        </details>
+      </section>
+
+      <section class="panel assessment-panel" aria-labelledby="assessTitle">
+        <div class="panel-head">
+          <div>
+            <h2 id="assessTitle">Live CochleAR Assessment</h2>
+            <p class="micro" id="provenanceLine">Waiting for inference...</p>
+          </div>
+          <span class="source-pill" id="sourcePill">Cohort case</span>
+        </div>
+
+        <div class="step-card" aria-labelledby="step1Title">
+          <div class="step-head">
+            <h3 id="step1Title">Step 1 · Pre-Plan Estimate (Before GammaPlan)</h3>
+            <span class="micro">Anatomy + Rx only</span>
+          </div>
+          <dl class="est-grid">
+            <div class="est-item cobalt">
+              <dt>Expected Mean</dt>
+              <dd><span id="predMeanVal">--</span><span class="unit">Gy</span></dd>
+            </div>
+            <div class="est-item">
+              <dt>80% Upper Bound</dt>
+              <dd><span id="upperBoundVal">--</span><span class="unit">Gy</span></dd>
+            </div>
+            <div class="est-item">
+              <dt>Conformal P(&gt; 4 Gy)</dt>
+              <dd><span id="pGt4Val">--</span></dd>
+            </div>
+          </dl>
+          <p class="step-banner" id="prePlanBanner" data-tone="neutral">--</p>
+        </div>
+
+        <div class="step-card" aria-labelledby="step2Title">
+          <div class="step-head">
+            <h3 id="step2Title">Step 2 · Post-Plan QA Check (After GammaPlan)</h3>
+            <span class="micro" id="candidateSourceLabel">Recorded plan</span>
+          </div>
+
+          <div class="slider-row">
+            <label for="candidateNumber" class="slider-label">Candidate Plan Cochlear Mean</label>
+            <div class="slider-input-group">
+              <input type="number" id="candidateNumber" min="0" max="8" step="0.01" placeholder="Enter Gy">
+              <span class="unit">Gy</span>
+              <button type="button" class="btn btn-secondary" id="resetCandidateBtn">Reset</button>
+            </div>
+          </div>
+          <input type="range" id="candidateSlider" min="0" max="8" step="0.01" value="0" aria-label="Candidate plan cochlear mean dose slider in Gy">
+
+          <div class="ruler" aria-hidden="true">
+            <div class="track" id="doseTrack">
+              <div class="fill" id="doseFill"></div>
+              <span class="marker expected" id="markerExpected" title="Expected mean"></span>
+              <span class="marker bound" id="markerBound" title="80% anatomy upper bound"></span>
+              <span class="marker ref" id="markerRef" title="4.00 Gy reference"></span>
+            </div>
+            <div class="ticks">
+              <span>0</span><span>2</span><span>4</span><span>6</span><span>8 Gy</span>
+            </div>
+            <div class="ruler-key">
+              <span><i class="key-dot"></i>Expected mean</span>
+              <span><i class="key-dash"></i>80% upper bound</span>
+              <span><i class="key-ref"></i>4.00 Gy reference</span>
+            </div>
+          </div>
+
+          <div class="verdict-grid">
+            <div class="verdict-card" id="fixedRuleCard" data-tone="neutral">
+              <span class="verdict-kicker">Hospital 4.00 Gy Rule</span>
+              <strong class="verdict-label" id="fixedRuleLabel">--</strong>
+              <span class="verdict-delta" id="fixedRuleDelta">--</span>
+            </div>
+            <div class="verdict-card" id="cochlearRuleCard" data-tone="neutral">
+              <span class="verdict-kicker">CochleAR Anatomy Check</span>
+              <strong class="verdict-label" id="cochlearRuleLabel">--</strong>
+              <span class="verdict-delta" id="cochlearRuleDelta">--</span>
+            </div>
+          </div>
+
+          <p class="verdict-summary" id="verdictSummary" aria-live="polite"></p>
+        </div>
+      </section>
+    </div>
+
+    <div class="lower-grid">
+      <section class="panel" aria-labelledby="cohortTitle">
+        <div class="panel-head">
+          <div>
+            <h2 id="cohortTitle">Historical Cohort Context</h2>
+            <p class="micro">142 Queen Square plans · D_mean (Gy) vs min tumor-cochlea gap (mm)</p>
+          </div>
+          <span class="micro" id="cohortLegend">Bracket: expected to 80% bound</span>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="cohortCanvas" role="img" aria-label="Scatter plot of 142 historical plans with active case bound bracket and three nearest anatomical twins"></canvas>
+        </div>
+        <div class="twins-bar" id="twinsBar"></div>
+      </section>
+
+      <section class="panel side-panel" aria-labelledby="benchTitle">
+        <div class="panel-head">
+          <div>
+            <h2 id="benchTitle">Model Benchmark &amp; Clinical Scope</h2>
+            <p class="micro">5-fold out-of-fold MAE (Gy), lower is better</p>
+          </div>
+        </div>
+        <div class="bench-list" id="benchList"></div>
+        <ul class="scope-list">
+          <li><strong>Retrospective data:</strong> 142 Queen Square TMR10 (water-equivalent) plans; 26 plans exceed 4.00 Gy.</li>
+          <li><strong>Review prompt only:</strong> Highlights plans warranting a second look in GammaPlan. Predicts historical planning practice, not hearing outcomes.</li>
+          <li><strong>Path to clinic:</strong> Requires multi-center external validation, contouring consistency checks, and formal AAPM TG-178 QA review.</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="wrap site-foot">
+    <span>Research prototype · Retrospective historical cases · Zero external runtime requests</span>
+    <span>TCIA Vestibular-Schwannoma-SEG (Shapey et al., 2021) · CC BY 4.0</span>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>
