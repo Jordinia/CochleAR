@@ -49,7 +49,8 @@ import gcag_l0_check as g0  # noqa: E402
 from pointnet_l0_check import (  # noqa: E402
     DEFAULT_BATCH_SIZE, DEFAULT_DROPOUT, DEFAULT_INNER_VAL_FRAC, DEFAULT_JITTER_MM, DEFAULT_LR, DEFAULT_MAX_EPOCHS,
     DEFAULT_PATIENCE, DEFAULT_ROT_DEG, DEFAULT_WEIGHT_DECAY, LEAKAGE_RATIO_LIMIT, N_COCHLEA_PTS, N_TUMOUR_PTS,
-    SHUFFLE_SEED, augment_batch_mm, count_params, inner_split_indices, scale_points, seed_everything,
+    SHUFFLE_SEED, augment_batch_mm, count_params, inner_split_indices, make_checkpoint, save_checkpoint, scale_points,
+    seed_everything,
 )
 from cochlear_dose.baselines import F_GEOM  # noqa: E402
 from cochlear_dose.stats import paired_bootstrap_ci  # noqa: E402
@@ -172,6 +173,7 @@ def train_v2(cfg, points_all, glob_all, y_norm, rx_gy, node_norm, gap_all, nmri_
     out["te_node_gy"] = node.cpu().numpy() * rx_gy[te_idx, None] if node is not None else None
     out["gate_gap"] = float(torch.tanh(model.alpha_gap).item()) if cfg.get("mri_gap") else float("nan")
     out["gate_points"] = float(torch.tanh(model.alpha_points).item()) if cfg.get("mri_points") else float("nan")
+    out["checkpoint"] = make_checkpoint(model, xyz_scale, curv_mean, curv_std, g_scaler, config=dict(cfg))
     return out
 
 
@@ -202,6 +204,8 @@ def run_arm(arm, data, folds, seeds, device, max_epochs, patience, out_dir, y_no
                 r = train_v2(ARMS[arm], pts, g_arm, y_norm, rx, node, data["gap"], data["nmri"], tr, te,
                              data["min_dist"], seed, device, max_epochs, patience)
             preds[te, si] = r["te_pred_gy"]
+            if out_dir is not None and arm != "gcag_rerun":   # gcag_rerun = job 94, saved by gcag_l0_check.py
+                save_checkpoint(out_dir / "weights", arm, f, s, r, F_GEOM[:1] if ARMS[arm].get("glob") == "rx" else F_GEOM)
             attn[te] += r["te_attn"] / len(seeds)
             if r["te_node_gy"] is not None:
                 node_acc += r["te_node_gy"] / len(seeds)

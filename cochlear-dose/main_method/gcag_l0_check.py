@@ -63,6 +63,8 @@ from pointnet_l0_check import (  # noqa: E402
     augment_batch_mm,
     count_params,
     inner_split_indices,
+    make_checkpoint,
+    save_checkpoint,
     scale_points,
     seed_everything,
 )
@@ -184,10 +186,12 @@ def train_one_fold_seed(
         "train_mae_gy": tr_mae_gy,
         "inner_val_mae_gy": val_mae_gy,
         "n_params": count_params(model),
+        "checkpoint": make_checkpoint(model, xyz_scale, curv_mean, curv_std, g_scaler),
     }
 
 
-def run_gcag_cv(points_all, glob_all, y_norm, rx_gy, folds, min_dist, seeds, device, max_epochs, patience):
+def run_gcag_cv(points_all, glob_all, y_norm, rx_gy, folds, min_dist, seeds, device, max_epochs, patience,
+                weights_dir=None, weights_name=None, glob_columns=None):
     """5-fold CV x seeds; returns OOF seed matrix, per-fold stats, param count, and attention (n, seeds, 256)."""
     n = len(y_norm)
     seed_preds = np.full((n, len(seeds)), np.nan, dtype=np.float64)
@@ -206,6 +210,8 @@ def run_gcag_cv(points_all, glob_all, y_norm, rx_gy, folds, min_dist, seeds, dev
             )
             seed_preds[te_idx, si] = res["te_pred_gy"]
             seed_attn[te_idx, si, :] = res["te_attn"]
+            if weights_dir is not None:
+                save_checkpoint(weights_dir, weights_name, f, s, res, glob_columns)
             f_tr_maes.append(res["train_mae_gy"])
             f_val_maes.append(res["inner_val_mae_gy"])
             f_epochs.append(res["best_epoch"])
@@ -490,6 +496,8 @@ def main():
         smat, fstats, n_params, attn_seed = run_gcag_cv(
             points, glob_by_arm[arm_name], y_norm, rx_gy, folds, d_min,
             seeds=seeds, device=device, max_epochs=args.max_epochs, patience=args.patience,
+            weights_dir=out_dir / "weights", weights_name="gcag" if arm_name == "GCAG_L0_FGEOM" else "gcag_points_only",
+            glob_columns=ARM_GLOBAL_COLUMNS[arm_name],
         )
         arm_preds[arm_name] = smat
         arm_params[arm_name] = n_params

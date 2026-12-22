@@ -37,6 +37,11 @@ JR = ROOT.parent                        # Jordhie's repo (datasets/, scripts/, s
 RUNS = HERE / "runs"
 ONE_THREAD = {"OMP_NUM_THREADS": "1", "MKL_NUM_THREADS": "1"}   # what the GCAG v2 and PointNet++ launchers set
 
+# The MRI bias correction (N4, SimpleITK) gives slightly different values (about 1e-6) for different thread counts, and
+# that is enough to change a trained model. Pin the thread count each original job had: job 96 ran with 8 CPUs, job 103 with 16.
+ITK_8 = {"ITK_GLOBAL_DEFAULT_NUMBER_OF_THREADS": "8"}
+ITK_16 = {"ITK_GLOBAL_DEFAULT_NUMBER_OF_THREADS": "16"}
+
 # the 9 files of Jordhie's repo our code reads; our results were made at his commit e45ea5f
 JR_INPUTS = ["datasets/geometry_features_v2_coherent_edt_ibsi_142.csv", "datasets/patient_feature_inventory_142.csv",
              "evaluation/geometry-audit-v2-coherent-comparison.csv", "evaluation/geometry-audit-v2-dose-validation-142.csv",
@@ -62,10 +67,10 @@ def steps(data, workers):
         ("job94_gcag", [["main_method/gcag_l0_check.py", "--repo", R, "--clouds-npz", c92, "--job92-oof", o92, "--out", "{out}"]],
          "main_method/results/gcag_l0_job94", {}),
         ("job96_pointnet_mri", [["main_method/pointnet_ablation_check.py", "--repo", R, "--clouds-npz", c92, "--job92-oof", o92,
-                                 "--run-c2", "--data", D, "--out", "{out}", "--workers", W]], "experiments/05_mri_pointnet/results", {}),
+                                 "--run-c2", "--data", D, "--out", "{out}", "--workers", W]], "experiments/05_mri_pointnet/results", ITK_8),
         ("job103_gcag_inputs", [["main_method/gcag_inputs_check.py", "--data", D, "--repo", R, "--cloud-npz", c92,
                                  "--mri96-npz", "{run:job96_pointnet_mri}/mri_point_channels_142.npz", "--out", "{out}", "--workers", W]],
-         "main_method/results/gcag_inputs_job103", {}),
+         "main_method/results/gcag_inputs_job103", ITK_16),
         ("job105_gcag_improved_mri", [gv2 + ["--arms", "gcag_rerun,gcag_plus,gcag_plus_mri", "--shuffle-control"]],  # only job 105 ran the control
          "experiments/08_gcag_improved_mri/results/job105", ONE_THREAD),
         ("jobs106_107_gcag_parts", [gv2 + ["--arms", "gcag_rerun,gcag_summary_only,gcag_pointdose_only"]],
@@ -181,6 +186,34 @@ SKIP_KEY = re.compile(r"((^|_)(sec|secs|path|file|folder|dir|host|node|date|comm
                       r"workers)$|job_id|minutes|seconds|elapsed|runtime|(^|_)time(_|$))", re.I)
 # differences this small are floating-point noise between machines (some saved files were made on a laptop)
 FLOAT_NOISE = 1e-9
+
+# One run is known not to be bit-exact on GPU: it changed in each of two server reruns (2026-12-22, HANDOFF.md section 7).
+# step -> (prediction columns allowed to drift, reason). Everything else in these steps must still be exact,
+# and the 5-seed ensemble MAE of the drifting model must stay within KNOWN_MAE_TOL of the committed one.
+KNOWN_NONEXACT = {
+    "pointnet2": ("pred_pointnet2", "PointNet++ is not bit-exact on GPU (likely torch.gather in training)"),
+}
+KNOWN_MAE_TOL = 0.02   # Gy; a third of the smallest gain 142 patients can detect (0.06 Gy)
+
+
+def apply_known(name, rows, cols):
+    """Relabel FAIL rows of a known non-exact step as KNOWN DIFF if only the expected model drifted, and only a little."""
+    if name not in KNOWN_NONEXACT:
+        return
+    prefix, reason = KNOWN_NONEXACT[name]
+    step_cols = [c for c in cols if c["step"] == name]
+    others_exact = all(c["identical"] for c in step_cols if not c["column"].startswith(prefix))
+    ens = [c for c in step_cols if c["column"] == prefix + "_ens"]
+    small = bool(ens) and all(abs(c["MAE rerun (Gy)"] - c["MAE committed (Gy)"]) <= KNOWN_MAE_TOL for c in ens)
+    for r in rows:
+        if r["step"] == name and r["result"] == "FAIL":
+            if others_exact and small:
+                d = ens[0]
+                r["result"] = "KNOWN DIFF"
+                r["detail"] = (f"{r['detail']}; {reason}; ensemble MAE {d['MAE committed (Gy)']:.4f} -> {d['MAE rerun (Gy)']:.4f} Gy "
+                               f"(within {KNOWN_MAE_TOL} Gy)")
+            else:
+                r["detail"] += f"; known non-exact step, but the drift is larger than expected or other columns changed"
 SKIP_LINE = re.compile(r"(/home/|/Users/|/private/|/tmp/|/scratch/|\b\d+(\.\d+)? ?(sec|s|min)\b|elapsed|took|SLURM_JOB_ID|pid )", re.I)
 
 
@@ -316,6 +349,7 @@ def main():
             continue
         n = len(rf)
         compare_step(name, committed, rf, rc, args.tol)
+        apply_known(name, rf, rc)
         if len(rf) == n:
             rf.append({"step": name, "file": "", "result": "FAIL", "detail": "no output file to compare"})
     files, cols = pd.DataFrame(rf), pd.DataFrame(rc)
@@ -323,8 +357,10 @@ def main():
     cols.to_csv(RUNS / "report_columns.csv", index=False)
     n_fail = int((files["result"] == "FAIL").sum())
     n_noise = int((files["result"] == "PASS (float noise)").sum())
+    n_known = int((files["result"] == "KNOWN DIFF").sum())
     lines = ["# Reproduction report", "", f"Compared {len(files)} files ({len(cols)} prediction columns): "
-             f"{len(files) - n_fail - n_noise} PASS (exact), {n_noise} PASS (float noise below {FLOAT_NOISE:g}), {n_fail} FAIL. "
+             f"{len(files) - n_fail - n_noise - n_known} PASS (exact), {n_noise} PASS (float noise below {FLOAT_NOISE:g}), "
+             f"{n_known} KNOWN DIFF (runs known not to be bit-exact, within {KNOWN_MAE_TOL} Gy), {n_fail} FAIL. "
              f"Tolerance {args.tol}.", "",
              "| step | file | result | detail |", "|---|---|---|---|"]
     lines += [f"| {r.step} | {r.file} | {r.result} | {r.detail} |" for r in files.itertuples()]

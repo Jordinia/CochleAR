@@ -81,6 +81,8 @@ def run_folds(data, run_folds, n_seeds, device, max_epochs, patience, out):
                                        data["min_dist"], seed=seed, device=device, max_epochs=max_epochs,
                                        patience=patience)
             preds[:, s] = r["te_pred_gy"]
+            if out is not None:
+                p0.save_checkpoint(out / "weights", "pointnet2", f, s, r, F_GEOM)
             row = {"fold": f, "seed": seed, "best_epoch": r["best_epoch"], "n_params": r["n_params"],
                    "test_mae_gy": round(float(np.abs(r["te_pred_gy"] - data["y"][te]).mean()), 4),
                    "inner_val_mae_gy": round(r["inner_val_mae_gy"], 4), "sec": round(time.time() - t0, 1)}

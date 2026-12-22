@@ -204,7 +204,7 @@ def train_one(torch, arm, Xd, Td, Wd, yd, folds, fold, seed, dev, epochs):
             best_state = {k: v.detach().clone() for k, v in model.state_dict().items()}
     model.load_state_dict(best_state)
     cm_te, maps_te = predict(te)
-    return te, cm_te.float().cpu().numpy(), maps_te.float().cpu().numpy(), best_ep, best
+    return te, cm_te.float().cpu().numpy(), maps_te.float().cpu().numpy(), best_ep, best, best_state
 
 
 # ---------------------------------------------------------------- analysis
@@ -300,8 +300,12 @@ def run_part(torch, arm, seed, Xd, Td, Wd, yd, y, rx, folds, run_folds, dev, epo
     done, log = [], []
     for fold in run_folds:
         t1 = time.time()
-        te, cm, mp, best_ep, best_va = train_one(torch, arm, Xd, Td, Wd, yd, folds, fold, seed, dev, epochs)
+        te, cm, mp, best_ep, best_va, best_state = train_one(torch, arm, Xd, Td, Wd, yd, folds, fold, seed, dev, epochs)
         pred[te] = cm * rx[te]
+        (out / "weights").mkdir(exist_ok=True)
+        torch.save({"model": f"unet_{arm}", "fold": fold, "seed": seed, "best_epoch": best_ep,
+                    "state_dict": {k: v.cpu() for k, v in best_state.items()}},   # inputs: build_arrays (no fitted scaling)
+                   out / "weights" / f"unet_{arm}_f{fold}_s{seed}.pt")
         mp_sum[te] = mp.astype(np.float16)
         done.append(fold)
         row = {"arm": arm, "seed": seed, "fold": fold, "best_epoch": best_ep,

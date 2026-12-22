@@ -60,8 +60,10 @@ from pointnet_l0_check import (  # noqa: E402
     build_point_cloud_from_masks,
     count_params,
     inner_split_indices,
+    make_checkpoint,
     make_pointnet_class,
     run_variant_cv,
+    save_checkpoint,
     scale_points,
     seed_everything,
 )
@@ -152,10 +154,11 @@ def train_c0_one_fold_seed(
         "train_mae_gy": tr_mae_gy,
         "inner_val_mae_gy": val_mae_gy,
         "n_params": count_params(model),
+        "checkpoint": make_checkpoint(model, None, None, None, g_scaler),
     }
 
 
-def run_c0_cv(glob_all, y_norm, rx_gy, folds, min_dist, seeds, device, max_epochs, patience):
+def run_c0_cv(glob_all, y_norm, rx_gy, folds, min_dist, seeds, device, max_epochs, patience, weights_dir=None):
     n = len(y_norm)
     seed_preds = np.full((n, len(seeds)), np.nan, dtype=np.float64)
     fold_stats = []
@@ -170,6 +173,8 @@ def run_c0_cv(glob_all, y_norm, rx_gy, folds, min_dist, seeds, device, max_epoch
                 seed=100 * f + s + 42, device=device, max_epochs=max_epochs, patience=patience,
             )
             seed_preds[te_idx, si] = res["te_pred_gy"]
+            if weights_dir is not None:
+                save_checkpoint(weights_dir, "network_19geo_only", f, s, res, F_GEOM)
             f_tr.append(res["train_mae_gy"])
             f_val.append(res["inner_val_mae_gy"])
             f_ep.append(res["best_epoch"])
@@ -301,10 +306,14 @@ def train_c2_one_fold_seed(
         "learned_alpha": learned_alpha,
         "learned_tanh_alpha": math.tanh(learned_alpha),
         "n_params": count_params(model),
+        "checkpoint": make_checkpoint(model, xyz_scale, curv_mean, curv_std, g_scaler,
+                                      mri_mean=torch.tensor(mri_mean), mri_std=torch.tensor(mri_std),
+                                      tse_mean=torch.tensor(tse_scaler.mean_), tse_scale=torch.tensor(tse_scaler.scale_)),
     }
 
 
-def run_c2_cv(points_all, glob_all, mri_all, is_tse_all, y_norm, rx_gy, folds, min_dist, seeds, device, max_epochs, patience):
+def run_c2_cv(points_all, glob_all, mri_all, is_tse_all, y_norm, rx_gy, folds, min_dist, seeds, device, max_epochs, patience,
+              weights_dir=None):
     n = len(y_norm)
     seed_preds = np.full((n, len(seeds)), np.nan, dtype=np.float64)
     fold_stats = []
@@ -320,6 +329,8 @@ def run_c2_cv(points_all, glob_all, mri_all, is_tse_all, y_norm, rx_gy, folds, m
                 seed=100 * f + s + 42, device=device, max_epochs=max_epochs, patience=patience,
             )
             seed_preds[te_idx, si] = res["te_pred_gy"]
+            if weights_dir is not None:
+                save_checkpoint(weights_dir, "pointnet_mri", f, s, res, F_GEOM)
             f_tr.append(res["train_mae_gy"])
             f_val.append(res["inner_val_mae_gy"])
             f_ep.append(res["best_epoch"])
@@ -758,6 +769,7 @@ def main():
     c0_seeds, c0_fstats, c0_params = run_c0_cv(
         glob_B, y_norm, rx_gy, folds, d_min,
         seeds=seeds, device=device, max_epochs=args.max_epochs, patience=args.patience,
+        weights_dir=out_dir / "weights",
     )
     arm_preds["C0_HeadOnly"] = c0_seeds
     arm_params["C0_HeadOnly"] = c0_params
@@ -796,6 +808,7 @@ def main():
         c2_seeds, c2_fstats, c2_params, c2_alphas = run_c2_cv(
             points, glob_B, mri_arr, is_tse, y_norm, rx_gy, folds, d_min,
             seeds=seeds, device=device, max_epochs=args.max_epochs, patience=args.patience,
+            weights_dir=out_dir / "weights",
         )
         arm_preds["C2_Points_MRI"] = c2_seeds
         arm_params["C2_Points_MRI"] = c2_params

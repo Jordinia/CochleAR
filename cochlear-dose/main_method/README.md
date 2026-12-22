@@ -19,7 +19,7 @@ Mean absolute error (MAE) of the cochlear mean dose, out of fold, 142 patients, 
 | Related model | PointNet: points + 19 geo | `B_Points_Rx_FGEOM`, `B_rerun` | 92, 93 | `results/pointnet_l0_job92` | 0.57277 |
 | PointNet ablation | points only | `A_Points_Rx` | 92 | `results/pointnet_l0_job92` | 0.706 |
 | PointNet ablation | 19 geo only, no points | `C0_HeadOnly` | 93 | `results/pointnet_ablation_job93` | 0.67046 |
-| Related model | PointNet++: points + 19 geo | `pointnet2` | 121 (120 = quick test) | `results/pointnet2` | 0.596 |
+| Related model | PointNet++: points + 19 geo | `pointnet2` | 121 (120 = quick test) | `results/pointnet2` | 0.596 (not bit-exact on rerun, see below) |
 
 Earlier reruns of PointNet (job 93) and GCAG (jobs 105 to 108) matched these numbers exactly, so an exact match is the pass test after any change.
 Baselines for comparison (same folds): Gaussian process (19 geo) 0.624, Elastic Net, normalized (19 geo) 0.626, median guess 0.758; their predictions are in `results/pointnet_ablation_job93/ablation_oof_predictions.csv`.
@@ -58,6 +58,8 @@ Notes:
 - Shuffled-label controls check for leakage (PointNet job 92, GCAG job 105).
 
 ## Things to know before changing code
+
+- PointNet++ is not bit-exact on the GPU (likely `torch.gather`; not verified): its predictions changed in each of two full reruns. The first gave an ensemble MAE of 0.5952 Gy instead of 0.5959 Gy. Every other model in this folder reproduces exactly. See `verification/README.md`.
 
 - Do not install scikit-image. Surfaces are built by `cochlear_dose/geometry.py` `extract_surface(backend="auto")`, which uses marching cubes when scikit-image is installed and the "flux_faces" method otherwise. Every server run used flux_faces (job 92 log: `backends: {'flux_faces': 142}`); with scikit-image the point clouds, and so every result, change.
 

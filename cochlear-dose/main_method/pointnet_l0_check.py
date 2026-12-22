@@ -288,6 +288,27 @@ def inner_split_indices(tr_idx, min_dist, val_frac, rng):
     return tr_idx[in_tr_rel], tr_idx[in_val_rel]
 
 
+def make_checkpoint(model, xyz_scale, curv_mean, curv_std, g_scaler, **extra):
+    """Best weights plus the inner-train scaling needed to use them (output = dose / Rx; multiply by Rx for Gy)."""
+    import torch
+    return {
+        "state_dict": {k: v.detach().cpu().clone() for k, v in model.state_dict().items()},
+        "xyz_scale": xyz_scale, "curv_mean": curv_mean, "curv_std": curv_std,
+        "glob_mean": torch.tensor(g_scaler.mean_), "glob_scale": torch.tensor(g_scaler.scale_),
+        **extra,
+    }
+
+
+def save_checkpoint(weights_dir, model_name, fold, seed_idx, res, glob_columns):
+    """Save one fold x seed network as <model_name>_f<fold>_s<seed_idx>.pt (torch.load gives a plain dict)."""
+    import torch
+    weights_dir = Path(weights_dir)
+    weights_dir.mkdir(parents=True, exist_ok=True)
+    torch.save({"model": model_name, "fold": fold, "seed": 100 * fold + seed_idx + 42, "glob_columns": list(glob_columns),
+                "best_epoch": res["best_epoch"], **res["checkpoint"]},
+               weights_dir / f"{model_name}_f{fold}_s{seed_idx}.pt")
+
+
 def train_one_fold_seed(
     points_all, glob_all, y_norm, rx_gy, tr_idx, te_idx, min_dist,
     seed, device, max_epochs=DEFAULT_MAX_EPOCHS, patience=DEFAULT_PATIENCE,
@@ -384,12 +405,13 @@ def train_one_fold_seed(
         "train_mae_gy": tr_mae_gy,
         "inner_val_mae_gy": val_mae_gy,
         "n_params": count_params(model),
+        "checkpoint": make_checkpoint(model, xyz_scale, curv_mean, curv_std, g_scaler),
     }
 
 
 def run_variant_cv(
     points_all, glob_all, y_norm, rx_gy, folds, min_dist,
-    seeds, device, max_epochs, patience,
+    seeds, device, max_epochs, patience, weights_dir=None, weights_name=None, glob_columns=None,
 ):
     """Run 5-fold CV x seeds for one variant, returning OOF seed matrix and per-fold diagnostics."""
     n = len(y_norm)
@@ -408,6 +430,8 @@ def run_variant_cv(
                 seed=run_seed, device=device, max_epochs=max_epochs, patience=patience,
             )
             seed_preds[te_idx, si] = res["te_pred_gy"]
+            if weights_dir is not None:
+                save_checkpoint(weights_dir, weights_name, f, s, res, glob_columns)
             f_tr_maes.append(res["train_mae_gy"])
             f_val_maes.append(res["inner_val_mae_gy"])
             f_epochs.append(res["best_epoch"])
@@ -527,6 +551,9 @@ def analyse(df, points, out_dir, args, cloud_meta=None):
         seed_preds, fold_stats, n_params = run_variant_cv(
             points, g_mat, y_norm, rx_gy, folds, d_min,
             seeds=seeds, device=device, max_epochs=args.max_epochs, patience=args.patience,
+            weights_dir=out_dir / "weights",
+            weights_name="pointnet" if vname == "B_Points_Rx_FGEOM" else "pointnet_points_only",
+            glob_columns=F_GEOM if vname == "B_Points_Rx_FGEOM" else ["rx_gy"],
         )
         ens_pred = seed_preds.mean(axis=1)
         pt_seed_std = seed_preds.std(axis=1, ddof=0)

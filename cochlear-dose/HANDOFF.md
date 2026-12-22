@@ -106,7 +106,8 @@ The CPU-only analyses (`experiments/09` to `13`, most of `10_clinical`) need no 
 - scikit-learn 1.9.1 was used for every baseline; other versions may change the Elastic Net and Gaussian process numbers.
 - Do not install scikit-image: `extract_surface(backend="auto")` then switches from the "flux_faces" surface method (used by every server run) to marching cubes, which changes the point clouds and all model results.
 - Reruns on a different machine can differ in the 7th decimal (checked: at most 0.0000007 Gy for experiment 02).
-- PointNet++ replaces PointNet's model class at runtime; see "Things to know" in `main_method/README.md`.
+- PointNet++ is not bit-exact on the GPU. Two full server reruns (2026-12-22) each gave different predictions from the committed ones and from each other (largest change for one patient: 1.2 Gy, then 3.2 Gy). In the first rerun the 5-seed ensemble MAE was 0.5952 Gy against 0.5959 committed, so the conclusion holds: no better than PointNet (0.573 Gy). Likely cause (not verified): `torch.gather` in GPU training. `verification/reproduce_all.py` reports it as KNOWN DIFF as long as only that model changes and its ensemble MAE stays within 0.02 Gy.
+- The MRI bias correction (N4 in SimpleITK) depends on the number of CPU threads: the same thread count always gives the same values, but 8 and 16 threads differ by about 1e-6 (checked on a synthetic image). That is enough to change a trained model. Job 96 (PointNet + T2 MRI) ran with 8 CPUs; both reruns used 16 and gave the same largest differences from the committed files, with an ensemble MAE of 0.5792 Gy instead of 0.5884. MRI adds nothing either way. `reproduce_all.py` now pins 8 threads for job 96 and 16 for job 103; that this makes job 96 match exactly is not verified on the server yet.
 - Large arrays are not in git (`*.npz`, DICOM). Where they live on the server: point clouds (job 92), MRI point values (job 96), dose cubes (jobs 98, 99), U-Net maps (job 101), GCAG inputs (job 103), per-fold model parts (jobs 105 to 108, PointNet++), fundus QA slices.
 - Old to new paths (the research log and old run logs use the old ones):
 
@@ -137,7 +138,7 @@ The CPU-only analyses (`experiments/09` to `13`, most of `10_clinical`) need no 
 - No undefined names in any file.
 - All 18 CPU-only outputs (`experiments/02`, `03`, `09` to `13`, every script in `10_clinical`) were rerun from the new layout and match the saved results byte for byte (02 to within 0.0000007 Gy).
 - To check everything on the server, including all GPU jobs and every seed: `sbatch verification/reproduce_all.slurm` (see `verification/README.md`). `verification/verify_results.ipynb` recomputes every reported MAE from the committed predictions and shows that repeated GPU training was bit-exact.
-- Not yet rerun after the move: the GPU training jobs (`main_method`, `05`, `07`, `08`) and the jobs that read DICOM (`00`, `01`, `03`, `04`, `06`, `14`, `15`). Their code is unchanged apart from imports and paths.
+- Server rerun of everything after the move (2026-12-22, twice, 98 files compared): 88 identical to the last digit, 2 within float noise (files first made on a laptop), 8 different: 3 from PointNet++ and 5 from the PointNet + MRI arm, both explained in section 7. The main method (GCAG, its ablation, PointNet) and every other experiment reproduced exactly both times.
 
 ## 9. Who to ask
 
