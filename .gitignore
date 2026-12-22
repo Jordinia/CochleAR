@@ -6,7 +6,6 @@ data/
 *.npy
 *.nii
 *.nii.gz
-*.pt
 *.pth
 *.ckpt
 *.h5
@@ -26,5 +25,6 @@ build/
 .venv/
 venv/
 .env
+env-*/
 .DS_Store
 Thumbs.db
