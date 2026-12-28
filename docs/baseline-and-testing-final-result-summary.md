@@ -42,7 +42,7 @@ All models trained and evaluated strictly out-of-fold across `fold 0..4` (`5`-fo
 
 ## 2. Final Deep Learning, Transfer Learning & Hybrid Model Testing
 
-Pure voxel 3D CNNs (`D1`–`D4`, `M2`–`M3`) read 3D tensor caches directly ([`evaluation/phase2/phase2_master_comparison_142.csv`](../evaluation/phase2/phase2_master_comparison_142.csv)). Hybrid CNNs (`H1`, `H2`) were trained across 3 seeds × 5 folds on 4 × AMD R9700 GPUs using the coherent ElasticNet base predictions ([`evaluation/hybrid_v2_comparison_142.csv`](../evaluation/hybrid_v2_comparison_142.csv)).
+Pure voxel 3D CNNs (`D1`–`D4`, `M2`–`M3`) read 3D tensor caches directly ([`evaluation/dl_master_comparison_142.csv`](../evaluation/dl_master_comparison_142.csv)). Hybrid CNNs (`H1`, `H2`) were trained across 3 seeds × 5 folds on 4 × AMD R9700 GPUs using the coherent ElasticNet base predictions ([`evaluation/hybrid_v2_comparison_142.csv`](../evaluation/hybrid_v2_comparison_142.csv)).
 
 | Model | Reference / Architecture | Inputs | Seeds × Folds | OOF MAE (`Gy`) | RMSE (`Gy`) | $R^2$ | AUROC `>4 Gy` | Sens / Spec `>4 Gy` |
 | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -84,8 +84,8 @@ The numbers in Table 2 are sorted by MAE, which hides the paired comparisons. Gr
 | **Resolution (`1.0 mm` vs. `0.5 mm`, no MRI, 3-seed)** | `D1` `1.0 mm`: `0.6085` | `D3` `0.5 mm`: `0.6255` | `+0.0170` worse |
 | **Resolution (`1.0 mm` vs. `0.5 mm`, `T1+T2`, 3-seed)** | `D2` `1.0 mm`: `0.6437` | `D4` `0.5 mm`: `0.6901` | `+0.0464` worse |
 
-- **Not yet ablated on 3D CNNs:** We have not run a tumor-volume-removed CNN ablation (unlike Elastic Net), and `D5`, `D6`, and SDM channel variants (`D1_masks_tvsdm_s42`: `0.5873 Gy`; `D1_masks_only_s42`: `0.6346 Gy`) are single-seed (`s42`) only in [`phase2_master_comparison_142.csv`](../evaluation/phase2/phase2_master_comparison_142.csv).
-- **Source:** `D1`–`D6` and `M1`–`M3` come from [`evaluation/phase2/phase2_master_comparison_142.csv`](../evaluation/phase2/phase2_master_comparison_142.csv); `H1`/`H2` come from [`evaluation/hybrid_v2_comparison_142.csv`](../evaluation/hybrid_v2_comparison_142.csv).
+- **Not yet ablated on 3D CNNs:** We have not run a tumor-volume-removed CNN ablation (unlike Elastic Net), and `D5`, `D6`, and SDM channel variants (`D1_masks_tvsdm_s42`: `0.5873 Gy`; `D1_masks_only_s42`: `0.6346 Gy`) are single-seed (`s42`) only in [`dl_master_comparison_142.csv`](../evaluation/dl_master_comparison_142.csv).
+- **Source:** `D1`–`D6` and `M1`–`M3` come from [`evaluation/dl_master_comparison_142.csv`](../evaluation/dl_master_comparison_142.csv); `H1`/`H2` come from [`evaluation/hybrid_v2_comparison_142.csv`](../evaluation/hybrid_v2_comparison_142.csv).
 
 ---
 

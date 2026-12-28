@@ -44,7 +44,7 @@ DEFAULT_BASE = Path(__file__).resolve().parents[1]
 CANONICAL_FROZEN_SHA256 = {
     "datasets/patient_feature_inventory_142.csv": "e5887d4b85564409feb1678fe6d1345559fe2ca402c6950d496c92c2f1c06ee9",
     "evaluation/classical_v2_oof_142.csv": "db0e45d8aafa16c88c985c29f257b5db5582e08677c2dc5fc11e563019cd0494",
-    "evaluation/phase2/phase2_master_oof_142.csv": "6710320e433584dddf3ca1b56cdf35957a738f13ffdb11a7a22966883cc60a2f",
+    "evaluation/dl_master_oof_142.csv": "6710320e433584dddf3ca1b56cdf35957a738f13ffdb11a7a22966883cc60a2f",
 }
 
 F_DIST = ["min_dist_mm", "rx_gy"]
@@ -944,11 +944,11 @@ def run_benchmark(base: Path, out_dir: Path):
 
     # Check exact diff against stored OOF artifacts with patient-keyed validate="one_to_one"
     stored_v2 = pd.read_csv(base / "evaluation" / "classical_v2_oof_142.csv")
-    stored_p2 = pd.read_csv(base / "evaluation" / "phase2" / "phase2_master_oof_142.csv")
+    stored_p2 = pd.read_csv(base / "evaluation" / "dl_master_oof_142.csv")
     repro_rows = []
     for m in (core_models + appendix_models):
         pcol = f"pred_{m}"
-        for src_name, src_df in [("classical_v2_oof_142", stored_v2), ("phase2_master_oof_142", stored_p2)]:
+        for src_name, src_df in [("classical_v2_oof_142", stored_v2), ("dl_master_oof_142", stored_p2)]:
             if pcol not in src_df.columns:
                 continue
             src_cols = ["patient", pcol]
