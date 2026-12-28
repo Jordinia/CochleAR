@@ -63,7 +63,7 @@ def render_zoomed_mri_and_3d(
     tv_polys: list[np.ndarray],
     co_polys: list[np.ndarray],
 ) -> dict[str, Any]:
-    """Render a tight tumor-cochlea axial T1 crop with vector overlays and 3D contour stack."""
+    """Render an axial T1 crop with vector overlays and a 3D contour stack."""
     nz, ny, nx = tv_mask.shape
     dx, dy, _dz = t1_grid["spacing_xyz"]
     M_inv = t1_grid["M_inv"]
@@ -71,10 +71,14 @@ def render_zoomed_mri_and_3d(
     origin = t1_grid["origin"]
 
     co_counts = co_mask.sum(axis=(1, 2))
-    if int(co_counts.max()) > 0:
+    tv_counts = tv_mask.sum(axis=(1, 2))
+    # Prefer the largest cochlear cross-section that also contains tumor.
+    shared = np.where(tv_counts > 0, co_counts, 0)
+    if shared.any():
+        z_best = int(np.argmax(shared))
+    elif co_counts.any():
         z_best = int(np.argmax(co_counts))
     else:
-        tv_counts = tv_mask.sum(axis=(1, 2))
         if int(tv_counts.max()) == 0:
             raise ValueError("Tumor and cochlea masks are empty after rasterization.")
         z_best = int(np.argmax(tv_counts))
@@ -94,7 +98,7 @@ def render_zoomed_mri_and_3d(
         hi = lo + 1.0
     img_u8 = np.clip((img - lo) / (hi - lo) * 255.0, 0, 255).astype(np.uint8)
 
-    # Tight square bounding box in millimeters around cochlea + nearby tumor slices
+    # Keep the anatomy centered unless a scan edge limits the available margin.
     z0, z1 = max(0, z_best - 2), min(nz, z_best + 3)
     slab = (co_mask | tv_mask)[z0:z1]
     if not slab.any():
@@ -106,26 +110,14 @@ def render_zoomed_mri_and_3d(
     cy_px = 0.5 * (y_min_px + y_max_px)
     span_x_mm = (x_max_px - x_min_px + 1.0) * dx
     span_y_mm = (y_max_px - y_min_px + 1.0) * dy
-    # 14 mm padding per side (+28 mm total), at least 40 mm wide for anatomical orientation
-    side_mm = float(max(span_x_mm, span_y_mm, 14.0) + 28.0)
-    side_x_px = side_mm / dx
-    side_y_px = side_mm / dy
-
-    x0 = int(round(cx_px - 0.5 * side_x_px))
-    x1 = int(round(cx_px + 0.5 * side_x_px))
-    y0 = int(round(cy_px - 0.5 * side_y_px))
-    y1 = int(round(cy_px + 0.5 * side_y_px))
-
-    crop_w = max(1, x1 - x0)
-    crop_h = max(1, y1 - y0)
-    crop = np.zeros((crop_h, crop_w), dtype=np.uint8)
-
-    sx0, sx1 = max(0, x0), min(nx, x1)
-    sy0, sy1 = max(0, y0), min(ny, y1)
-    if sx1 > sx0 and sy1 > sy0:
-        crop[sy0 - y0 : sy1 - y0, sx0 - x0 : sx1 - x0] = img_u8[sy0:sy1, sx0:sx1]
-
-    pil_img = Image.fromarray(crop, mode="L").resize((PREVIEW_PX, PREVIEW_PX), Image.Resampling.LANCZOS)
+    height_mm = max(span_x_mm, span_y_mm, 14.0) + 28.0
+    crop_w = min(nx, max(1, round(1.4 * height_mm / dx)))
+    crop_h = min(ny, max(1, round(height_mm / dy)))
+    x0 = min(nx - crop_w, max(0, round(cx_px - (crop_w - 1) / 2)))
+    y0 = min(ny - crop_h, max(0, round(cy_px - (crop_h - 1) / 2)))
+    crop = img_u8[y0:y0 + crop_h, x0:x0 + crop_w]
+    width_px = max(1, round(PREVIEW_PX * crop_w * dx / (crop_h * dy)))
+    pil_img = Image.fromarray(crop).resize((width_px, PREVIEW_PX), Image.Resampling.LANCZOS)
     buf = io.BytesIO()
     pil_img.save(buf, format="PNG", optimize=True)
     image_data_url = "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode("ascii")
@@ -139,8 +131,8 @@ def render_zoomed_mri_and_3d(
                 continue
             coords = [
                 [
-                    round((float(p[0]) - x0) / crop_w * 100.0, 2),
-                    round((float(p[1]) - y0) / crop_h * 100.0, 2),
+                    round((float(p[0]) - x0 + 0.5) / crop_w * 100.0, 2),
+                    round((float(p[1]) - y0 + 0.5) / crop_h * 100.0, 2),
                 ]
                 for p in ijks
             ]
@@ -175,7 +167,15 @@ def render_zoomed_mri_and_3d(
         "available": True,
         "slice_index": int(z_best),
         "slice_count": int(nz),
-        "crop_width_mm": round(side_mm, 2),
+        "crop_width_mm": round(crop_w * dx, 2),
+        "crop_plane": {
+            "origin_lps": [
+                round(float(v), 4)
+                for v in (origin + M @ np.array([x0 - 0.5, y0 - 0.5, float(z_best)], dtype=np.float64))
+            ],
+            "u_lps": [round(float(v), 4) for v in (M @ np.array([float(crop_w), 0.0, 0.0], dtype=np.float64))],
+            "v_lps": [round(float(v), 4) for v in (M @ np.array([0.0, float(crop_h), 0.0], dtype=np.float64))],
+        },
         "image_data_url": image_data_url,
         "outlines": {
             "tumor": _slice_outlines(tv_polys),
@@ -189,11 +189,96 @@ def render_zoomed_mri_and_3d(
     }
 
 
+def render_dose_overlay(
+    dose_map_zyx: np.ndarray,
+    cube_center_lps: np.ndarray,
+    crop_plane: dict[str, list[float]],
+    rx_gy: float,
+    min_display_gy: float = 1.5,
+) -> dict[str, Any]:
+    """Project a 64^3 1 mm predicted dose cube onto the zoomed axial T1 crop plane."""
+    from scipy.ndimage import map_coordinates
+    from skimage.measure import find_contours
+
+    orig = np.asarray(crop_plane["origin_lps"], dtype=np.float64)
+    u_vec = np.asarray(crop_plane["u_lps"], dtype=np.float64)
+    v_vec = np.asarray(crop_plane["v_lps"], dtype=np.float64)
+    center = np.asarray(cube_center_lps, dtype=np.float64)
+
+    u_len = float(np.linalg.norm(u_vec))
+    v_len = float(np.linalg.norm(v_vec))
+    grid_h = 220
+    grid_w = max(80, int(round(grid_h * u_len / max(v_len, 1e-6))))
+
+    a = (np.arange(grid_w, dtype=np.float64) + 0.5) / grid_w
+    b = (np.arange(grid_h, dtype=np.float64) + 0.5) / grid_h
+    aa, bb = np.meshgrid(a, b)
+    lps = orig[None, None, :] + aa[..., None] * u_vec[None, None, :] + bb[..., None] * v_vec[None, None, :]
+    idx = (lps - center[None, None, :]) + 31.5  # 1.0 mm voxels centered at center
+
+    coords = np.array([idx[..., 2].ravel(), idx[..., 1].ravel(), idx[..., 0].ravel()], dtype=np.float64)
+    slc = map_coordinates(dose_map_zyx.astype(np.float32), coords, order=1, mode="constant", cval=0.0).reshape(grid_h, grid_w)
+    slc = np.maximum(0.0, slc)
+
+    # Perceptually clear clinical colorwash: transparent < 1.5 Gy, teal -> amber -> coral-red
+    stops_gy = np.array([min_display_gy, 4.0, max(7.0, 0.65 * float(rx_gy)), max(10.0, float(rx_gy))], dtype=np.float32)
+    stops_rgb = np.array([
+        [37, 150, 190],   # 1.5 Gy cool teal-blue
+        [245, 190, 65],   # 4.0 Gy reference amber
+        [235, 115, 45],   # mid-high orange
+        [215, 45, 55],    # Rx coral-red
+    ], dtype=np.float32)
+
+    rgba = np.zeros((grid_h, grid_w, 4), dtype=np.uint8)
+    vis = slc >= min_display_gy
+    if vis.any():
+        vals = slc[vis]
+        for ch in range(3):
+            rgba[..., ch][vis] = np.clip(np.interp(vals, stops_gy, stops_rgb[:, ch]), 0, 255).astype(np.uint8)
+        alpha = np.interp(vals, [min_display_gy, 4.0, float(rx_gy)], [42.0, 96.0, 128.0])
+        rgba[..., 3][vis] = np.clip(alpha, 0, 140).astype(np.uint8)
+
+    pil_img = Image.fromarray(rgba, mode="RGBA")
+    buf = io.BytesIO()
+    pil_img.save(buf, format="PNG", optimize=True)
+    data_url = "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode("ascii")
+
+    def _contours_pct(level_gy: float) -> list[list[list[float]]]:
+        if float(slc.max()) <= level_gy:
+            return []
+        loops: list[list[list[float]]] = []
+        for c in find_contours(slc, level=level_gy):
+            if len(c) < 6:
+                continue
+            step = max(1, len(c) // 64)
+            sub = c[::step]
+            loops.append([
+                [round(float((pt[1] + 0.5) / grid_w * 100.0), 2), round(float((pt[0] + 0.5) / grid_h * 100.0), 2)]
+                for pt in sub
+            ])
+        return loops
+
+    return {
+        "available": True,
+        "image_data_url": data_url,
+        "isodoses": {
+            "4gy": _contours_pct(4.0),
+            "rx": _contours_pct(float(rx_gy)),
+        },
+        "min_display_gy": min_display_gy,
+        "rx_gy": round(float(rx_gy), 2),
+        "max_gy": round(float(slc.max()), 2),
+        "note": "U-Net prediction",
+    }
+
+
 def extract_from_dicom_dir(
     t1_dir: Path,
     rtss_path: Path,
     rx_gy: float,
     rtdose_path: Path | None = None,
+    include_point_cloud: bool = False,
+    include_unet_cube: bool = False,
 ) -> dict[str, Any]:
     """Run exact v2 geometry pipeline on a validated T1 MR folder and RTSTRUCT."""
     rx_val = float(rx_gy)
@@ -260,7 +345,7 @@ def extract_from_dicom_dir(
     co_polys = [p for _, ps in co_rois for p in ps]
     preview = render_zoomed_mri_and_3d(t1_grid, tv_mask, co_mask, tv_polys, co_polys)
 
-    return {
+    result: dict[str, Any] = {
         "features": features,
         "tv_vol_cc": float(mesh_tv["vol_mesh_cc"]),
         "laterality": str(dir_feats["laterality"]),
@@ -272,6 +357,15 @@ def extract_from_dicom_dir(
         },
         "preview": preview,
     }
+    if include_point_cloud:
+        from webapp.neural_models import extract_point_cloud_from_rtstruct
+
+        result["point_cloud_mm"] = extract_point_cloud_from_rtstruct(rtss_path)
+    if include_unet_cube:
+        from webapp.neural_models import extract_unet_cube_from_rtstruct
+
+        result["unet_cube"] = extract_unet_cube_from_rtstruct(rtss_path)
+    return result
 
 
 def _rtstruct_ref_info(rtss_path: Path) -> tuple[set[str], set[str]]:
@@ -290,7 +384,12 @@ def _rtstruct_ref_info(rtss_path: Path) -> tuple[set[str], set[str]]:
     return ref_series, ref_fors
 
 
-def extract_from_dicom_zip(zip_bytes: bytes, rx_gy: float) -> dict[str, Any]:
+def extract_from_dicom_zip(
+    zip_bytes: bytes,
+    rx_gy: float,
+    include_point_cloud: bool = False,
+    include_unet_cube: bool = False,
+) -> dict[str, Any]:
     """Safely inspect an uploaded DICOM ZIP and run live v2 geometry extraction."""
     t0 = time.perf_counter()
     if not zip_bytes:
@@ -363,6 +462,8 @@ def extract_from_dicom_zip(zip_bytes: bytes, rx_gy: float) -> dict[str, Any]:
                 for_uid = str(getattr(hdr, "FrameOfReferenceUID", "")).strip()
                 rtdoses.append((fpath, for_uid))
 
+        if len(rtdoses) > 1:
+            raise ValueError("Multiple RTDOSE files found. Include only one dose file for the selected plan.")
         if not rtstructs:
             raise ValueError("ZIP archive does not contain an RTSTRUCT DICOM file.")
         if not mr_series:
@@ -416,12 +517,18 @@ def extract_from_dicom_zip(zip_bytes: bytes, rx_gy: float) -> dict[str, Any]:
 
         chosen_rtdose: Path | None = None
         if rtdoses:
-            for d_path, d_for in rtdoses:
-                if chosen_for_uid and d_for == chosen_for_uid:
-                    chosen_rtdose = d_path
-                    break
+            chosen_rtdose, dose_frame = rtdoses[0]
+            if not chosen_for_uid or dose_frame != chosen_for_uid:
+                raise ValueError("The RTDOSE and MR series must share a frame of reference.")
 
-        extracted = extract_from_dicom_dir(mr_clean_dir, chosen_rtss, rx_gy, chosen_rtdose)
+        extracted = extract_from_dicom_dir(
+            mr_clean_dir,
+            chosen_rtss,
+            rx_gy,
+            chosen_rtdose,
+            include_point_cloud=include_point_cloud,
+            include_unet_cube=include_unet_cube,
+        )
         extracted["patient_id"] = patient_label
         extracted["mr_slice_count"] = len(mr_series[chosen_mr_uid])
         extracted["extract_ms"] = round((time.perf_counter() - t0) * 1000.0, 1)
@@ -436,11 +543,15 @@ def get_or_build_cohort_preview(
 ) -> dict[str, Any]:
     """Return cached zoomed MRI + 3D preview JSON, building once from local IDC if available."""
     cache_dir.mkdir(parents=True, exist_ok=True)
-    cache_file = cache_dir / f"{patient_id}.json"
+    cache_file = cache_dir / f"{patient_id}.v3.json"
     if cache_file.exists():
         return json.loads(cache_file.read_text(encoding="utf-8"))
 
     if not (idc_root / patient_id).is_dir() or not modmap_csv.is_file():
+        for fallback in (f"{patient_id}.v2.json", f"{patient_id}.json"):
+            old_cache = cache_dir / fallback
+            if old_cache.exists():
+                return json.loads(old_cache.read_text(encoding="utf-8"))
         return {"available": False}
 
     modmap = load_modmap(modmap_csv)

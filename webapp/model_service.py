@@ -1,7 +1,7 @@
 """Live G3 (Gaussian Process) and G2b (Normalized Elastic Net) model service.
 
 Implements the exact 19-feature coherent v2 geometry specification, outer-fold
-and full-OOF normalized conformal 80% upper bounds, zero-leakage inference routing,
+and full-OOF normalized conformal 80% upper bounds, held-out and ensemble prediction routes,
 and a disabled drop-in slot for future GCAG checkpoint integration.
 """
 
@@ -23,6 +23,17 @@ from sklearn.linear_model import ElasticNet, Ridge
 from sklearn.model_selection import GridSearchCV
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
+
+from webapp.neural_models import (
+    N_TOTAL_PTS,
+    UNET_SEEDS,
+    NeuralEnsembleRunner,
+    UNetEnsembleRunner,
+    default_weights_dirs,
+    discover_checkpoint_files,
+    load_point_clouds_npz,
+    load_unet_cubes_npz,
+)
 
 F_GEOM: list[str] = [
     "rx_gy",
@@ -67,10 +78,11 @@ PRESETS: list[dict[str, str]] = [
 ]
 
 BENCHMARKS: list[dict[str, Any]] = [
-    {"id": "gcag", "label": "GCAG (offline branch)", "mae_gy": 0.5723, "live": False},
-    {"id": "pointnet", "label": "PointNet (offline branch)", "mae_gy": 0.5728, "live": False},
+    {"id": "gcag", "label": "GCAG", "mae_gy": 0.5723, "live": True},
+    {"id": "pointnet", "label": "PointNet", "mae_gy": 0.5728, "live": True},
+    {"id": "unet_dense", "label": "3D U-Net (dose map)", "mae_gy": 0.5991, "live": True},
     {"id": "g3_gp", "label": "G3 Gaussian Process", "mae_gy": 0.6241, "live": True},
-    {"id": "g2b_enet", "label": "G2b Elastic Net (norm Rx)", "mae_gy": 0.6263, "live": True},
+    {"id": "g2b_enet", "label": "G2b Elastic Net (normalized by prescription)", "mae_gy": 0.6263, "live": True},
     {"id": "b0_median", "label": "B0 Fold median", "mae_gy": 0.7584, "live": False},
     {"id": "b1_dist_rx", "label": "B1 Distance + Rx", "mae_gy": 0.7936, "live": False},
 ]
@@ -143,7 +155,7 @@ def apply_conformal(
     cal: dict[str, Any],
     threshold_gy: float = THRESHOLD_GY,
 ) -> dict[str, float]:
-    """Return distance-adaptive upper bound, error scale, and conformal P(>4 Gy)."""
+    """Return distance-adaptive upper bound, error scale, and empirical tail score."""
     x = np.array([[math.asinh(gap_mm)]], dtype=float)
     sigma = float(max(math.exp(float(cal["ridge"].predict(x)[0])), cal["floor"]))
     ub = float(pred_gy + cal["q"] * sigma)
@@ -262,16 +274,16 @@ def evaluate_plan(
 
     if above_4gy and above_bound:
         state = "above_both"
-        summary = "Exceeds both the 4.00 Gy reference and the anatomy upper bound. Review contours, target coverage, and cochlea sparing in GammaPlan."
+        summary = "Above both references."
     elif above_bound:
         state = "above_bound_only"
-        summary = "At or below 4.00 Gy, yet above the historical upper bound for this anatomy. Prompts a second look at contours, coverage, and plan trade-offs."
+        summary = "Above the historical upper bound and at or below the planning reference."
     elif above_4gy:
         state = "above_4gy_only"
-        summary = "Exceeds 4.00 Gy while within the historical range for this close anatomy. Continue clinical review of hearing priority and target coverage."
+        summary = "Above the planning reference and at or below the historical upper bound."
     else:
         state = "within_both"
-        summary = "At or below both references. Continue standard physicist and physician review in GammaPlan."
+        summary = "At or below both references."
 
     return {
         "candidate_dose_gy": dose,
@@ -280,12 +292,12 @@ def evaluate_plan(
         "state": state,
         "fixed_rule": {
             "triggered": bool(above_4gy),
-            "label": "EXCEEDS 4.00 Gy" if above_4gy else "NOT TRIGGERED",
+            "label": "Above planning reference" if above_4gy else "At or below planning reference",
             "delta_gy": float(dose - threshold_gy),
         },
         "cochlear_rule": {
             "flagged": bool(above_bound),
-            "label": "FLAG FOR SECOND LOOK" if above_bound else "WITHIN ANATOMY BOUND",
+            "label": "Above historical upper bound" if above_bound else "At or below historical upper bound",
             "delta_gy": float(dose - ub),
         },
         "summary": summary,
@@ -293,27 +305,122 @@ def evaluate_plan(
 
 
 class CochlearModelService:
-    """In-memory inference wrapper serving G3 GP, G2b Elastic Net, and GCAG stub."""
+    """In-memory inference wrapper serving G3 GP, G2b Elastic Net, GCAG, PointNet, and 3D U-Net."""
 
-    def __init__(self, bundle: dict[str, Any]) -> None:
+    def __init__(
+        self,
+        bundle: dict[str, Any],
+        point_clouds: dict[str, np.ndarray] | None = None,
+        unet_cubes: dict[str, dict[str, np.ndarray]] | None = None,
+        weights_dirs: list[Path] | None = None,
+    ) -> None:
         self.bundle = bundle
         self.cohort_by_id: dict[str, dict[str, Any]] = {
             r["patient_id"]: r for r in bundle["cohort"]
         }
         self.patient_ids: list[str] = [r["patient_id"] for r in bundle["cohort"]]
+        self.point_clouds: dict[str, np.ndarray] = point_clouds or {}
+        self.unet_cubes: dict[str, dict[str, np.ndarray]] = unet_cubes or {}
+        self.neural_runners: dict[str, Any] = {}
+        self.neural_calibrators_outer: dict[str, dict[int, dict[str, Any]]] = {}
+        self.neural_calibrators_full: dict[str, dict[str, Any]] = {}
+        self.neural_metrics: dict[str, dict[str, Any]] = {}
+
+        dirs = weights_dirs if weights_dirs is not None else default_weights_dirs(Path(__file__).resolve().parent)
+        self._load_neural_models(dirs)
+
+    def _register_neural_oof(self, kind: str, runner: Any, oof: np.ndarray) -> None:
+        cohort = self.bundle["cohort"]
+        y = np.array([r["planned_dmean_gy"] for r in cohort], dtype=float)
+        gap = np.array([r["min_dist_mm"] for r in cohort], dtype=float)
+        folds = np.array([r["fold"] for r in cohort], dtype=int)
+        lab = y > THRESHOLD_GY
+
+        outer_cals: dict[int, dict[str, Any]] = {}
+        ub_oof = np.empty(len(cohort), dtype=float)
+        for f in range(5):
+            cal_mask, te_mask = folds != f, folds == f
+            cal = fit_conformal_calibrator(y[cal_mask], oof[cal_mask], gap[cal_mask])
+            outer_cals[f] = cal
+            for idx in np.where(te_mask)[0]:
+                ub_oof[idx] = apply_conformal(float(oof[idx]), float(gap[idx]), cal)["upper_bound_gy"]
+        full_cal = fit_conformal_calibrator(y, oof, gap)
+        fl = ub_oof > THRESHOLD_GY
+        self.neural_runners[kind] = runner
+        self.neural_calibrators_outer[kind] = outer_cals
+        self.neural_calibrators_full[kind] = full_cal
+        self.neural_metrics[kind] = {
+            "oof_mae_gy": float(np.mean(np.abs(oof - y))),
+            "warning_caught": int((fl & lab).sum()),
+            "warning_total_gt4": int(lab.sum()),
+            "warning_flagged": int(fl.sum()),
+            "cohort_n": int(len(cohort)),
+            "device": runner.device_label,
+        }
+
+    def _load_neural_models(self, search_dirs: list[Path]) -> None:
+        cohort = self.bundle["cohort"]
+        if all(pid in self.point_clouds for pid in self.patient_ids):
+            for kind in ("gcag", "pointnet"):
+                ckpts = discover_checkpoint_files(kind, search_dirs)
+                if ckpts is None:
+                    continue
+                runner = NeuralEnsembleRunner(kind, ckpts)
+                oof = runner.predict_oof_all(cohort, self.point_clouds)
+                self._register_neural_oof(kind, runner, oof)
+
+        if all(pid in self.unet_cubes for pid in self.patient_ids):
+            unet_ckpts = discover_checkpoint_files("unet_dense", search_dirs, seeds=UNET_SEEDS)
+            if unet_ckpts is not None:
+                runner = UNetEnsembleRunner(unet_ckpts)
+                oof = runner.predict_oof_all(cohort, self.unet_cubes)
+                self._register_neural_oof("unet_dense", runner, oof)
 
     @classmethod
-    def load(cls, bundle_path: Path) -> "CochlearModelService":
-        return cls(joblib.load(bundle_path))
+    def load(
+        cls,
+        bundle_path: Path,
+        point_clouds_path: Path | None = None,
+        unet_cubes_path: Path | None = None,
+        weights_dirs: list[Path] | None = None,
+    ) -> "CochlearModelService":
+        clouds = load_point_clouds_npz(point_clouds_path) if point_clouds_path is not None else {}
+        cubes = load_unet_cubes_npz(unet_cubes_path) if unet_cubes_path is not None else {}
+        return cls(joblib.load(bundle_path), point_clouds=clouds, unet_cubes=cubes, weights_dirs=weights_dirs)
+
+    def default_model_id(self) -> str:
+        return "gcag" if "gcag" in self.neural_runners else "g3_gp"
 
     def list_models(self) -> list[dict[str, Any]]:
         m = self.bundle["metrics"]
-        return [
+        items: list[dict[str, Any]] = []
+        neural_meta = [
+            ("gcag", "GCAG Cross-Attention Graph (3D pts + 19 geo)", "GCAG", 0.5723),
+            ("pointnet", "PointNet (3D pts + 19 geo)", "PointNet", 0.5728),
+            ("unet_dense", "3D U-Net Full Dose Map (64³ cube)", "3D U-Net", 0.5991),
+        ]
+        for kind, name, short_name, _ in neural_meta:
+            if kind in self.neural_runners:
+                nm = self.neural_metrics[kind]
+                items.append(
+                    {
+                        "id": kind,
+                        "name": name,
+                        "short_name": short_name,
+                        "available": True,
+                        "device": nm["device"],
+                        "oof_mae_gy": round(nm["oof_mae_gy"], 4),
+                        "warning_caught": nm["warning_caught"],
+                        "warning_flagged": nm["warning_flagged"],
+                    }
+                )
+        items.extend([
             {
                 "id": "g3_gp",
                 "name": "G3 Gaussian Process (19 geo)",
                 "short_name": "G3 GP",
                 "available": True,
+                "device": "CPU",
                 "oof_mae_gy": round(m["g3_gp"]["oof_mae_gy"], 4),
                 "warning_caught": m["g3_gp"]["warning_caught"],
                 "warning_flagged": m["g3_gp"]["warning_flagged"],
@@ -323,23 +430,33 @@ class CochlearModelService:
                 "name": "G2b Normalized Elastic Net (19 geo)",
                 "short_name": "G2b ENet",
                 "available": True,
+                "device": "CPU",
                 "oof_mae_gy": round(m["g2b_enet"]["oof_mae_gy"], 4),
                 "warning_caught": m["g2b_enet"]["warning_caught"],
                 "warning_flagged": m["g2b_enet"]["warning_flagged"],
             },
-            {
-                "id": "gcag",
-                "name": "GCAG Cross-Attention Graph (3D pts + 19 geo)",
-                "short_name": "GCAG",
-                "available": False,
-                "oof_mae_gy": 0.5723,
-                "note": "Drop-in ready; awaiting checkpoint bundle",
-            },
-        ]
+        ])
+        if "gcag" not in self.neural_runners:
+            items.append(
+                {
+                    "id": "gcag",
+                    "name": "GCAG Cross-Attention Graph (3D pts + 19 geo)",
+                    "short_name": "GCAG",
+                    "available": False,
+                    "device": "CPU",
+                    "oof_mae_gy": 0.5723,
+                    "note": "Drop-in ready; place 25 gcag_f*_s*.pt files in webapp/artifacts/weights/",
+                }
+            )
+        return items
 
     def _validate_model_id(self, model_id: str) -> str:
-        if model_id == "gcag":
-            raise ValueError("GCAG checkpoints are not loaded yet. Select g3_gp or g2b_enet.")
+        if model_id in ("gcag", "pointnet", "unet_dense"):
+            if model_id not in self.neural_runners:
+                raise ValueError(
+                    f"{model_id.upper()} checkpoints are not loaded yet. Place all 25 {model_id}_f*_s*.pt files in webapp/artifacts/weights/."
+                )
+            return model_id
         if model_id not in ("g3_gp", "g2b_enet"):
             raise ValueError(f"Unknown model_id: {model_id!r}")
         return model_id
@@ -379,6 +496,46 @@ class CochlearModelService:
                 break
         return twins
 
+    def predict_dose_map_for_case(self, patient_id: str, rx_override: float | None = None) -> dict[str, Any] | None:
+        if "unet_dense" not in self.neural_runners or patient_id not in self.unet_cubes:
+            return None
+        if patient_id not in self.cohort_by_id:
+            return None
+        rec = self.cohort_by_id[patient_id]
+        rx_val = float(rx_override) if rx_override is not None else float(rec["rx_gy"])
+        use_oof = abs(rx_val - float(rec["rx_gy"])) < 1e-6
+        cube = self.unet_cubes[patient_id]
+        runner = self.neural_runners["unet_dense"]
+        t0 = time.perf_counter()
+        _, dose_map = runner.predict_one(
+            cube, rx_val, fold=int(rec["fold"]) if use_oof else None, return_map=True
+        )
+        inference_ms = round((time.perf_counter() - t0) * 1000.0, 2)
+        if dose_map is None:
+            return None
+        return {
+            "dose_map_zyx": dose_map,
+            "cube_center_lps": cube["center"],
+            "inference_ms": inference_ms,
+            "device": runner.device_label,
+        }
+
+    def predict_dose_map_for_cube(self, cube: dict[str, np.ndarray] | None, rx_gy: float) -> dict[str, Any] | None:
+        if "unet_dense" not in self.neural_runners or cube is None:
+            return None
+        runner = self.neural_runners["unet_dense"]
+        t0 = time.perf_counter()
+        _, dose_map = runner.predict_one(cube, float(rx_gy), fold=None, return_map=True)
+        inference_ms = round((time.perf_counter() - t0) * 1000.0, 2)
+        if dose_map is None:
+            return None
+        return {
+            "dose_map_zyx": dose_map,
+            "cube_center_lps": cube["center"],
+            "inference_ms": inference_ms,
+            "device": runner.device_label,
+        }
+
     def predict_case(
         self,
         patient_id: str,
@@ -403,7 +560,54 @@ class CochlearModelService:
         rx_used = float(feats["rx_gy"])
         x_row = np.array([[feats[c] for c in F_GEOM]], dtype=float)
 
-        if use_oof:
+        dose_map_info: dict[str, Any] | None = None
+        if mid == "unet_dense":
+            cube = self.unet_cubes[patient_id]
+            runner = self.neural_runners[mid]
+            if use_oof:
+                fold = rec["fold"]
+                pred_gy, dose_map = runner.predict_one(cube, rx_used, fold=fold, return_map=True)
+                cal = self.neural_calibrators_outer[mid][fold]
+                provenance = {
+                    "mode": "out_of_fold",
+                    "fold": fold,
+                    "device": runner.device_label,
+                    "label": f"Held-out fold {fold} (5 seeds, n_cal={cal['n_cal']})",
+                }
+            else:
+                pred_gy, dose_map = runner.predict_one(cube, rx_used, fold=None, return_map=True)
+                cal = self.neural_calibrators_full[mid]
+                provenance = {
+                    "mode": "ensemble_5fold",
+                    "fold": None,
+                    "device": runner.device_label,
+                    "label": f"5-fold × 5-seed ensemble (Rx override, n_cal={cal['n_cal']})",
+                }
+            if dose_map is not None:
+                dose_map_info = {"dose_map_zyx": dose_map, "cube_center_lps": cube["center"]}
+        elif mid in self.neural_runners:
+            pts = self.point_clouds[patient_id]
+            runner = self.neural_runners[mid]
+            if use_oof:
+                fold = rec["fold"]
+                pred_gy = runner.predict_one(pts, feats, rx_used, fold=fold)
+                cal = self.neural_calibrators_outer[mid][fold]
+                provenance = {
+                    "mode": "out_of_fold",
+                    "fold": fold,
+                    "device": runner.device_label,
+                    "label": f"Held-out fold {fold} (5 seeds, n_cal={cal['n_cal']})",
+                }
+            else:
+                pred_gy = runner.predict_one(pts, feats, rx_used, fold=None)
+                cal = self.neural_calibrators_full[mid]
+                provenance = {
+                    "mode": "ensemble_5fold",
+                    "fold": None,
+                    "device": runner.device_label,
+                    "label": f"5-fold × 5-seed ensemble (Rx override, n_cal={cal['n_cal']})",
+                }
+        elif use_oof:
             fold = rec["fold"]
             est = self.bundle["models"][mid][fold]
             pred_gy = self._predict_single_model(est, mid, x_row, rx_used)
@@ -411,6 +615,7 @@ class CochlearModelService:
             provenance = {
                 "mode": "out_of_fold",
                 "fold": fold,
+                "device": "CPU",
                 "label": f"Held-out fold {fold} (n_cal={cal['n_cal']})",
             }
         else:
@@ -423,6 +628,7 @@ class CochlearModelService:
             provenance = {
                 "mode": "ensemble_5fold",
                 "fold": None,
+                "device": "CPU",
                 "label": f"5-fold ensemble (Rx override, n_cal={cal['n_cal']})",
             }
 
@@ -471,6 +677,7 @@ class CochlearModelService:
             "candidate_source": candidate_source,
             "plan_evaluation": plan_eval,
             "twins": self.find_twins(feats, exclude_patient=patient_id, k=3),
+            "_dose_map_info": dose_map_info,
         }
 
     def predict_features(
@@ -482,6 +689,8 @@ class CochlearModelService:
         laterality: str = "Unknown",
         patient_id: str = "UPLOADED-DICOM",
         candidate_source: str = "none",
+        point_cloud_mm: np.ndarray | None = None,
+        unet_cube: dict[str, np.ndarray] | None = None,
     ) -> dict[str, Any]:
         mid = self._validate_model_id(model_id)
         feats: dict[str, float] = {}
@@ -498,13 +707,35 @@ class CochlearModelService:
             raise ValueError("Prescription Rx must be between 4 and 30 Gy.")
 
         t0 = time.perf_counter()
-        x_row = np.array([[feats[c] for c in F_GEOM]], dtype=float)
-        preds = [
-            self._predict_single_model(self.bundle["models"][mid][f], mid, x_row, rx_val)
-            for f in range(5)
-        ]
-        pred_gy = float(np.mean(preds))
-        cal = self.bundle["calibrators_full"][mid]
+        dose_map_info: dict[str, Any] | None = None
+        if mid == "unet_dense":
+            if unet_cube is None:
+                raise ValueError("3D U-Net requires a 64^3 cube extracted from RTSTRUCT.")
+            runner = self.neural_runners[mid]
+            pred_gy, dose_map = runner.predict_one(unet_cube, rx_val, fold=None, return_map=True)
+            cal = self.neural_calibrators_full[mid]
+            prov_label = f"5-fold × 5-seed ensemble (n_cal={cal['n_cal']})"
+            prov_device = runner.device_label
+            if dose_map is not None:
+                dose_map_info = {"dose_map_zyx": dose_map, "cube_center_lps": unet_cube["center"]}
+        elif mid in self.neural_runners:
+            if point_cloud_mm is None or point_cloud_mm.shape != (N_TOTAL_PTS, 8):
+                raise ValueError(f"{mid.upper()} requires a (320, 8) surface point cloud from RTSTRUCT.")
+            runner = self.neural_runners[mid]
+            pred_gy = runner.predict_one(point_cloud_mm, feats, rx_val, fold=None)
+            cal = self.neural_calibrators_full[mid]
+            prov_label = f"5-fold × 5-seed ensemble (n_cal={cal['n_cal']})"
+            prov_device = runner.device_label
+        else:
+            x_row = np.array([[feats[c] for c in F_GEOM]], dtype=float)
+            preds = [
+                self._predict_single_model(self.bundle["models"][mid][f], mid, x_row, rx_val)
+                for f in range(5)
+            ]
+            pred_gy = float(np.mean(preds))
+            cal = self.bundle["calibrators_full"][mid]
+            prov_label = f"5-fold ensemble (n_cal={cal['n_cal']})"
+            prov_device = "CPU"
         conf = apply_conformal(pred_gy, float(feats["min_dist_mm"]), cal)
         inference_ms = (time.perf_counter() - t0) * 1000.0
 
@@ -537,10 +768,12 @@ class CochlearModelService:
                 "provenance": {
                     "mode": "ensemble_5fold",
                     "fold": None,
-                    "label": f"5-fold ensemble (n_cal={cal['n_cal']})",
+                    "device": prov_device,
+                    "label": prov_label,
                 },
             },
             "candidate_source": candidate_source,
             "plan_evaluation": plan_eval,
-            "twins": self.find_twins(feats, exclude_patient=None, k=3),
+            "twins": self.find_twins(feats, exclude_patient=patient_id, k=3),
+            "_dose_map_info": dose_map_info,
         }

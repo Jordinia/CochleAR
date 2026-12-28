@@ -1,0 +1,42 @@
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("/fonts/source-sans-3.woff2") format("woff2");
+  font-weight: 200 900;
+  font-display: swap;
+}
+
+:root {
+  --font-body: "Source Sans 3", sans-serif;
+  --paper: oklch(100% 0 0);
+  --ink: oklch(24% .044 248);
+  --muted: oklch(46% .035 242);
+  --rule: oklch(89% .015 238);
+  --line: oklch(64% .034 235);
+  --tint: oklch(97% .01 220);
+  --accent: oklch(43% .086 213);
+  --deep: oklch(34% .071 215);
+  --active: oklch(94% .029 209);
+  --focus: oklch(49% .16 252);
+  --bound: oklch(46% .115 267);
+  --amber: oklch(46% .118 52);
+  --error: oklch(44% .16 26);
+  --viewer: oklch(19% .026 247);
+  --overlay: oklch(12% .02 245 / .74);
+  --light: oklch(92% .015 233);
+  --tumor: oklch(82% .14 227);
+  --tumor-fill: oklch(69% .15 233 / .22);
+  --cochlea: oklch(86% .16 87);
+  --cochlea-fill: oklch(78% .16 80 / .25);
+  --dot: oklch(55% .04 240 / .60);
+  --near: oklch(45% .13 272);
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-lg: 16px;
+  --space-xl: 24px;
+  --space-2xl: 32px;
+  --gutter: clamp(24px, 4vw, 64px);
+  --radius: 6px;
+  --text-sm: .9375rem;
+  --text-title: clamp(1.35rem, 1.6vw, 1.55rem);
+}

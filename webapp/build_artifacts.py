@@ -17,11 +17,15 @@ if str(REPO_ROOT) not in sys.path:
 
 from scripts.audit_geometry_dose_validation import discover_patient_series_strict, load_modmap  # noqa: E402
 from webapp.dicom_extract import get_or_build_cohort_preview  # noqa: E402
-from webapp.model_service import PRESETS, build_model_bundle  # noqa: E402
+from webapp.model_service import PRESETS, CochlearModelService, build_model_bundle  # noqa: E402
+from webapp.neural_models import build_cohort_point_clouds, build_cohort_unet_cubes  # noqa: E402
 
 V2_CSV = REPO_ROOT / "datasets" / "geometry_features_v2_coherent_edt_ibsi_142.csv"
 ARTIFACTS_DIR = Path(__file__).resolve().parent / "artifacts"
 BUNDLE_PATH = ARTIFACTS_DIR / "model_bundle.joblib"
+CLOUDS_PATH = ARTIFACTS_DIR / "point_clouds_142.npz"
+UNET_CUBES_PATH = ARTIFACTS_DIR / "unet_cubes_142.npz"
+WEIGHTS_DIR = ARTIFACTS_DIR / "weights"
 PREVIEW_DIR = ARTIFACTS_DIR / "previews"
 SAMPLES_DIR = Path(__file__).resolve().parent / "sample_uploads"
 
@@ -50,7 +54,7 @@ def main() -> None:
     t0 = time.perf_counter()
     ARTIFACTS_DIR.mkdir(parents=True, exist_ok=True)
 
-    print(f"[1/3] Fitting 5-fold G3 GP + G2b Elastic Net bundle from {V2_CSV.name} ...")
+    print(f"[1/4] Fitting 5-fold G3 GP + G2b Elastic Net bundle from {V2_CSV.name} ...")
     bundle = build_model_bundle(V2_CSV)
     joblib.dump(bundle, BUNDLE_PATH)
 
@@ -69,22 +73,56 @@ def main() -> None:
     assert g3_flagged == 42, f"G3 flagged mismatch: {g3_flagged}"
 
     if IDC_ROOT.is_dir() and MODMAP_CSV.is_file():
-        print("[2/3] Caching zoomed MRI + 3D contour previews for 5 presets ...")
+        print("[2/4] Caching zoomed MRI + 3D contour previews for 5 presets ...")
         for p in PRESETS:
             pid = p["patient_id"]
             prev = get_or_build_cohort_preview(pid, PREVIEW_DIR, IDC_ROOT, MODMAP_CSV)
             assert prev.get("available"), f"Preview build failed for {pid}"
             print(f"      {pid}: slice {prev['slice_index']}/{prev['slice_count']}, crop {prev['crop_width_mm']} mm")
 
-        print("[3/3] Creating untracked local DICOM ZIP fixtures in webapp/sample_uploads/ ...")
+        print("[3/4] Creating untracked local DICOM ZIP fixtures in webapp/sample_uploads/ ...")
         plan_zip = SAMPLES_DIR / "VS-SEG-008_t1_plan.zip"
         preplan_zip = SAMPLES_DIR / "VS-SEG-004_t1_preplan.zip"
         _write_sample_zip("VS-SEG-008", plan_zip, include_rtdose=True)
         _write_sample_zip("VS-SEG-004", preplan_zip, include_rtdose=False)
         print(f"      {plan_zip.name}: {plan_zip.stat().st_size / 1e6:.1f} MB")
         print(f"      {preplan_zip.name}: {preplan_zip.stat().st_size / 1e6:.1f} MB")
+
+        if "--rebuild-clouds" in sys.argv or not CLOUDS_PATH.is_file():
+            print("[4/5] Extracting 142 flux_faces (320, 8) surface point clouds ...")
+            pids = [r["patient_id"] for r in bundle["cohort"]]
+            info = build_cohort_point_clouds(pids, IDC_ROOT, MODMAP_CSV, CLOUDS_PATH, workers=8)
+            print(f"      Saved {CLOUDS_PATH.name}: {info}")
+        else:
+            print(f"[4/5] Reusing cached {CLOUDS_PATH.name} (pass --rebuild-clouds to regenerate)")
+
+        if "--rebuild-cubes" in sys.argv or not UNET_CUBES_PATH.is_file():
+            print("[5/5] Extracting 142 64^3 1 mm T1 cubes for 3D U-Net ...")
+            pids = [r["patient_id"] for r in bundle["cohort"]]
+            uinfo = build_cohort_unet_cubes(pids, IDC_ROOT, MODMAP_CSV, UNET_CUBES_PATH, workers=8)
+            print(f"      Saved {UNET_CUBES_PATH.name}: {uinfo}")
+        else:
+            print(f"[5/5] Reusing cached {UNET_CUBES_PATH.name} (pass --rebuild-cubes to regenerate)")
     else:
-        print("[2/3] Local IDC directory not found; skipping previews and sample ZIPs.")
+        print("[2/5] Local IDC directory not found; skipping previews, sample ZIPs, point clouds, and U-Net cubes.")
+
+    svc = CochlearModelService.load(
+        BUNDLE_PATH,
+        point_clouds_path=CLOUDS_PATH,
+        unet_cubes_path=UNET_CUBES_PATH,
+    )
+    loaded = [m for m in svc.list_models() if m["id"] in ("gcag", "pointnet", "unet_dense") and m["available"]]
+    if loaded:
+        expected = {"gcag": (0.5723, 0.002), "pointnet": (0.5728, 0.002), "unet_dense": (0.5991, 0.005)}
+        for m in loaded:
+            print(
+                f"      Neural ready [{m['device']}]: {m['id']} OOF MAE={m['oof_mae_gy']:.4f} Gy "
+                f"({m['warning_caught']}/26 caught, {m['warning_flagged']}/142 flagged)"
+            )
+            tgt, tol = expected[m["id"]]
+            assert abs(m["oof_mae_gy"] - tgt) < tol, f"{m['id']} OOF MAE {m['oof_mae_gy']} != {tgt} ± {tol}"
+    else:
+        print(f"      Neural weights not yet present; drop checkpoints into {WEIGHTS_DIR}")
 
     elapsed = time.perf_counter() - t0
     print(f"Done in {elapsed:.1f}s -> {BUNDLE_PATH}")

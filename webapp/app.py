@@ -1,4 +1,4 @@
-"""FastAPI server for the local CochleAR live-inference clinical QA web app."""
+"""FastAPI server for the local CochleAR research demo."""
 
 from __future__ import annotations
 
@@ -9,11 +9,15 @@ from pathlib import Path
 from typing import Any
 
 import joblib
-from fastapi import FastAPI, File, Form, HTTPException, UploadFile
+from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from webapp.dicom_extract import extract_from_dicom_zip, get_or_build_cohort_preview
+from webapp.dicom_extract import (
+    extract_from_dicom_zip,
+    get_or_build_cohort_preview,
+    render_dose_overlay,
+)
 from webapp.model_service import (
     BENCHMARKS,
     PRESETS,
@@ -26,6 +30,8 @@ REPO_ROOT = WEBAPP_DIR.parent
 V2_CSV = REPO_ROOT / "datasets" / "geometry_features_v2_coherent_edt_ibsi_142.csv"
 ARTIFACTS_DIR = WEBAPP_DIR / "artifacts"
 BUNDLE_PATH = ARTIFACTS_DIR / "model_bundle.joblib"
+CLOUDS_PATH = ARTIFACTS_DIR / "point_clouds_142.npz"
+UNET_CUBES_PATH = ARTIFACTS_DIR / "unet_cubes_142.npz"
 PREVIEW_DIR = ARTIFACTS_DIR / "previews"
 STATIC_DIR = WEBAPP_DIR / "static"
 
@@ -43,6 +49,7 @@ class PredictCaseRequest(BaseModel):
     rx_gy: float | None = Field(default=None, ge=4.0, le=30.0)
     candidate_dose_gy: float | None = Field(default=None, ge=0.0, le=30.0)
     pre_plan_only: bool = False
+    include_dose_map: bool = False
 
 
 def _ensure_service() -> CochlearModelService:
@@ -50,7 +57,11 @@ def _ensure_service() -> CochlearModelService:
         ARTIFACTS_DIR.mkdir(parents=True, exist_ok=True)
         bundle = build_model_bundle(V2_CSV)
         joblib.dump(bundle, BUNDLE_PATH)
-    return CochlearModelService.load(BUNDLE_PATH)
+    return CochlearModelService.load(
+        BUNDLE_PATH,
+        point_clouds_path=CLOUDS_PATH,
+        unet_cubes_path=UNET_CUBES_PATH,
+    )
 
 
 @asynccontextmanager
@@ -60,10 +71,21 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(
-    title="CochleAR Clinical QA (Live G3/G2b)",
+    title="CochleAR dose review (research demo)",
     version="1.0.0",
     lifespan=lifespan,
 )
+
+
+@app.middleware("http")
+async def _no_stale_cache(request: Request, call_next):
+    response = await call_next(request)
+    path = request.url.path
+    if path.startswith("/api/"):
+        response.headers["Cache-Control"] = "no-store"
+    elif path in ("/", "/index.html"):
+        response.headers["Cache-Control"] = "no-cache"
+    return response
 
 
 def _get_service() -> CochlearModelService:
@@ -103,6 +125,7 @@ def cohort() -> dict[str, Any]:
     return {
         "cohort_n": len(rows),
         "default_patient_id": PRESETS[0]["patient_id"],
+        "default_model_id": svc.default_model_id(),
         "presets": PRESETS,
         "models": svc.list_models(),
         "benchmarks": BENCHMARKS,
@@ -128,6 +151,21 @@ def predict_case(req: PredictCaseRequest) -> dict[str, Any]:
         preview = get_or_build_cohort_preview(req.patient_id, PREVIEW_DIR, IDC_ROOT, MODMAP_CSV)
     except Exception:
         preview = {"available": False}
+    dose_info = res.pop("_dose_map_info", None)
+    if dose_info is None and req.include_dose_map:
+        dose_info = svc.predict_dose_map_for_case(req.patient_id, rx_override=req.rx_gy)
+    if dose_info is not None and preview.get("available") and preview.get("crop_plane"):
+        ov = render_dose_overlay(
+            dose_info["dose_map_zyx"],
+            dose_info["cube_center_lps"],
+            preview["crop_plane"],
+            res["rx_gy"],
+        )
+        ov["inference_ms"] = dose_info.get("inference_ms", res["prediction"]["inference_ms"])
+        ov["device"] = dose_info.get("device", res["prediction"]["provenance"]["device"])
+        res["dose_overlay"] = ov
+    else:
+        res["dose_overlay"] = None
     res["preview"] = preview
     return res
 
@@ -138,9 +176,10 @@ async def predict_dicom(
     rx_gy: float = Form(12.0),
     model_id: str = Form("g3_gp"),
     candidate_dose_gy: str | None = Form(None),
+    include_dose_map: bool = Form(False),
 ) -> dict[str, Any]:
     svc = _get_service()
-    raw = await file.read()
+    raw = await file.read(MAX_UPLOAD_BYTES + 1)
     if len(raw) > MAX_UPLOAD_BYTES:
         raise HTTPException(status_code=413, detail="Uploaded ZIP exceeds 200 MB limit.")
 
@@ -151,8 +190,18 @@ async def predict_dicom(
         except ValueError as exc:
             raise HTTPException(status_code=400, detail="candidate_dose_gy must be numeric.") from exc
 
+        if not 0.0 <= manual_cand <= 30.0:
+            raise HTTPException(status_code=400, detail="Enter a mean dose between 0 and 30 Gy.")
+
     try:
-        extracted = extract_from_dicom_zip(raw, rx_gy=rx_gy)
+        need_cloud = model_id in ("gcag", "pointnet")
+        need_cube = model_id == "unet_dense" or (include_dose_map and "unet_dense" in svc.neural_runners)
+        extracted = extract_from_dicom_zip(
+            raw,
+            rx_gy=rx_gy,
+            include_point_cloud=need_cloud,
+            include_unet_cube=need_cube,
+        )
         if manual_cand is not None:
             cand_val = manual_cand
             cand_source = "manual"
@@ -171,15 +220,36 @@ async def predict_dicom(
             laterality=extracted["laterality"],
             patient_id=extracted["patient_id"],
             candidate_source=cand_source,
+            point_cloud_mm=extracted.get("point_cloud_mm"),
+            unet_cube=extracted.get("unet_cube"),
         )
     except (ValueError, zipfile.BadZipFile) as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
 
+    dose_info = res.pop("_dose_map_info", None)
+    if dose_info is None and include_dose_map:
+        dose_info = svc.predict_dose_map_for_cube(extracted.get("unet_cube"), res["rx_gy"])
+    preview = extracted["preview"]
+    if dose_info is not None and preview.get("available") and preview.get("crop_plane"):
+        ov = render_dose_overlay(
+            dose_info["dose_map_zyx"],
+            dose_info["cube_center_lps"],
+            preview["crop_plane"],
+            res["rx_gy"],
+        )
+        ov["inference_ms"] = dose_info.get("inference_ms", res["prediction"]["inference_ms"])
+        ov["device"] = dose_info.get("device", res["prediction"]["provenance"]["device"])
+        res["dose_overlay"] = ov
+    else:
+        res["dose_overlay"] = None
+
+    # Preserve the measured value even when the form supplies a manual comparison.
+    res["recorded_dmean_gy"] = extracted["planned_cochlea_mean_gy"]
     res["has_rtdose"] = extracted["has_rtdose"]
     res["roi_names"] = extracted["roi_names"]
     res["mr_slice_count"] = extracted["mr_slice_count"]
     res["extract_ms"] = extracted["extract_ms"]
-    res["preview"] = extracted["preview"]
+    res["preview"] = preview
     return res
 
 

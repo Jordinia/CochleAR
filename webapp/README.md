@@ -1,16 +1,38 @@
-# CochleAR Live Clinical QA Web App (`G3` / `G2b`)
+# CochleAR · Gamma Knife dose review
 
-Local offline FastAPI app serving live `G3` Gaussian Process (`0.6241 Gy`) and `G2b` Normalized Elastic Net (`0.6263 Gy`) inference with normalized conformal 80% upper bounds and DICOM ZIP extraction (`scripts/audit_geometry_dose_validation.py`).
+This local research demo compares a plan's mean cochlear dose with a historical upper bound and a 4.00 Gy planning reference. The upper bound is exploratory. The models estimate historical planned dose. The cohort has no hearing outcome or replan quality labels for this comparison.
+
+At the original prescription, each cohort case uses a model that held it out. The bound uses errors from other folds whose training sets overlap. Uploads and edited prescriptions use the average of five models with calibration based on individual fold errors. Coverage for that average remains unverified. The API retains the empirical residual score `p_gt_4gy` for compatibility.
+
+CochleAR uses the selected prediction model for two checks. Before planning, an 80% historical upper bound above 4 Gy triggers a warning. After planning, a mean cochlear dose strictly above that bound reads “Higher than expected for this anatomy.” The badge separately shows whether the dose is above, at or below 4 Gy. Both checks use unrounded values. Tumor coverage and the need to replan remain part of standard plan review.
+
+Start with VS-SEG-008 and G3. The original 3.55 Gy plan reads “Higher than expected for this anatomy” and “Below 4 Gy.” Drag the dot to 2.75 Gy for the within-range example, then to 2.30 Gy for the below-mean example. The slider simulates a GammaPlan TMR10 result without running the dose calculation. Changing the prescription clears the comparison until a matching dose is entered. Reset restores a matching original dose when available. For the pre-plan example, load `VS-SEG-004_t1_preplan.zip` with a 13 Gy prescription.
+
+Use the de-identified study examples. The server listens on all IPv4 interfaces and accepts uploads without authentication. The importer accepts T1 MR slices, RTSTRUCT and at most one RTDOSE in the same frame. The research workflow assumes the intended cochlea was contoured. It does not validate RTPLAN linkage or select the ipsilateral side from bilateral cochlear contours.
+
+The MR crops and contour overlays derive from [TCIA Vestibular-Schwannoma-SEG](https://doi.org/10.7937/TCIA.9YTJ-5Q73) (Shapey et al., 2021), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 ## Run locally
 
 ```bash
 PY=/home/jordinia/miniconda3/envs/aiim/bin/python
 "$PY" webapp/build_artifacts.py
-"$PY" -m uvicorn webapp.app:app --host 127.0.0.1 --port 8765
+"$PY" -m uvicorn webapp.app:app --host 0.0.0.0 --port 8765
 ```
 
-Open `http://127.0.0.1:8765/`.
+Open `http://<server-ip>:8765/` using the network address of the machine running the app.
+
+## Enable GCAG, PointNet, and 3D U-Net checkpoints (GPU-accelerated)
+
+The app loads Bobby's 5-fold × 5-seed `.pt` checkpoints (`GCAG`, `PointNet`, and dense `3D U-Net`) on CUDA GPU when available (with automatic CPU fallback):
+
+```bash
+PY=/home/jordinia/miniconda3/envs/aiim/bin/python
+"$PY" webapp/fetch_weights.py        # pulls the 75 .pt files from feat-cochlear-dose into webapp/artifacts/weights/
+"$PY" webapp/build_artifacts.py      # builds point_clouds_142.npz, unet_cubes_142.npz, previews, and checks OOF parity
+```
+
+`GCAG` becomes the default model when its 25 checkpoints and `point_clouds_142.npz` are present. Selecting `3D U-Net (dose map)` projects its predicted axial dose wash (≥1.5 Gy) and `4 Gy` / `Rx` isodose lines onto the T1 MRI slice (predicted historical dose map only, not a deliverable GammaPlan shot plan).
 
 ## Verify
 
