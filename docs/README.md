@@ -9,8 +9,7 @@ Quick map of the canonical files for the NTU AIIM Group 4 CochleAR project.
 | **Results summary** | [`baseline-and-testing-final-result-summary.md`](baseline-and-testing-final-result-summary.md) | Final tables for classical baselines (`v2`), 3D CNNs, MedicalNet, hybrids, and ablations |
 | **Geometry audit** | [`geometry-baseline-independent-audit-and-acceptance.md`](geometry-baseline-independent-audit-and-acceptance.md) | Independent validation of DICOM lineage, doses, and classical baselines |
 | **Reproduction guide** | [`geometry-baseline-reproduction-instructions.md`](geometry-baseline-reproduction-instructions.md) | Commands to reproduce Track A (tabular) and Track B (DICOM) benchmarks |
-| **Clean dataset (`v2`)** | [`../datasets/geometry_features_v2_coherent_edt_ibsi_142.csv`](../datasets/geometry_features_v2_coherent_edt_ibsi_142.csv) | 142-patient coherent 19-feature geometry table used in the report and live app |
-| **Frozen dataset (`v1`)** | [`../datasets/patient_feature_inventory_142.csv`](../datasets/patient_feature_inventory_142.csv) | Frozen Dec 16 feature table kept for exact 3D CNN / MedicalNet parity |
+| **Canonical dataset** | [`../datasets/geometry_features_v2_coherent_edt_ibsi_142.csv`](../datasets/geometry_features_v2_coherent_edt_ibsi_142.csv) | 142-patient coherent 19-feature geometry table used in the report and live app |
 | **Cohort ledger** | [`../datasets/cohort_ledger_242.csv`](../datasets/cohort_ledger_242.csv) | 242 → 142 inclusion/exclusion audit (used for Table II in the report) |
 | **Feature dictionary** | [`../datasets/geometry-feature-dictionary-validated.csv`](../datasets/geometry-feature-dictionary-validated.csv) | Definitions, units, and formulas for all geometry features |
 | **Classical baselines (`v2`)** | [`../evaluation/geometry-audit-v2-coherent-comparison.csv`](../evaluation/geometry-audit-v2-coherent-comparison.csv) | Report Table III classical MAEs (`0.794` → `0.624 Gy`) |
@@ -29,11 +28,4 @@ These CSVs are read directly by `scripts/reproduce_geometry_baselines.py`, `scri
 - `evaluation/classical_v2_oof_142.csv`, `evaluation/geometry-dose-validation.csv`, `evaluation/geometry-ovh-retrieval-neighbors-full.csv` (`1.1 MB`), `evaluation/geometry-population-falloff-curves-fold0.csv`
 - `evaluation/geometry-audit-v2-*.csv`, `evaluation/geometry-baseline-*.csv` (audit proof & figure inputs)
 
-## Safe to Delete Later (Superseded / Smoke / Scratch Logs)
-
-None of these are needed by the final report or live app:
-
-- `evaluation/feasibility_model_comparison_142.csv`, `evaluation/feasibility_results_20261215.json`, `evaluation/cnn_smoke_benchmark_20261215.json` *(earliest Dec 15 prototype run)*
-- `evaluation/geometry-baseline-smoke-5patients.csv` *(5-patient smoke fixture)*
-- `evaluation/dl_initial_oof_142.csv`, `evaluation/dl_h1_residual_mismatch.csv`, `evaluation/dl_highdose_calibration_ph1.csv`, `evaluation/dl_paired_comparisons_ph1.csv`, `evaluation/dl_mondrian_bin_counts.csv`, `evaluation/dl_learning_curve_enet.csv`, `evaluation/dl_sample_matched_enet.csv` *(intermediate Dec 16 diagnostic tables)*
-- `docs/VS_SEG_Dataset_Parameters_and_SOTA_Analysis.pdf` *(`5.6 MB`; standalone reference PDF)*
+*(Superseded `v1` dataset tables, Dec 15 smoke benchmarks, intermediate diagnostic CSVs, and the standalone 5.6 MB PDF have been removed; they remain accessible in git history at `da2e049`.)*
