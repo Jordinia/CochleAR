@@ -1,12 +1,23 @@
-# Pinned scientific Python environment verified on Python 3.11.17
+# Pinned scientific Python environment verified on Python 3.11+
+# Covers geometry baseline extraction/validation (src/, scripts/) and shared core deps.
+# - For the live web prototype: also install webapp/requirements.txt
+# - For cochlear-dose/ (GCAG, PointNet, PointNet++, 3D U-Net): use its separate
+#   cochlear-dose/environment/requirements.txt WITHOUT scikit-image, because
+#   extract_surface(backend="auto") switches from flux_faces to marching cubes if
+#   scikit-image is present (webapp/neural_models.py pins backend="flux_faces" explicitly).
 numpy==2.3.0
 pandas==3.0.6
 scipy==1.17.1
 scikit-learn==1.9.1
 lightgbm==4.7.0
+joblib
+threadpoolctl
 pydicom==3.0.2
 SimpleITK==2.5.6
 scikit-image==0.26.0
+pillow==13.0.0
 matplotlib==3.11.2
 jupyter
 nbclient
+# Optional: install PyTorch matching your CUDA/CPU setup for neural models:
+# torch>=2.4

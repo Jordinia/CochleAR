@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>CochleAR · Gamma Knife dose review</title>
+  <link rel="preload" href="/fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css?v=plan-check-7">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap top-inner">
+      <div class="brand">
+        <svg viewBox="0 0 40 40" aria-hidden="true" class="mark">
+          <path d="M22 36C11 36 4 29 4 19S12 3 21 3s16 7 16 16-6 14-13 14S11 28 11 20 16 10 21 10s9 4 9 9-3 7-7 7-6-2-6-5 2-5 5-5"/>
+        </svg>
+        CochleAR
+      </div>
+      <h1>Gamma Knife dose review</h1>
+      <button id="toggleUploadBtn" class="primary" aria-expanded="false" aria-controls="uploadDrawer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5"/></svg>
+        Upload DICOM
+      </button>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="controls" aria-label="Case and model">
+      <label>Case <select id="caseSelect" aria-label="Select a case from 142 plans"></select></label>
+      <div class="examples">Examples <div id="presetGroup" role="group" aria-label="Example cases"></div></div>
+      <label class="model">Prediction model
+        <select id="modelSelect">
+          <option value="g3_gp">G3 Gaussian process</option>
+          <option value="g2b_enet">G2b Elastic Net</option>
+        </select>
+      </label>
+    </section>
+    <section class="upload-drawer" id="uploadDrawer" hidden aria-label="Import DICOM">
+      <form id="uploadForm">
+        <div id="dropzone">
+          <input type="file" id="dicomFile" name="file" accept=".zip" aria-label="De-identified DICOM ZIP" required>
+          <strong id="fileLabel">Choose or drop a de-identified ZIP</strong>
+          <p>T1 MR slices, RTSTRUCT and up to one RTDOSE file. Maximum 200 MB.</p>
+        </div>
+        <label>Prescription (Gy)
+          <input type="number" id="uploadRx" name="rx_gy" value="12" min="4" max="30" step="0.1" required>
+        </label>
+        <label>Simulated mean (Gy, optional)
+          <input type="number" id="uploadCandidate" name="candidate_dose_gy" placeholder="Use RTDOSE if present" min="0" max="30" step="0.01">
+        </label>
+        <button type="submit" class="primary" id="uploadSubmit">Load case</button>
+      </form>
+      <p id="uploadStatus" role="status" hidden></p>
+    </section>
+    <p id="errorBar" role="alert" hidden></p>
+
+    <div class="workbench">
+      <section aria-labelledby="anatomyTitle">
+        <div class="section-head">
+          <h2 id="anatomyTitle">Anatomy</h2>
+          <div class="views" role="group" aria-label="Anatomy view">
+            <button id="viewAxial" aria-pressed="true">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="12" cy="12" r="5"/><path d="M3 12h18"/></svg>
+              Axial T1
+            </button>
+            <button id="view3d" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5Zm0 20V12m-9-5 9 5 9-5"/></svg>
+              3D contours
+            </button>
+            <button id="viewDose" aria-pressed="false" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>
+              Dose map (U-Net)
+            </button>
+          </div>
+        </div>
+        <div class="viewer">
+          <div id="viewport">
+            <canvas id="anatomyCanvas" role="img" aria-label="Axial T1 MR image with tumor and cochlea outlines"></canvas>
+            <span id="caseMeta"></span>
+            <span id="sliceInfo"></span>
+            <p id="emptyPreview" hidden>MR preview unavailable. Case measurements are shown below.</p>
+          </div>
+          <div class="legend">
+            <span id="tumorKey"><i class="tumor"></i>Tumor</span>
+            <span id="cochleaKey"><i class="cochlea"></i>Cochlea</span>
+            <span id="gapLegend" hidden><i class="gap"></i>Shortest gap</span>
+            <span id="doseLegend" hidden><i class="dose-bar"></i>U-Net prediction · 1.5 Gy+ · 4 Gy dashed</span>
+            <span id="anatomyOverlayBottom"></span>
+          </div>
+        </div>
+        <dl class="measurements">
+          <div><dt>Minimum gap</dt><dd><span id="minGapVal">–</span> <small>mm</small></dd></div>
+          <div><dt>Tumor volume</dt><dd><span id="tvVolVal">–</span> <small>cm³</small></dd></div>
+          <div>
+            <dt><label for="rxInput">Prescription</label></dt>
+            <dd class="rx">
+              <input type="number" id="rxInput" min="4" max="30" step="0.1" value="12" aria-label="Prescription in Gy">
+              <small>Gy</small>
+              <button data-rx="12" aria-label="Set prescription to 12 Gy">12</button>
+              <button data-rx="13" aria-label="Set prescription to 13 Gy">13</button>
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="review" aria-labelledby="assessTitle">
+        <div class="section-head">
+          <h2 id="assessTitle">Before planning</h2>
+          <span id="provenanceLine" role="status">Loading case…</span>
+        </div>
+        <dl class="estimates">
+          <div>
+            <dt>Expected cochlear mean</dt>
+            <dd><span id="predMeanVal">–</span> <small>Gy</small></dd>
+          </div>
+          <div>
+            <dt>Historical upper bound (80%)</dt>
+            <dd><span id="upperBoundVal">–</span> <small>Gy</small></dd>
+          </div>
+        </dl>
+        <p id="prePlanWarning" role="status"></p>
+        <p id="prePlanBanner" hidden></p>
+        <div class="section-head post">
+          <h2>After planning</h2>
+          <button id="resetCandidateBtn" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M4 10a8 8 0 1 1 1 7"/></svg>
+            Reset
+          </button>
+        </div>
+        <div class="dose-input">
+          <div>
+            <label for="candidateNumber" id="candidateSourceLabel">Mean cochlear dose</label>
+            <p id="originalDose"></p>
+          </div>
+          <div class="dose-field">
+            <input type="number" id="candidateNumber" min="0" max="30" step="0.01" placeholder="–" aria-describedby="originalDose sliderHelp">
+            <span>Gy</span>
+          </div>
+        </div>
+        <p id="sliderHelp"></p>
+        <div class="ruler">
+          <div class="dose-labels" aria-hidden="true">
+            <span id="expectedDoseLabel" class="dose-label dose-label-expected" data-label="Mean" hidden></span>
+            <span id="upperDoseLabel" class="dose-label dose-label-bound" data-label="Upper bound" hidden></span>
+            <span id="candidateDoseLabel" class="dose-label dose-label-candidate" hidden></span>
+          </div>
+          <div class="dose-scale">
+            <div class="track" aria-hidden="true">
+              <div id="doseMargin"></div>
+              <i id="markerExpected" class="expected"></i>
+              <i id="markerBound" class="bound"></i>
+            </div>
+            <input type="range" id="candidateSlider" min="0" max="8" step="0.01" value="0"
+              aria-label="Simulated TMR10 mean cochlear dose in Gy" aria-describedby="sliderHelp flagTitle referenceStatus verdictSummary">
+          </div>
+          <div id="ticks" aria-hidden="true"></div>
+        </div>
+        <div id="planCheck" role="status" aria-atomic="true">
+          <div class="verdict-heading">
+            <h3 id="flagTitle"></h3>
+            <span id="referenceStatus" hidden></span>
+          </div>
+          <p id="verdictSummary"></p>
+        </div>
+        <div class="comparisons">
+          <div><i class="expected"></i>Expected mean<strong id="meanDelta"></strong></div>
+          <div><i class="bound"></i>Historical upper bound<strong id="cochlearRuleDelta"></strong></div>
+          <div><i></i>4.00 Gy planning reference<strong id="fixedRuleDelta"></strong></div>
+        </div>
+      </section>
+    </div>
+
+    <div class="lower-grid">
+      <section aria-labelledby="cohortTitle">
+        <h2 id="cohortTitle">Cohort comparison</h2>
+        <p>Mean cochlear dose by minimum tumor–cochlea gap in 142 Queen Square plans</p>
+        <canvas id="cohortCanvas" role="img" aria-label="Mean dose in Gy versus minimum gap in mm. The bracket spans the expected mean to the historical upper bound."></canvas>
+        <div class="chart-key">
+          <span><i class="bracket"></i>Mean to upper bound</span>
+          <span id="planKey"><i class="point"></i><span id="planLabel">Plan dose</span></span>
+          <span><i class="near"></i>Nearest cases</span>
+        </div>
+      </section>
+      <section aria-labelledby="nearestTitle">
+        <h2 id="nearestTitle">Nearest cases by geometry</h2>
+        <p>Cases match on four measurements. Prescriptions can differ.</p>
+        <table>
+          <thead><tr><th>Case</th><th>Gap</th><th title="Prescription">Rx</th><th>Mean dose</th></tr></thead>
+          <tbody id="twinsBar"></tbody>
+        </table>
+      </section>
+    </div>
+    <section class="workflow" aria-labelledby="workflowTitle">
+      <h2 id="workflowTitle">Clinical workflow</h2>
+      <ol>
+        <li>
+          <h3>Open a case</h3>
+          <p>Choose a study case or upload a de-identified DICOM ZIP with T1 MR and RTSTRUCT. Confirm the tumor prescription and inspect the tumor and cochlea contours.</p>
+        </li>
+        <li>
+          <h3>Check the estimate</h3>
+          <p>CochleAR uses the selected model to estimate the mean cochlear dose. It adds a margin based on past errors for similar anatomy. If this upper bound exceeds 4 Gy, the planner gets a warning.</p>
+        </li>
+        <li>
+          <h3>Simulate a GammaPlan result</h3>
+          <p>After shot placement, GammaPlan calculates the dose with TMR10. Enter the mean cochlear dose for the same prescription or drag the dot to try another result. Reset restores the original dose when the prescriptions match.</p>
+        </li>
+        <li>
+          <h3>Read both comparisons</h3>
+          <p>A dose higher than expected for this anatomy is above the historical upper bound. This can happen below 4 Gy. The badge compares the dose with 4 Gy separately. The clinician and physicist still assess tumor coverage and decide whether to replan.</p>
+        </li>
+      </ol>
+    </section>
+  </main>
+  <script src="/app.js?v=plan-check-7"></script>
+</body>
+</html>
