@@ -57,6 +57,8 @@ For full raw-DICOM / Plastimatch validation (Track B) and team comparison rules,
 
 Interactive FastAPI research prototype (`webapp/`) running `GCAG`, `PointNet`, `G3`, `G2b`, and an on-demand `3D U-Net` dose-map overlay (`Dose map (U-Net)` tab in the Anatomy viewer). Supports all 142 cohort cases plus de-identified DICOM `.zip` uploads. See [webapp/README.md](webapp/README.md) for setup, GPU checkpoint fetching, and verification.
 
-![CochleAR live web prototype](webapp/docs/screenshot-main.png)
+![CochleAR Axial T1 view on VS-SEG-052](webapp/docs/screenshot-main.png)
 
-![CochleAR 3D U-Net dose-map overlay](webapp/docs/screenshot-dose-map.png)
+![CochleAR 3D contours view on VS-SEG-052](webapp/docs/screenshot-3d-contours.png)
+
+![CochleAR 3D U-Net dose-map overlay on VS-SEG-052](webapp/docs/screenshot-dose-map.png)

@@ -2,13 +2,17 @@
 
 This local research demo compares a plan's mean cochlear dose with a historical upper bound and a 4.00 Gy planning reference. The upper bound is exploratory. The models estimate historical planned dose. The cohort has no hearing outcome or replan quality labels for this comparison.
 
-![CochleAR live web prototype showing VS-SEG-008 with GCAG on RTX 3060](docs/screenshot-main.png)
+![CochleAR Axial T1 view on VS-SEG-052 with GCAG on RTX 3060](docs/screenshot-main.png)
 
-*Default view (`VS-SEG-008`, `GCAG` on RTX 3060): sub-4 Gy plan (`3.55 Gy`) flagged above the `3.25 Gy` historical upper bound.*
+*`Axial T1` view (`VS-SEG-052`, `GCAG` on RTX 3060, `3.44 ms`): `2.16 Gy` planned vs. `2.17 Gy` expected (`2.63 Gy` upper bound).*
 
-![CochleAR 3D U-Net dose-map overlay on VS-SEG-008](docs/screenshot-dose-map.png)
+![CochleAR 3D contours view on VS-SEG-052](docs/screenshot-3d-contours.png)
 
-*`Dose map (U-Net)` view inside the Anatomy panel: predicted dose wash (`≥ 1.5 Gy`) with dashed `4 Gy` and solid `Rx` contours overlaid on the axial T1 MRI.*
+*`3D contours` view (`VS-SEG-052`): tumor and cochlea contour stacks with the shortest tumor–cochlea gap (`6.33 mm`).*
+
+![CochleAR 3D U-Net dose-map overlay on VS-SEG-052](docs/screenshot-dose-map.png)
+
+*`Dose map (U-Net)` view (`VS-SEG-052`, `129.40 ms` on RTX 3060): predicted dose wash (`≥ 1.5 Gy`) with dashed `4 Gy` and solid `Rx` contours overlaid on the axial T1 MRI.*
 
 At the original prescription, each cohort case uses a model that held it out. The bound uses errors from other folds whose training sets overlap. Uploads and edited prescriptions use the average of five models with calibration based on individual fold errors. Coverage for that average remains unverified. The API retains the empirical residual score `p_gt_4gy` for compatibility.
 
