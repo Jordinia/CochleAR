@@ -53,3 +53,15 @@ Interactive FastAPI research prototype (`webapp/`) running `GCAG`, `PointNet`, `
 ![CochleAR flagged below 4 Gy example VS-SEG-008](webapp/docs/screenshot-flagged-below-4gy.png)
 
 ![CochleAR flagged above 4 Gy example VS-SEG-012](webapp/docs/screenshot-flagged-above-4gy.png)
+
+---
+
+## Contributors
+
+| Name | Student ID | Program / Department (NTU) |
+| :--- | :--- | :--- |
+| Bobby Pehtrus | `R15H45013` | Master's Program in Smart Medicine and Health Informatics, International College |
+| Rizki Awanta Jordhie | `R15631066` | Department of Biomechatronics Engineering |
+| Lim Li Chuin | `R15H45025` | Master's Program in Smart Medicine and Health Informatics, International College |
+| Lya Napky | `R14945052` | Graduate Institute of Biomedical Electronics and Bioinformatics |
+| Angela Merici Giannetta Surya | `R14B48008` | Master's Program in Genome and Systems Biology |
