@@ -56,7 +56,7 @@ Interactive FastAPI research prototype (`webapp/`) running `GCAG`, `PointNet`, `
 
 ---
 
-## Contributors
+## Authors
 
 | Name | Student ID | Program / Department (NTU) |
 | :--- | :--- | :--- |
