@@ -1,0 +1,10 @@
+repo commit: e45ea5f
+Traceback (most recent call last):
+  File "/home/<user>/aiim-final-project/server_checks/q1_q3_check.py", line 250, in <module>
+    main()
+  File "/home/<user>/aiim-final-project/server_checks/q1_q3_check.py", line 181, in main
+    q1a = q1a_label_noise(dv, groups)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/<user>/aiim-final-project/server_checks/q1_q3_check.py", line 53, in q1a_label_noise
+    m &= ~flagged
+ValueError: output array is read-only

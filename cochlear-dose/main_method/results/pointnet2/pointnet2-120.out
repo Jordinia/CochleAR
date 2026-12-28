@@ -1,0 +1,12 @@
+SLURM_JOB_ID: 120 | out=/home/<user>/aiim-final-project/server_checks/pointnet2 | cloud=/home/<user>/aiim-final-project/server_checks/pointnet_l0/point_clouds_142.npz
+repo commit: e45ea5f
+baseline md5 914fc4366c53e2f927162b4d88318928 (job 93 = 914fc4366c53e2f927162b4d88318928)
+selftest ok: output (3,), params 42433
+22:23:35 started fold 0 (pid 1176357)
+22:23:35 started fold 1 (pid 1176359)
+22:23:35 started fold 2 (pid 1176361)
+22:23:35 started fold 3 (pid 1176363)
+22:23:35 started fold 4 (pid 1176365)
+22:23:41 workers finished, failed: 0
+trainings: 5, summed time 0.2 min
+Test run: no merge.

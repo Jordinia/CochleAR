@@ -1,0 +1,61 @@
+== Index: 1928 folders, 242 patients
+== Cohort: 142 kept  [audit: 142]
+  excluded   1  VS-SEG-001: T1 dose displaced (audit)
+  excluded  96  no whole-cochlea contour
+  excluded   2  no VS target (meningioma only)
+  excluded   1  VS-SEG-222: Rx exported as 100 (audit)
+wrote /home/<user>/aiim-final-project/checks/cochlea/per_bundle.csv
+
+== Bundles analysed: 283 ok, 1 failed
+  FAIL VS-SEG-037 T2 ValueError('The number of bytes of pixel data is less than expected (148208 vs 14479500 bytes) - the dataset may be corrupted, have an invalid group 0028 element value, or the transfer syntax may be i
+  bundle labels: {'T2': 141, 'T1': 138, 'T1*': 4, 'T2*': 1}
+
+== T1 vs T2 copy, cochlea mean dose |difference| (Gy): n=141 mean=0.14 sd=0.20 median=0.09 [0.04, 0.18]  max=1.76
+
+== T1 copy: cohort numbers (audit values in brackets)
+  patients: 142  [142]
+  cochlea mean dose Gy: n=142 mean=3.12 sd=1.10 median=2.87 [2.41, 3.47]  [3.13 +/- 1.07, median 2.86]
+  over 4 Gy: 27 = 19.0%  [18.3%]
+  gap mm: n=142 mean=2.54 sd=1.85 median=2.06 [1.30, 3.08]  [median 2.06]
+  gap < 3 mm: 73.2%  [73.2%]
+  gap tertile cut points: 1.61, 2.70  [1.61, 2.70]
+  tumour coverage %: n=142 mean=91.68 sd=2.75 median=92.34 [89.94, 93.63]  [93.32 +/- 2.75]
+  tumour D95 Gy: n=142 mean=12.20 sd=0.75 median=12.37 [11.89, 12.73]  [12.57]
+  cochlea voxels: n=142 mean=45.37 sd=15.79 median=43.31 [34.42, 53.84]  [~40]
+  max contour z-spread mm (0 = planar): 0.00
+
+== T1 copy: is the cochlea dose lower than the same-distance dose?
+  patients with a reference shell: 141
+  observed Gy: n=141 mean=3.11 sd=1.11 median=2.86 [2.41, 3.46]
+  expected Gy: n=141 mean=4.25 sd=1.52 median=4.07 [3.27, 5.14]
+  observed - expected Gy: n=141 mean=-1.13 sd=1.18 median=-0.99 [-1.77, -0.35]
+  ratio observed / expected: n=141 mean=0.78 sd=0.23 median=0.76 [0.64, 0.89]
+  Wilcoxon observed vs expected: p = 2.28e-19
+  percentile (0.5 = no sparing): n=141 mean=0.24 sd=0.15 median=0.23 [0.14, 0.33]; below 0.5 in 94% of patients; Wilcoxon vs 0.5: p = 3.98e-23
+  gap < 1.61  n= 45  median obs-exp=-1.78 Gy  median percentile=0.15
+  1.61-2.70   n= 46  median obs-exp=-1.15 Gy  median percentile=0.20
+  gap > 2.70  n= 50  median obs-exp=-0.58 Gy  median percentile=0.28
+
+== T2 copy: cohort numbers (audit values in brackets)
+  patients: 141  [142]
+  cochlea mean dose Gy: n=141 mean=3.12 sd=1.03 median=2.85 [2.47, 3.48]  [3.13 +/- 1.07, median 2.86]
+  over 4 Gy: 24 = 17.0%  [18.3%]
+  gap mm: n=141 mean=2.62 sd=1.88 median=2.14 [1.46, 3.31]  [median 2.06]
+  gap < 3 mm: 71.6%  [73.2%]
+  gap tertile cut points: 1.66, 2.73  [1.61, 2.70]
+  tumour coverage %: n=141 mean=93.54 sd=2.44 median=94.10 [92.77, 95.09]  [93.32 +/- 2.75]
+  tumour D95 Gy: n=141 mean=12.58 sd=0.57 median=12.74 [12.28, 12.99]  [12.57]
+  cochlea voxels: n=141 mean=57.36 sd=17.45 median=55.19 [45.44, 66.19]  [~40]
+  max contour z-spread mm (0 = planar): 0.00
+
+== T2 copy: is the cochlea dose lower than the same-distance dose?
+  patients with a reference shell: 141
+  observed Gy: n=141 mean=3.12 sd=1.03 median=2.85 [2.47, 3.48]
+  expected Gy: n=141 mean=4.16 sd=1.44 median=4.00 [3.14, 5.11]
+  observed - expected Gy: n=141 mean=-1.05 sd=1.14 median=-0.86 [-1.66, -0.34]
+  ratio observed / expected: n=141 mean=0.80 sd=0.29 median=0.77 [0.63, 0.90]
+  Wilcoxon observed vs expected: p = 2.47e-18
+  percentile (0.5 = no sparing): n=141 mean=0.24 sd=0.15 median=0.23 [0.14, 0.32]; below 0.5 in 94% of patients; Wilcoxon vs 0.5: p = 2.38e-23
+  gap < 1.61  n= 43  median obs-exp=-1.80 Gy  median percentile=0.15
+  1.61-2.70   n= 50  median obs-exp=-0.97 Gy  median percentile=0.23
+  gap > 2.70  n= 48  median obs-exp=-0.45 Gy  median percentile=0.30

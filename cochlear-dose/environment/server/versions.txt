@@ -1,0 +1,6 @@
+== env-q1q3
+3.11.18 (main, Oct 26 2026, 11:35:17) [GCC 15.3.0]
+ModuleNotFoundError: No module named 'torch'
+== env-pointnet
+3.11.18 (main, Oct 26 2026, 11:35:17) [GCC 15.3.0]
+2.16.0+cu132 13.2

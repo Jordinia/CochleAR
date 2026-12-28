@@ -1,0 +1,20 @@
+Cleaner labels, step 1 (v2). Patients 142; rule fixed 2026-12-21 before running (see docstring).
+
+errors: 1 VS-SEG-037: ValueError('The number of bytes of pixel data is less than expected (148208 vs 14479500 bytes) - the dataset may be corrupted, have an invalid group 0028 element value, or the transfer syntax may be i
+note_t1: {'MR series of the json not found': 4}
+note_t2: {'MR series of the json not found': 1}
+SANITY rtss_t1 vs official: n 138, mean |diff| 0.0000 Gy, max 0.000 (need <= 0.05) -> OK
+check rtss_t2 vs job 98 cmean_native: n 140, mean |diff| 0.0716 Gy
+Dice JSON vs RTSTRUCT, T1: mean 79.3%, min 45.7% (published 99.9%)
+Dice JSON vs RTSTRUCT, T2: mean 99.8%, min 77.5% (published 97.6%)
+JSON T1 outlines not lying on a slice: mean share 0.42; cochlea voxels json / rtss median 225 / 177
+JSON T2 outlines not lying on a slice: mean share 0.00; cochlea voxels json / rtss median 161 / 161
+
+== Each label minus the official label (Gy)
+  label       n    mean  mean|d|   Near  Middle    Far  >0.3 Gy  4 Gy flips  rho with GCAG |err|
+  rtss_t2   140  +0.007    0.096  0.137   0.097  0.056        7           5   +0.24 (p 0.00381)
+  json_t1   138  +0.019    0.194  0.301   0.194  0.100       25           5   +0.23 (p 0.00666)
+  json_t2   140  +0.005    0.097  0.137   0.102  0.055        7           5   +0.26 (p 0.00188)
+
+== 10 largest json_t2 - official
+  VS-SEG-128 -1.15 (Near), VS-SEG-243 +0.41 (Middle), VS-SEG-162 +0.40 (Near), VS-SEG-051 -0.40 (Middle), VS-SEG-179 -0.34 (Middle), VS-SEG-045 -0.32 (Near), VS-SEG-003 +0.30 (Near), VS-SEG-020 +0.30 (Near), VS-SEG-236 -0.25 (Middle), VS-SEG-093 +0.25 (Near)

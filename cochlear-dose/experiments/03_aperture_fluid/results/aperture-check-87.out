@@ -1,0 +1,25 @@
+repo commit: e45ea5f
+== Index: 1928 folders, 242 patients; cohort 142
+wrote /home/<user>/aiim-final-project/checks/aperture/aperture_features.csv
+errors: 0
+frame used: {'T2': 141, 'T1': 1}
+fluid notes: {'': 101, 'cochlea not brighter than tumour': 40, 'T1 frame only, fluid not measured': 1}
+       gap_mask_mm  gap_fluid_frac  gap_fluid_index  tv_near2_cc  coc_contact_frac  region_voxels  coc_voxels
+count      142.000         101.000          101.000      142.000           142.000        142.000     142.000
+mean         2.937           0.049           -7.001        0.003             0.001        256.246     180.338
+std          1.871           0.039           25.998        0.006             0.005         73.178      61.055
+min          0.469           0.000         -256.582        0.000             0.000        102.000      85.000
+25%          1.690           0.021           -5.025        0.000             0.000        210.250     139.000
+50%          2.485           0.038           -2.161        0.000             0.000        255.000     164.000
+75%          3.638           0.060           -1.101        0.003             0.000        284.750     214.000
+max          8.971           0.174           -0.074        0.029             0.030        512.000     388.000
+Traceback (most recent call last):
+  File "/home/<user>/aiim-final-project/server_checks/aperture_check.py", line 402, in <module>
+    main()
+  File "/home/<user>/aiim-final-project/server_checks/aperture_check.py", line 398, in main
+    analyse(args, feats)
+  File "/home/<user>/aiim-final-project/server_checks/aperture_check.py", line 257, in analyse
+    import reproduce_geometry_baselines as rgb
+  File "/home/<user>/aiim-final-project/GammaKnife_Cochlear_Dose/scripts/reproduce_geometry_baselines.py", line 25, in <module>
+    import sklearn
+ModuleNotFoundError: No module named 'sklearn'

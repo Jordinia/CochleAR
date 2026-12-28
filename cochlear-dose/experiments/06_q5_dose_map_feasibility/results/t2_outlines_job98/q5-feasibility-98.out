@@ -1,0 +1,46 @@
+SLURM_JOB_ID: 98
+repo commit: e45ea5f
+== GPU check (for the training step)
+PARTITION GRES TIMELIMIT AVAIL
+main* (null) infinite up
+Failed to initialize NVML: Driver/library version mismatch
+NVML library version: 580.196
+no GPU visible on this node
+torch: 2.16.0+cu132 | cuda available: True
+== Index: 1928 folders, 242 patients; processing 142
+
+== Dose grid
+  spacing x 1.0 / y 1.0 / z 1.0 mm: 142 patients
+  grid sizes (top 5): {'193x196x157': 1, '176x180x162': 1, '186x187x161': 1, '189x197x157': 1, '176x188x151': 1}
+  bundles used: {'T2': 140, 'T1': 2} | fallback bundle: 1
+  Rx plan vs CSV: max |diff| 0.000 Gy
+
+== Cube (64^3, 1 mm)
+  all contours inside cube: True (max half-extent 18.7 mm)
+  cube covered by dose grid: min 1.000, median 1.000
+  cochlea covered by dose grid: min 1.000
+  highest dose on cube faces / Rx: median 0.109, max 0.352
+  tumour median dose / Rx: median 1.325 (sanity, expect >= 1)
+
+== Target check: cochlear mean vs v2 label (co_dmean_gy)
+  native dose grid: mean diff -0.0181 Gy | MAE 0.1137 | max |diff| 1.5473 | worst VS-SEG-128
+  1 mm cube       : mean diff +0.0321 Gy | MAE 0.1154 | max |diff| 0.9309 | worst VS-SEG-128
+
+== Prior-only arm | Near: min_dist < 1.834 mm (n=43) | >4 Gy n=26
+  sigma 2 mm (sensitivity): MAE All 0.6937 | Near 0.9631 | >4 Gy 1.3638 Gy
+  sigma 3 mm (sensitivity): MAE All 0.6927 | Near 0.9677 | >4 Gy 1.3719 Gy
+  sigma 4 mm (main): MAE All 0.6944 | Near 0.9895 | >4 Gy 1.3970 Gy
+  sigma 5 mm (sensitivity): MAE All 0.6873 | Near 1.0087 | >4 Gy 1.4378 Gy
+
+== Prior (sigma 4 mm) vs saved job 93 predictions (diff < 0 = prior better)
+  vs Gaussian process (19 geo)          All   : +0.070 Gy [-0.024, +0.168]
+  vs Gaussian process (19 geo)          Near  : -0.029 Gy [-0.272, +0.228]
+  vs Gaussian process (19 geo)          gt4Gy : +0.191 Gy [-0.149, +0.560]
+  vs Elastic Net, normalized (19 geo)   All   : +0.068 Gy [-0.021, +0.157]
+  vs Elastic Net, normalized (19 geo)   Near  : -0.016 Gy [-0.236, +0.203]
+  vs Elastic Net, normalized (19 geo)   gt4Gy : +0.163 Gy [-0.155, +0.479]
+  vs PointNet: points + 19 geo          All   : +0.122 Gy [+0.025, +0.221]
+  vs PointNet: points + 19 geo          Near  : +0.123 Gy [-0.137, +0.398]
+  vs PointNet: points + 19 geo          gt4Gy : +0.279 Gy [-0.115, +0.689]
+
+Saved /home/<user>/aiim-final-project/server_checks/q5_feasibility/q5_cubes_142.npz

@@ -1,0 +1,39 @@
+n = 142. Error = predicted - planned (Gy). 'Share' = this group's part of all absolute error.
+
+== 1. Where the error lives, by patient group
+group                     n |       GP avg  share  bias | PointNet avg  share  bias |     GCAG avg  share  bias |    U-Net avg  share  bias
+Near (< 1.83 mm)         43 |         1.02   49% -0.03 |         0.87   46% -0.03 |         0.89   47% -0.09 |         0.93   47% -0.09
+Middle                   50 |         0.55   31% -0.02 |         0.51   32% -0.15 |         0.52   32% -0.14 |         0.56   33% -0.16
+Far (>= 3.02 mm)         49 |         0.35   20% +0.07 |         0.38   23% +0.05 |         0.35   21% +0.01 |         0.35   20% +0.02
+Above 4 Gy               26 |         1.20   35% -1.20 |         1.12   36% -1.10 |         1.21   39% -1.16 |         1.28   39% -1.20
+4 Gy or below           116 |         0.49   65% +0.28 |         0.45   64% +0.19 |         0.43   61% +0.17 |         0.45   61% +0.18
+Rx 12 Gy                 22 |         0.49   12% +0.05 |         0.47   13% -0.02 |         0.45   12% -0.00 |         0.55   14% +0.10
+Rx 13 Gy                120 |         0.65   88% +0.00 |         0.59   87% -0.05 |         0.59   88% -0.09 |         0.61   86% -0.11
+CISS T2 scan            125 |         0.62   87% -0.02 |         0.58   89% -0.09 |         0.57   88% -0.10 |         0.58   86% -0.10
+TSE T2 scan              17 |         0.68   13% +0.22 |         0.51   11% +0.24 |         0.60   12% +0.11 |         0.71   14% +0.14
+Small tumour             47 |         0.72   38% +0.03 |         0.61   35% -0.00 |         0.64   37% -0.04 |         0.59   33% -0.15
+Medium tumour            47 |         0.52   28% +0.05 |         0.52   30% -0.02 |         0.51   29% +0.01 |         0.53   29% +0.06
+Large tumour             48 |         0.62   34% -0.05 |         0.59   35% -0.12 |         0.57   34% -0.18 |         0.67   38% -0.13
+
+== 2. Is the error shared by all models?
+  correlation of signed errors: GP-PointNet 0.93, GP-GCAG 0.95, GP-U-Net 0.86, PointNet-GCAG 0.95, PointNet-U-Net 0.84, GCAG-U-Net 0.85
+  best model per patient (picked with hindsight): average error 0.386 Gy (each model alone: GP 0.624, PointNet 0.573, GCAG 0.572, U-Net 0.599)
+  patients where every model is off by more than 1 Gy: 15 (VS-SEG-007, VS-SEG-012, VS-SEG-013, VS-SEG-020, VS-SEG-030, VS-SEG-045, VS-SEG-046, VS-SEG-050, VS-SEG-107, VS-SEG-128, VS-SEG-141, VS-SEG-155, VS-SEG-173, VS-SEG-199, VS-SEG-200); they hold 30% of all error
+  patients where all models err in the same direction: 107 of 142
+
+== 3. Plan style (from the real dose map; not available before planning)
+  dose in the 1-3 mm shell outside the tumour / Rx: median 0.65 (range 0.43 to 0.78); same shell >10 mm from the cochlea: median 0.65
+  tumour mean dose / Rx: median 1.34 (range 1.18 to 1.52)
+  GP      : under-prediction vs spill away from the cochlea rho +0.07 (p 4.0e-01) | vs tumour hotness rho +0.01 (p 8.9e-01) | both together explain 0% of the error variance
+  PointNet: under-prediction vs spill away from the cochlea rho +0.07 (p 4.0e-01) | vs tumour hotness rho -0.00 (p 9.6e-01) | both together explain 0% of the error variance
+  GCAG    : under-prediction vs spill away from the cochlea rho +0.12 (p 1.5e-01) | vs tumour hotness rho +0.01 (p 8.7e-01) | both together explain 1% of the error variance
+  U-Net   : under-prediction vs spill away from the cochlea rho -0.01 (p 8.6e-01) | vs tumour hotness rho -0.09 (p 2.6e-01) | both together explain 1% of the error variance
+  high-dose patients vs the rest: spill away from the cochlea 0.67 vs 0.65; tumour hotness 1.32 vs 1.34
+
+== 4. Label definition: cochlear mean on the T2 outline vs the official T1 label
+  average |T2 - T1| 0.115 Gy; above 0.3 Gy for 9 patients
+  GP      : error vs label ambiguity rho +0.37 (p 4.8e-06); patients with |T2 - T1| > 0.3 Gy hold 13% of the error
+  PointNet: error vs label ambiguity rho +0.37 (p 6.3e-06); patients with |T2 - T1| > 0.3 Gy hold 9% of the error
+  GCAG    : error vs label ambiguity rho +0.35 (p 1.5e-05); patients with |T2 - T1| > 0.3 Gy hold 12% of the error
+  U-Net   : error vs label ambiguity rho +0.36 (p 1.1e-05); patients with |T2 - T1| > 0.3 Gy hold 12% of the error
+  upper bound on what label ambiguity alone can explain: 0.115 of the ~0.57-0.62 Gy average error

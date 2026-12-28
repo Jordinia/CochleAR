@@ -1,0 +1,10 @@
+PyTorch 2.16.0+cu132 | device=cuda | arms=['gcag_distance_only'] | seeds=5 | n=142 | T1 usable 134, T2 usable 141, point doses 141
+
+== GCAG distance-only edges ({'edge_distance_only': True})
+{"arm": "gcag_distance_only", "fold": 1, "seed": 0, "best_epoch": 25, "inner_val_mae_gy": 0.707, "test_mae_gy": 0.6244, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 5.6}
+{"arm": "gcag_distance_only", "fold": 1, "seed": 1, "best_epoch": 23, "inner_val_mae_gy": 0.4771, "test_mae_gy": 0.6586, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 2.9}
+{"arm": "gcag_distance_only", "fold": 1, "seed": 2, "best_epoch": 80, "inner_val_mae_gy": 0.566, "test_mae_gy": 0.6189, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 5.9}
+{"arm": "gcag_distance_only", "fold": 1, "seed": 3, "best_epoch": 72, "inner_val_mae_gy": 0.3626, "test_mae_gy": 0.6557, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 5.5}
+{"arm": "gcag_distance_only", "fold": 1, "seed": 4, "best_epoch": 13, "inner_val_mae_gy": 0.5101, "test_mae_gy": 0.6402, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 2.3}
+GCAG distance-only edges (folds [1]): MAE on these folds = 0.61969 Gy
+Parts saved; run --merge-only when all arms are done.

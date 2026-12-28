@@ -1,0 +1,99 @@
+SLURM_JOB_ID: 108 | arms=gcag_rerun,gcag_no_edge_bias,gcag_distance_only,gcag_no_geo | out=/home/<user>/aiim-final-project/server_checks/gcag_v2_inside | cloud=/home/<user>/aiim-final-project/server_checks/pointnet_l0/point_clouds_142.npz
+repo commit: e45ea5f
+baseline: /home/<user>/aiim-final-project/server_checks/pointnet_ablation/ablation_oof_predictions.csv | md5 914fc4366c53e2f927162b4d88318928 (job 93 = 914fc4366c53e2f927162b4d88318928)
+baseline PointNet MAE 0.57277 Gy (job 93 = 0.57277)
+zero-gate check: max |improved+MRI - improved| at start = 0.00e+00
+shapes: pred (3,), point doses (3, 64); gate gradients non-zero
+params: job 94 GCAG 22,933 | v2 no extras 22,933 | improved 29,238 | improved + MRI 32,300
+SELFTEST PASSED
+MPS: started (pipe /tmp/mps-pipe-108)
+23:20:02 started gcag_rerun_f0 (pid 1159781)
+23:20:02 started gcag_rerun_f1 (pid 1159786)
+23:20:02 started gcag_rerun_f2 (pid 1159791)
+23:20:02 started gcag_rerun_f3 (pid 1159796)
+23:20:02 started gcag_rerun_f4 (pid 1159801)
+23:20:02 started gcag_no_edge_bias_f0 (pid 1159806)
+23:20:02 started gcag_no_edge_bias_f1 (pid 1159811)
+23:20:02 started gcag_no_edge_bias_f2 (pid 1159816)
+23:20:02 started gcag_no_edge_bias_f3 (pid 1159821)
+23:20:02 started gcag_no_edge_bias_f4 (pid 1159826)
+23:20:02 started gcag_distance_only_f0 (pid 1159831)
+23:20:02 started gcag_distance_only_f1 (pid 1159836)
+23:20:02 started gcag_distance_only_f2 (pid 1159841)
+23:20:02 started gcag_distance_only_f3 (pid 1159846)
+23:20:02 started gcag_distance_only_f4 (pid 1159851)
+23:20:02 started gcag_no_geo_f0 (pid 1159856)
+23:20:27 started gcag_no_geo_f1 (pid 1159966)
+23:20:28 started gcag_no_geo_f2 (pid 1159974)
+23:20:28 started gcag_no_geo_f3 (pid 1159982)
+23:20:30 started gcag_no_geo_f4 (pid 1159996)
+23:20:53 all workers finished, failed: 0
+trainings: 100, summed training time 8.1 min
+
+== Cochlear mean dose, MAE (Gy) | Near < 1.834 mm (n=43) | >4 Gy n=26
+  GCAG: points + 19 geo (rerun)      All 0.5723 | Near 0.8877 | >4 Gy 1.2113
+  GCAG without geometric bias        All 0.6021 | Near 0.9560 | >4 Gy 1.3044
+  GCAG distance-only edges           All 0.5875 | Near 0.9362 | >4 Gy 1.3091
+  GCAG without 19 geo (points + Rx)  All 0.6955 | Near 1.0445 | >4 Gy 1.7304
+  Gaussian process (19 geo)          All 0.6241 | Near 1.0202 | >4 Gy 1.2038
+  Elastic Net, normalized (19 geo)   All 0.6263 | Near 1.0050 | >4 Gy 1.2336
+  PointNet: points + 19 geo          All 0.5728 | Near 0.8673 | >4 Gy 1.1178
+  single seeds GCAG: points + 19 geo (rerun): 0.6081, 0.6300, 0.6291, 0.6270, 0.6381
+  single seeds GCAG without geometric bias: 0.6423, 0.6236, 0.6736, 0.6366, 0.7098
+  single seeds GCAG distance-only edges: 0.6097, 0.6115, 0.6476, 0.6465, 0.6805
+  single seeds GCAG without 19 geo (points + Rx): 0.7451, 0.7027, 0.6474, 0.7427, 0.7853
+  rerun check vs job 94 (0.5723): 0.5723 -> OK
+
+== Paired bootstrap (diff < 0 = first better)
+  GCAG without geometric bias    vs GCAG: points + 19 geo (rerun)    All   : +0.030 [+0.010, +0.051]
+  GCAG without geometric bias    vs GCAG: points + 19 geo (rerun)    Near  : +0.068 [+0.023, +0.116]
+  GCAG without geometric bias    vs GCAG: points + 19 geo (rerun)    gt4Gy : +0.093 [+0.027, +0.162]
+  GCAG distance-only edges       vs GCAG: points + 19 geo (rerun)    All   : +0.015 [-0.012, +0.043]
+  GCAG distance-only edges       vs GCAG: points + 19 geo (rerun)    Near  : +0.049 [-0.017, +0.119]
+  GCAG distance-only edges       vs GCAG: points + 19 geo (rerun)    gt4Gy : +0.097 [-0.008, +0.204]
+  GCAG without 19 geo (points + Rx) vs GCAG: points + 19 geo (rerun)    All   : +0.123 [+0.043, +0.207]
+  GCAG without 19 geo (points + Rx) vs GCAG: points + 19 geo (rerun)    Near  : +0.158 [-0.078, +0.403]
+  GCAG without 19 geo (points + Rx) vs GCAG: points + 19 geo (rerun)    gt4Gy : +0.520 [+0.248, +0.834]
+  GCAG: points + 19 geo (rerun)  vs Gaussian process (19 geo)        All   : -0.052 [-0.097, -0.008]
+  GCAG: points + 19 geo (rerun)  vs Gaussian process (19 geo)        Near  : -0.132 [-0.242, -0.033]
+  GCAG: points + 19 geo (rerun)  vs Gaussian process (19 geo)        gt4Gy : +0.007 [-0.164, +0.149]
+  GCAG: points + 19 geo (rerun)  vs Elastic Net, normalized (19 geo) All   : -0.054 [-0.106, -0.006]
+  GCAG: points + 19 geo (rerun)  vs Elastic Net, normalized (19 geo) Near  : -0.116 [-0.246, -0.005]
+  GCAG: points + 19 geo (rerun)  vs Elastic Net, normalized (19 geo) gt4Gy : -0.021 [-0.225, +0.144]
+  GCAG: points + 19 geo (rerun)  vs PointNet: points + 19 geo        All   : -0.000 [-0.036, +0.039]
+  GCAG: points + 19 geo (rerun)  vs PointNet: points + 19 geo        Near  : +0.020 [-0.080, +0.143]
+  GCAG: points + 19 geo (rerun)  vs PointNet: points + 19 geo        gt4Gy : +0.091 [-0.038, +0.263]
+  GCAG without geometric bias    vs Gaussian process (19 geo)        All   : -0.022 [-0.068, +0.022]
+  GCAG without geometric bias    vs Gaussian process (19 geo)        Near  : -0.064 [-0.180, +0.046]
+  GCAG without geometric bias    vs Gaussian process (19 geo)        gt4Gy : +0.101 [-0.057, +0.229]
+  GCAG without geometric bias    vs Elastic Net, normalized (19 geo) All   : -0.024 [-0.075, +0.024]
+  GCAG without geometric bias    vs Elastic Net, normalized (19 geo) Near  : -0.049 [-0.162, +0.060]
+  GCAG without geometric bias    vs Elastic Net, normalized (19 geo) gt4Gy : +0.070 [-0.103, +0.216]
+  GCAG without geometric bias    vs PointNet: points + 19 geo        All   : +0.029 [-0.010, +0.076]
+  GCAG without geometric bias    vs PointNet: points + 19 geo        Near  : +0.089 [-0.021, +0.225]
+  GCAG without geometric bias    vs PointNet: points + 19 geo        gt4Gy : +0.185 [+0.035, +0.381]
+  GCAG distance-only edges       vs Gaussian process (19 geo)        All   : -0.037 [-0.089, +0.014]
+  GCAG distance-only edges       vs Gaussian process (19 geo)        Near  : -0.083 [-0.218, +0.046]
+  GCAG distance-only edges       vs Gaussian process (19 geo)        gt4Gy : +0.105 [-0.086, +0.269]
+  GCAG distance-only edges       vs Elastic Net, normalized (19 geo) All   : -0.039 [-0.089, +0.011]
+  GCAG distance-only edges       vs Elastic Net, normalized (19 geo) Near  : -0.069 [-0.182, +0.038]
+  GCAG distance-only edges       vs Elastic Net, normalized (19 geo) gt4Gy : +0.077 [-0.071, +0.206]
+  GCAG distance-only edges       vs PointNet: points + 19 geo        All   : +0.015 [-0.029, +0.066]
+  GCAG distance-only edges       vs PointNet: points + 19 geo        Near  : +0.070 [-0.049, +0.209]
+  GCAG distance-only edges       vs PointNet: points + 19 geo        gt4Gy : +0.192 [+0.024, +0.391]
+  GCAG without 19 geo (points + Rx) vs Gaussian process (19 geo)        All   : +0.071 [-0.021, +0.165]
+  GCAG without 19 geo (points + Rx) vs Gaussian process (19 geo)        Near  : +0.024 [-0.218, +0.276]
+  GCAG without 19 geo (points + Rx) vs Gaussian process (19 geo)        gt4Gy : +0.528 [+0.276, +0.819]
+  GCAG without 19 geo (points + Rx) vs Elastic Net, normalized (19 geo) All   : +0.070 [-0.018, +0.156]
+  GCAG without 19 geo (points + Rx) vs Elastic Net, normalized (19 geo) Near  : +0.040 [-0.187, +0.257]
+  GCAG without 19 geo (points + Rx) vs Elastic Net, normalized (19 geo) gt4Gy : +0.497 [+0.275, +0.715]
+  GCAG without 19 geo (points + Rx) vs PointNet: points + 19 geo        All   : +0.123 [+0.030, +0.221]
+  GCAG without 19 geo (points + Rx) vs PointNet: points + 19 geo        Near  : +0.175 [-0.095, +0.464]
+  GCAG without 19 geo (points + Rx) vs PointNet: points + 19 geo        gt4Gy : +0.613 [+0.293, +0.969]
+
+== DECISIONS: {}
+  GCAG: points + 19 geo (rerun) attention vs distance: mean rho -0.287, negative in 94% of patients
+  GCAG without geometric bias attention vs distance: mean rho -0.302, negative in 94% of patients
+  GCAG distance-only edges attention vs distance: mean rho -0.363, negative in 96% of patients
+  GCAG without 19 geo (points + Rx) attention vs distance: mean rho -0.249, negative in 79% of patients
+MPS: stopped

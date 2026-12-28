@@ -1,0 +1,15 @@
+SLURM_JOB_ID: 109 | repo commit: e45ea5f
+GCAG oof md5: 5c6aa9e3cc6474ed1f43671c92751d0f
+matplotlib: yes (QA sheet)
+== Index: 1928 folders, 242 patients; cohort 142
+wrote /home/<user>/aiim-final-project/server_checks/fundus_proxy/fundus_proxy_features.csv
+       gap_mask_mm  tip_to_cochlea_mm  cap_mm3  tip_fluid_frac
+count        3.000              3.000    3.000           3.000
+mean         2.733              2.617    1.398           0.027
+std          2.372              2.483    1.704           0.046
+min          0.773              0.547    0.000           0.000
+25%          1.415              1.240    0.449           0.000
+50%          2.056              1.933    0.897           0.000
+75%          3.713              3.651    2.097           0.040
+max          5.370              5.370    3.296           0.080
+smoke test: no analysis

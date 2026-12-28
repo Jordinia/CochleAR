@@ -1,0 +1,86 @@
+{
+  "decisions": {
+    "improved_helps": false,
+    "improved_new_main_model": false,
+    "mri_helps": false
+  },
+  "near_cut_mm": 1.834274512792796,
+  "results": [
+    {
+      "model": "GCAG: points + 19 geo (rerun)",
+      "mae_All": 0.572269862071729,
+      "mae_Near": 0.8876573532819748,
+      "mae_gt4Gy": 1.2112654105975078
+    },
+    {
+      "model": "GCAG improved",
+      "mae_All": 0.6042039696599396,
+      "mae_Near": 0.9708432614110235,
+      "mae_gt4Gy": 1.351395766895551
+    },
+    {
+      "model": "GCAG improved + MRI",
+      "mae_All": 0.5870646423647102,
+      "mae_Near": 0.897857761313749,
+      "mae_gt4Gy": 1.1801416761600054
+    },
+    {
+      "model": "Gaussian process (19 geo)",
+      "mae_All": 0.624134866747186,
+      "mae_Near": 1.0201696429884357,
+      "mae_gt4Gy": 1.2037623130754809
+    },
+    {
+      "model": "Elastic Net, normalized (19 geo)",
+      "mae_All": 0.6262726795403029,
+      "mae_Near": 1.0049684424458105,
+      "mae_gt4Gy": 1.233635926291662
+    },
+    {
+      "model": "PointNet: points + 19 geo",
+      "mae_All": 0.5727693485332207,
+      "mae_Near": 0.8672863280357318,
+      "mae_gt4Gy": 1.117841726197646
+    }
+  ],
+  "extra": {
+    "gcag_rerun_attention": {
+      "per_patient_mean_rho": -0.287229367277135,
+      "per_patient_median_rho": -0.2979006923781185,
+      "per_patient_fraction_negative": 0.9436619718309859,
+      "pooled_rho": -0.2115486245530793,
+      "expected_sign": "negative",
+      "n_patients_valid": 142
+    },
+    "gcag_plus_point_dose_mae_gy": 0.7735100984573364,
+    "gcag_plus_attention": {
+      "per_patient_mean_rho": -0.30109936764721784,
+      "per_patient_median_rho": -0.3071494478141451,
+      "per_patient_fraction_negative": 0.8098591549295775,
+      "pooled_rho": -0.23673047848527853,
+      "expected_sign": "negative",
+      "n_patients_valid": 142
+    },
+    "gcag_plus_mri_gate_gap": [
+      -0.0006039999999999985,
+      0.07512679671062783
+    ],
+    "gcag_plus_mri_gate_points": [
+      0.0011960000000000004,
+      0.04499906203466912
+    ],
+    "gcag_plus_mri_point_dose_mae_gy": 0.7706764936447144,
+    "gcag_plus_mri_attention": {
+      "per_patient_mean_rho": -0.3041565926879364,
+      "per_patient_median_rho": -0.35422972934309904,
+      "per_patient_fraction_negative": 0.7464788732394366,
+      "pooled_rho": -0.2270406738765901,
+      "expected_sign": "negative",
+      "n_patients_valid": 142
+    }
+  },
+  "shuffle_control": [
+    0.8572299290130924,
+    0.8048376771429115
+  ]
+}

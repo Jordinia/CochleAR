@@ -1,0 +1,94 @@
+{
+  "decision_rule": "adopt_gcag_for_l2 = GCAG_L0_FGEOM beats B_job92 (ensemble) with diff < 0 and 95% CI upper < 0 on All or Near",
+  "interpretation": {
+    "adopt_gcag_for_l2": false,
+    "fgeom_vs_B_job92": {
+      "ensemble_beats": false,
+      "ensemble_hit_subgroups": [],
+      "single_seeds_beat_All": "0/5",
+      "single_seeds_beat_Near": "0/5"
+    },
+    "rx_vs_A_job92": {
+      "ensemble_beats": false,
+      "ensemble_hit_subgroups": [],
+      "single_seeds_beat_All": "1/5",
+      "single_seeds_beat_Near": "1/5"
+    },
+    "beats_geometry_best_G3": {
+      "ensemble_beats": true,
+      "ensemble_hit_subgroups": [
+        "All",
+        "Near"
+      ],
+      "single_seeds_beat_All": "0/5",
+      "single_seeds_beat_Near": "0/5"
+    },
+    "beats_geometry_G2b": {
+      "ensemble_beats": true,
+      "ensemble_hit_subgroups": [
+        "All",
+        "Near"
+      ],
+      "single_seeds_beat_All": "0/5",
+      "single_seeds_beat_Near": "0/5"
+    },
+    "rx_arm_beats_G3": {
+      "ensemble_beats": false,
+      "ensemble_hit_subgroups": [],
+      "single_seeds_beat_All": "0/5",
+      "single_seeds_beat_Near": "0/5"
+    },
+    "fgeom_beats_rx_arm": {
+      "ensemble_beats": true,
+      "ensemble_hit_subgroups": [
+        "All"
+      ],
+      "single_seeds_beat_All": "3/5",
+      "single_seeds_beat_Near": "0/5"
+    }
+  },
+  "baseline_mae_gy": {
+    "G2b": 0.6262726795403027,
+    "G3": 0.624134866747186
+  },
+  "job92_comparison": {
+    "b_job92_mae_gy": 0.5727693485332207,
+    "gcag_fgeom_mae_gy": 0.572269862071729
+  },
+  "shuffled_control": {
+    "arm": "GCAG_L0_FGEOM",
+    "shuffle_seed": 999,
+    "shuffled_oof_mae_gy": 0.8671387089164131,
+    "always_mean_mae_gy": 0.8048376771429115,
+    "ratio": 1.0774081948979621,
+    "limit": 0.88,
+    "passed": true
+  },
+  "attention_distance_spearman": {
+    "per_patient_mean_rho": -0.2872292597352159,
+    "per_patient_median_rho": -0.2979006923781185,
+    "per_patient_fraction_negative": 0.9436619718309859,
+    "pooled_rho": -0.21154862868254082,
+    "expected_sign": "negative",
+    "n_patients_valid": 142
+  },
+  "param_counts": {
+    "G2b": 20,
+    "G3": -1,
+    "A_job92": 17665,
+    "B_job92": 18817,
+    "GCAG_L0_Rx": 21781,
+    "GCAG_L0_FGEOM": 22933
+  },
+  "slurm_job_id": "124",
+  "repo_commit": "4506a4a",
+  "torch_version": "2.16.0+cu132",
+  "device": "cuda",
+  "n_boot": 10000,
+  "boot_seed": 42,
+  "seeds": 5,
+  "max_epochs": 300,
+  "patience": 30,
+  "near_cut_mm": 1.834274512792796,
+  "inputs": "masks (cached point clouds) + Rx / F_GEOM only; no MRI; no dose maps"
+}

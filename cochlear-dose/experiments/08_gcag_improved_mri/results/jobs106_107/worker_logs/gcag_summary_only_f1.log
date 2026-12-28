@@ -1,0 +1,10 @@
+PyTorch 2.16.0+cu132 | device=cuda | arms=['gcag_summary_only'] | seeds=5 | n=142 | T1 usable 134, T2 usable 141, point doses 141
+
+== GCAG + tumour summary only ({'summary': True})
+{"arm": "gcag_summary_only", "fold": 1, "seed": 0, "best_epoch": 50, "inner_val_mae_gy": 0.6479, "test_mae_gy": 0.6216, "gate_gap": NaN, "gate_points": NaN, "n_params": 27637, "sec": 7.2}
+{"arm": "gcag_summary_only", "fold": 1, "seed": 1, "best_epoch": 12, "inner_val_mae_gy": 0.541, "test_mae_gy": 0.7086, "gate_gap": NaN, "gate_points": NaN, "n_params": 27637, "sec": 2.3}
+{"arm": "gcag_summary_only", "fold": 1, "seed": 2, "best_epoch": 71, "inner_val_mae_gy": 0.5394, "test_mae_gy": 0.6589, "gate_gap": NaN, "gate_points": NaN, "n_params": 27637, "sec": 5.4}
+{"arm": "gcag_summary_only", "fold": 1, "seed": 3, "best_epoch": 11, "inner_val_mae_gy": 0.3602, "test_mae_gy": 0.6942, "gate_gap": NaN, "gate_points": NaN, "n_params": 27637, "sec": 2.2}
+{"arm": "gcag_summary_only", "fold": 1, "seed": 4, "best_epoch": 86, "inner_val_mae_gy": 0.5491, "test_mae_gy": 0.5539, "gate_gap": NaN, "gate_points": NaN, "n_params": 27637, "sec": 6.0}
+GCAG + tumour summary only (folds [1]): MAE on these folds = 0.63222 Gy
+Parts saved; run --merge-only when all arms are done.

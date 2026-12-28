@@ -1,0 +1,7 @@
+Blind QA (no residuals read). n 142, usable cap_mm3 141, Near CISS usable 36
+errors: 1 VS-SEG-133: ValueError('T1 frame only, fluid not measured')
+  All        n 142 | cap_mm3 median 1.65, 75th pct 6.26, max 89.6, cap >= 2.0 mm3: 63 | tip_fluid_frac median 0.000, max 0.900
+  CISS       n 124 | cap_mm3 median 1.48, 75th pct 5.36, max 89.6, cap >= 2.0 mm3: 52 | tip_fluid_frac median 0.000, max 0.900
+  Near CISS  n  36 | cap_mm3 median 0.00, 75th pct 1.98, max 20.1, cap >= 2.0 mm3: 8 | tip_fluid_frac median 0.000, max 0.227
+  TSE        n  18 | cap_mm3 median 9.87, 75th pct 27.37, max 81.2, cap >= 2.0 mm3: 11 | tip_fluid_frac median 0.077, max 0.700
+QA sheet: fundus_proxy_qa_blind.png (VS-SEG-189, VS-SEG-086, VS-SEG-005, VS-SEG-046, VS-SEG-040, VS-SEG-246, VS-SEG-045, VS-SEG-199, VS-SEG-094, VS-SEG-176, VS-SEG-053, VS-SEG-048)

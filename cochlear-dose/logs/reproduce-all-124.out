@@ -1,0 +1,79 @@
+torch 2.16.0+cu132 | cuda True | sklearn 1.9.1
+repo folder: /home/r15h45013/aiim-final-project/GammaKnife_Cochlear_Dose/cochlear-dose
+Jordhie's repo: /home/r15h45013/aiim-final-project/GammaKnife_Cochlear_Dose
+Jordhie's repo at 4506a4a; input files changed since e45ea5f: none
+[job92_pointnet] python main_method/pointnet_l0_check.py --data /home/r15h45013/aiim-final-project/GammaKnife_Cochlear_Dose/cochlear-dose/dataset --repo /home/r15h45013/aiim-final-project/GammaKnife_Cochlear_Dose --out /home/r15h45013/aiim-final-project/GammaKnife_Cochlear_Dose/cochlear-dose/verification/runs/job92_pointnet --workers 16
+[job92_pointnet] exit 0 after 1.8 min (log: verification/runs/job92_pointnet/run.log)
+[job93_pointnet_ablation] python main_method/pointnet_ablation_check.py --repo /home/r15h45013/aiim-final-project/GammaKnife_Cochlear_Dose --clouds-npz /home/r15h45013/aiim-final-project/GammaKnife_Cochlear_Dose/cochlear-dose/verification/runs/job92_pointnet/point_clouds_142.npz --job92-oof /home/r15h45013/aiim-final-project/GammaKnife_Cochlear_Dose/cochlear-dose/verification/runs/job92_pointnet/pointnet_l0_oof_predictions.csv --out /home/r15h45013/aiim-final-project/GammaKnife_Cochlear_Dose/cochlear-dose/verification/runs/job93_pointnet_ablation --workers 16
+[job93_pointnet_ablation] exit 0 after 1.3 min (log: verification/runs/job93_pointnet_ablation/run.log)
+[job94_gcag] python main_method/gcag_l0_check.py --repo /home/r15h45013/aiim-final-project/GammaKnife_Cochlear_Dose --clouds-npz /home/r15h45013/aiim-final-project/GammaKnife_Cochlear_Dose/cochlear-dose/verification/runs/job92_pointnet/point_clouds_142.npz --job92-oof /home/r15h45013/aiim-final-project/GammaKnife_Cochlear_Dose/cochlear-dose/verification/runs/job92_pointnet/pointnet_l0_oof_predictions.csv --out /home/r15h45013/aiim-final-project/GammaKnife_Cochlear_Dose/cochlear-dose/verification/runs/job94_gcag
+[job94_gcag] exit 0 after 3.4 min (log: verification/runs/job94_gcag/run.log)
+[job96_pointnet_mri] python main_method/pointnet_ablation_check.py --repo /home/r15h45013/aiim-final-project/GammaKnife_Cochlear_Dose --clouds-npz /home/r15h45013/aiim-final-project/GammaKnife_Cochlear_Dose/cochlear-dose/verification/runs/job92_pointnet/point_clouds_142.npz --job92-oof /home/r15h45013/aiim-final-project/GammaKnife_Cochlear_Dose/cochlear-dose/verification/runs/job92_pointnet/pointnet_l0_oof_predictions.csv --run-c2 --data /home/r15h45013/aiim-final-project/GammaKnife_Cochlear_Dose/cochlear-dose/dataset --out /home/r15h45013/aiim-final-project/GammaKnife_Cochlear_Dose/cochlear-dose/verification/runs/job96_pointnet_mri --workers 16
+[job96_pointnet_mri] exit 0 after 5.3 min (log: verification/runs/job96_pointnet_mri/run.log)
+[job103_gcag_inputs] python main_method/gcag_inputs_check.py --data /home/r15h45013/aiim-final-project/GammaKnife_Cochlear_Dose/cochlear-dose/dataset --repo /home/r15h45013/aiim-final-project/GammaKnife_Cochlear_Dose --cloud-npz /home/r15h45013/aiim-final-project/GammaKnife_Cochlear_Dose/cochlear-dose/verification/runs/job92_pointnet/point_clouds_142.npz --mri96-npz /home/r15h45013/aiim-final-project/GammaKnife_Cochlear_Dose/cochlear-dose/verification/runs/job96_pointnet_mri/mri_point_channels_142.npz --out /home/r15h45013/aiim-final-project/GammaKnife_Cochlear_Dose/cochlear-dose/verification/runs/job103_gcag_inputs --workers 16
+[job103_gcag_inputs] exit 0 after 3.2 min (log: verification/runs/job103_gcag_inputs/run.log)
+[job105_gcag_improved_mri] python main_method/gcag_v2_check.py --repo /home/r15h45013/aiim-final-project/GammaKnife_Cochlear_Dose --clouds-npz /home/r15h45013/aiim-final-project/GammaKnife_Cochlear_Dose/cochlear-dose/verification/runs/job92_pointnet/point_clouds_142.npz --inputs-npz /home/r15h45013/aiim-final-project/GammaKnife_Cochlear_Dose/cochlear-dose/verification/runs/job103_gcag_inputs/gcag_inputs_142.npz --baseline-oof /home/r15h45013/aiim-final-project/GammaKnife_Cochlear_Dose/cochlear-dose/verification/runs/job93_pointnet_ablation/ablation_oof_predictions.csv --out /home/r15h45013/aiim-final-project/GammaKnife_Cochlear_Dose/cochlear-dose/verification/runs/job105_gcag_improved_mri --arms gcag_rerun,gcag_plus,gcag_plus_mri --shuffle-control
+[job105_gcag_improved_mri] exit 0 after 4.8 min (log: verification/runs/job105_gcag_improved_mri/run.log)
+[jobs106_107_gcag_parts] python main_method/gcag_v2_check.py --repo /home/r15h45013/aiim-final-project/GammaKnife_Cochlear_Dose --clouds-npz /home/r15h45013/aiim-final-project/GammaKnife_Cochlear_Dose/cochlear-dose/verification/runs/job92_pointnet/point_clouds_142.npz --inputs-npz /home/r15h45013/aiim-final-project/GammaKnife_Cochlear_Dose/cochlear-dose/verification/runs/job103_gcag_inputs/gcag_inputs_142.npz --baseline-oof /home/r15h45013/aiim-final-project/GammaKnife_Cochlear_Dose/cochlear-dose/verification/runs/job93_pointnet_ablation/ablation_oof_predictions.csv --out /home/r15h45013/aiim-final-project/GammaKnife_Cochlear_Dose/cochlear-dose/verification/runs/jobs106_107_gcag_parts --arms gcag_rerun,gcag_summary_only,gcag_pointdose_only
+[jobs106_107_gcag_parts] exit 0 after 4.4 min (log: verification/runs/jobs106_107_gcag_parts/run.log)
+[job108_gcag_ablation] python main_method/gcag_v2_check.py --repo /home/r15h45013/aiim-final-project/GammaKnife_Cochlear_Dose --clouds-npz /home/r15h45013/aiim-final-project/GammaKnife_Cochlear_Dose/cochlear-dose/verification/runs/job92_pointnet/point_clouds_142.npz --inputs-npz /home/r15h45013/aiim-final-project/GammaKnife_Cochlear_Dose/cochlear-dose/verification/runs/job103_gcag_inputs/gcag_inputs_142.npz --baseline-oof /home/r15h45013/aiim-final-project/GammaKnife_Cochlear_Dose/cochlear-dose/verification/runs/job93_pointnet_ablation/ablation_oof_predictions.csv --out /home/r15h45013/aiim-final-project/GammaKnife_Cochlear_Dose/cochlear-dose/verification/runs/job108_gcag_ablation --arms gcag_rerun,gcag_no_edge_bias,gcag_distance_only,gcag_no_geo
+[job108_gcag_ablation] exit 0 after 5.9 min (log: verification/runs/job108_gcag_ablation/run.log)
+[pointnet2] python main_method/pointnet2_check.py --repo /home/r15h45013/aiim-final-project/GammaKnife_Cochlear_Dose --clouds-npz /home/r15h45013/aiim-final-project/GammaKnife_Cochlear_Dose/cochlear-dose/verification/runs/job92_pointnet/point_clouds_142.npz --baseline-oof /home/r15h45013/aiim-final-project/GammaKnife_Cochlear_Dose/cochlear-dose/verification/runs/job93_pointnet_ablation/ablation_oof_predictions.csv --gcag-oof /home/r15h45013/aiim-final-project/GammaKnife_Cochlear_Dose/cochlear-dose/verification/runs/job105_gcag_improved_mri/gcag_v2_oof.csv --out /home/r15h45013/aiim-final-project/GammaKnife_Cochlear_Dose/cochlear-dose/verification/runs/pointnet2
+[pointnet2] exit 0 after 2.4 min (log: verification/runs/pointnet2/run.log)
+[job99_q5_t1] python experiments/06_q5_dose_map_feasibility/q5_feasibility_check.py --data /home/r15h45013/aiim-final-project/GammaKnife_Cochlear_Dose/cochlear-dose/dataset --repo /home/r15h45013/aiim-final-project/GammaKnife_Cochlear_Dose --frame T1 --out /home/r15h45013/aiim-final-project/GammaKnife_Cochlear_Dose/cochlear-dose/verification/runs/job99_q5_t1 --workers 16
+[job99_q5_t1] exit 0 after 0.2 min (log: verification/runs/job99_q5_t1/run.log)
+[job101_q5_unet] python experiments/07_q5_dense_unet/q5_dense_unet_check.py --cubes /home/r15h45013/aiim-final-project/GammaKnife_Cochlear_Dose/cochlear-dose/verification/runs/job99_q5_t1/q5_cubes_142.npz --prior-oof /home/r15h45013/aiim-final-project/GammaKnife_Cochlear_Dose/cochlear-dose/verification/runs/job99_q5_t1/q5_prior_oof.csv --repo /home/r15h45013/aiim-final-project/GammaKnife_Cochlear_Dose --out /home/r15h45013/aiim-final-project/GammaKnife_Cochlear_Dose/cochlear-dose/verification/runs/job101_q5_unet --baseline-oof /home/r15h45013/aiim-final-project/GammaKnife_Cochlear_Dose/cochlear-dose/verification/runs/job93_pointnet_ablation/ablation_oof_predictions.csv
+[job101_q5_unet] exit 0 after 36.7 min (log: verification/runs/job101_q5_unet/run.log)
+# Reproduction report
+
+Compared 47 files (169 prediction columns): 44 PASS (exact), 0 PASS (float noise below 1e-09), 3 KNOWN DIFF (runs known not to be bit-exact, within 0.02 Gy), 0 FAIL. Tolerance 0.0.
+
+| step | file | result | detail |
+|---|---|---|---|
+| job92_pointnet | main_method/results/pointnet_l0_job92/pointnet_l0_oof_predictions.csv | PASS | max |diff| 0 |
+| job92_pointnet | main_method/results/pointnet_l0_job92/pointnet_l0_per_fold.csv | PASS | max |diff| 0 |
+| job92_pointnet | main_method/results/pointnet_l0_job92/pointnet_l0_results.csv | PASS | max |diff| 0 |
+| job92_pointnet | main_method/results/pointnet_l0_job92/pointnet_l0_summary.json | PASS | 63 values identical |
+| job93_pointnet_ablation | main_method/results/pointnet_ablation_job93/ablation_arm_summary.csv | PASS | max |diff| 0 |
+| job93_pointnet_ablation | main_method/results/pointnet_ablation_job93/ablation_comparisons.csv | PASS | max |diff| 0 |
+| job93_pointnet_ablation | main_method/results/pointnet_ablation_job93/ablation_oof_predictions.csv | PASS | max |diff| 0 |
+| job93_pointnet_ablation | main_method/results/pointnet_ablation_job93/ablation_per_fold.csv | PASS | max |diff| 0 |
+| job93_pointnet_ablation | main_method/results/pointnet_ablation_job93/ablation_summary.json | PASS | 28 values identical |
+| job94_gcag | main_method/results/gcag_l0_job94/gcag_l0_arm_summary.csv | PASS | max |diff| 0 |
+| job94_gcag | main_method/results/gcag_l0_job94/gcag_l0_comparisons.csv | PASS | max |diff| 0 |
+| job94_gcag | main_method/results/gcag_l0_job94/gcag_l0_oof_predictions.csv | PASS | max |diff| 0 |
+| job94_gcag | main_method/results/gcag_l0_job94/gcag_l0_per_fold.csv | PASS | max |diff| 0 |
+| job94_gcag | main_method/results/gcag_l0_job94/gcag_l0_summary.json | PASS | 42 values identical |
+| job96_pointnet_mri | experiments/05_mri_pointnet/results/ablation_arm_summary.csv | PASS | max |diff| 0 |
+| job96_pointnet_mri | experiments/05_mri_pointnet/results/ablation_comparisons.csv | PASS | max |diff| 0 |
+| job96_pointnet_mri | experiments/05_mri_pointnet/results/ablation_oof_predictions.csv | PASS | max |diff| 0 |
+| job96_pointnet_mri | experiments/05_mri_pointnet/results/ablation_per_fold.csv | PASS | max |diff| 0 |
+| job96_pointnet_mri | experiments/05_mri_pointnet/results/ablation_summary.json | PASS | 35 values identical |
+| job96_pointnet_mri | experiments/05_mri_pointnet/results/mri_series_used.csv | PASS | max |diff| 0 |
+| job103_gcag_inputs | main_method/results/gcag_inputs_job103/gcag_inputs_audit.csv | PASS | max |diff| 0 |
+| job105_gcag_improved_mri | experiments/08_gcag_improved_mri/results/job105/gcag_v2_comparisons.csv | PASS | max |diff| 0 |
+| job105_gcag_improved_mri | experiments/08_gcag_improved_mri/results/job105/gcag_v2_oof.csv | PASS | max |diff| 0 |
+| job105_gcag_improved_mri | experiments/08_gcag_improved_mri/results/job105/gcag_v2_results.csv | PASS | max |diff| 0 |
+| job105_gcag_improved_mri | experiments/08_gcag_improved_mri/results/job105/gcag_v2_shuffle_control.json | PASS | 2 values identical |
+| job105_gcag_improved_mri | experiments/08_gcag_improved_mri/results/job105/gcag_v2_summary.json | PASS | 54 values identical |
+| jobs106_107_gcag_parts | experiments/08_gcag_improved_mri/results/jobs106_107/gcag_v2_comparisons.csv | PASS | max |diff| 0 |
+| jobs106_107_gcag_parts | experiments/08_gcag_improved_mri/results/jobs106_107/gcag_v2_oof.csv | PASS | max |diff| 0 |
+| jobs106_107_gcag_parts | experiments/08_gcag_improved_mri/results/jobs106_107/gcag_v2_results.csv | PASS | max |diff| 0 |
+| jobs106_107_gcag_parts | experiments/08_gcag_improved_mri/results/jobs106_107/gcag_v2_summary.json | PASS | 45 values identical |
+| job108_gcag_ablation | main_method/results/gcag_ablation_job108/gcag_v2_comparisons.csv | PASS | max |diff| 0 |
+| job108_gcag_ablation | main_method/results/gcag_ablation_job108/gcag_v2_oof.csv | PASS | max |diff| 0 |
+| job108_gcag_ablation | main_method/results/gcag_ablation_job108/gcag_v2_results.csv | PASS | max |diff| 0 |
+| job108_gcag_ablation | main_method/results/gcag_ablation_job108/gcag_v2_summary.json | PASS | 54 values identical |
+| pointnet2 | main_method/results/pointnet2/pointnet2_check.txt | KNOWN DIFF | 12 lines differ; PointNet++ is not bit-exact on GPU (likely torch.gather in training); ensemble MAE 0.5959 -> 0.5949 Gy (within 0.02 Gy) |
+| pointnet2 | main_method/results/pointnet2/pointnet2_oof.csv | KNOWN DIFF | max |diff| 3.6; PointNet++ is not bit-exact on GPU (likely torch.gather in training); ensemble MAE 0.5959 -> 0.5949 Gy (within 0.02 Gy) |
+| pointnet2 | main_method/results/pointnet2/pointnet2_train_log.json | KNOWN DIFF | 68 values differ, e.g. ['0.best_epoch', '0.inner_val_mae_gy', '0.test_mae_gy']; PointNet++ is not bit-exact on GPU (likely torch.gather in training); ensemble MAE 0.5959 -> 0.5949 Gy (within 0.02 Gy) |
+| job99_q5_t1 | experiments/06_q5_dose_map_feasibility/results/t1_outlines_job99/q5_patient_audit.csv | PASS | max |diff| 0 |
+| job99_q5_t1 | experiments/06_q5_dose_map_feasibility/results/t1_outlines_job99/q5_prior_comparisons.csv | PASS | both files empty (no comparison was run, as in the original) |
+| job99_q5_t1 | experiments/06_q5_dose_map_feasibility/results/t1_outlines_job99/q5_prior_oof.csv | PASS | max |diff| 0 |
+| job99_q5_t1 | experiments/06_q5_dose_map_feasibility/results/t1_outlines_job99/q5_prior_results.csv | PASS | max |diff| 0 |
+| job99_q5_t1 | experiments/06_q5_dose_map_feasibility/results/t1_outlines_job99/q5_summary.json | PASS | 29 values identical |
+| job101_q5_unet | experiments/07_q5_dense_unet/results/q5_unet_comparisons.csv | PASS | max |diff| 0 |
+| job101_q5_unet | experiments/07_q5_dense_unet/results/q5_unet_oof.csv | PASS | max |diff| 0 |
+| job101_q5_unet | experiments/07_q5_dense_unet/results/q5_unet_per_fold.csv | PASS | max |diff| 0 |
+| job101_q5_unet | experiments/07_q5_dense_unet/results/q5_unet_results.csv | PASS | max |diff| 0 |
+| job101_q5_unet | experiments/07_q5_dense_unet/results/q5_unet_summary.json | PASS | 37 values identical |

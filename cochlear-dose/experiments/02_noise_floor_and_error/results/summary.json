@@ -1,0 +1,136 @@
+{
+  "repo_check_ok": true,
+  "check_tolerance_gy": 0.002,
+  "v2_regeneration_check": {
+    "B0_Median": {
+      "mae_regenerated": 0.7584068985052512,
+      "mae_repo_v2": 0.75841,
+      "abs_diff": 3.1014947488028355e-06
+    },
+    "B1a_Linear_DistOnly": {
+      "mae_regenerated": 0.7865290767016023,
+      "mae_repo_v2": 0.78653,
+      "abs_diff": 9.23298397625949e-07
+    },
+    "B1_Linear_Dist_Rx": {
+      "mae_regenerated": 0.7935994018470984,
+      "mae_repo_v2": 0.7936,
+      "abs_diff": 5.981529015430809e-07
+    },
+    "B2_Wang2020_OVH50": {
+      "mae_regenerated": 0.7531963956947938,
+      "mae_repo_v2": 0.7532,
+      "abs_diff": 3.604305206184044e-06
+    },
+    "B2b_Wang2020_OVH50_NormRx": {
+      "mae_regenerated": 0.7545898019946503,
+      "mae_repo_v2": 0.75459,
+      "abs_diff": 1.9800534967195915e-07
+    },
+    "B3_Falloff_Curve": {
+      "mae_regenerated": 0.7316782565244977,
+      "mae_repo_v2": 0.73168,
+      "abs_diff": 1.7434755023026938e-06
+    },
+    "G1_Ridge_Geom": {
+      "mae_regenerated": 0.645461300968038,
+      "mae_repo_v2": 0.64546,
+      "abs_diff": 1.300968037964978e-06
+    },
+    "G2_ElasticNet_Geom": {
+      "mae_regenerated": 0.6326787224849371,
+      "mae_repo_v2": 0.63268,
+      "abs_diff": 1.2775150629584786e-06
+    },
+    "G2b_ElasticNet_NormRx": {
+      "mae_regenerated": 0.6262726795403027,
+      "mae_repo_v2": 0.62627,
+      "abs_diff": 2.6795403027524145e-06
+    },
+    "G3_GPR_Geom": {
+      "mae_regenerated": 0.624134866747186,
+      "mae_repo_v2": 0.62413,
+      "abs_diff": 4.866747186027531e-06
+    },
+    "H_Hybrid_Falloff_ElasticNet_CrossFit": {
+      "mae_regenerated": 0.6343692075699501,
+      "mae_repo_v2": 0.63437,
+      "abs_diff": 7.924300499118075e-07
+    }
+  },
+  "subgroup_cutoffs": {
+    "dist_tertile_mm": [
+      1.834274512792796,
+      3.0244593113441884
+    ],
+    "tv_vol_tertile_cc": [
+      0.7137394666671752,
+      2.3828465938568115
+    ]
+  },
+  "q1b_compact": {
+    "features": [
+      "min_dist_mm",
+      "dth_p50_mm",
+      "log_tv_vol_cc",
+      "tv_extent_toward_coch_mm"
+    ],
+    "close_pair_quantile": 0.05,
+    "n_close_pairs": 501,
+    "intercept_abs_diff_gy": 0.44953723264884443,
+    "intercept_ci95_gy": [
+      0.09691266902751675,
+      0.8522967325525352
+    ],
+    "slope_gy_per_sd": 0.8286254736949523,
+    "floor_mae_est_gy": 0.31787082560183255,
+    "floor_mae_ci95_gy": [
+      0.06852760545224458,
+      0.6026647991710349
+    ],
+    "nn_mean_abs_diff_gy": 0.8167707773215421,
+    "nn_floor_mae_est_gy": 0.57754415531907,
+    "nn_median_geom_dist_sd": 0.3407738416366522
+  },
+  "q1b_F_GEOM_noRx": {
+    "features": [
+      "min_dist_mm",
+      "log_min_dist_mm",
+      "dth_mean_mm",
+      "dth_p10_mm",
+      "dth_p90_mm",
+      "dth_std_mm",
+      "ovh_1mm",
+      "ovh_2mm",
+      "ovh_3mm",
+      "ovh_5mm",
+      "ovh_auc_10mm",
+      "log_tv_vol_cc",
+      "cochlea_vol_cc",
+      "tv_elongation",
+      "tv_extent_toward_coch_mm",
+      "rel_ml_mm",
+      "rel_ap_mm",
+      "rel_si_mm"
+    ],
+    "close_pair_quantile": 0.05,
+    "n_close_pairs": 501,
+    "intercept_abs_diff_gy": 0.5838091044004685,
+    "intercept_ci95_gy": [
+      0.06628368557042413,
+      1.1957383499502543
+    ],
+    "slope_gy_per_sd": 0.07167251539268361,
+    "floor_mae_est_gy": 0.41281537664001633,
+    "floor_mae_ci95_gy": [
+      0.04686964354888381,
+      0.8455146957746378
+    ],
+    "nn_mean_abs_diff_gy": 0.8963368905741155,
+    "nn_floor_mae_est_gy": 0.6338058935526214,
+    "nn_median_geom_dist_sd": 1.753590348955195
+  },
+  "n_boot": 2000,
+  "close_q": 0.05,
+  "seed": 42
+}

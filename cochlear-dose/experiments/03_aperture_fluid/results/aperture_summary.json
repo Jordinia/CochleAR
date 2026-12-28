@@ -1,0 +1,35 @@
+{
+  "g2b_check_ok": true,
+  "g2b_mae_regenerated": 0.6262726795403027,
+  "near_cut_mm": 1.834274512792796,
+  "missing": {
+    "gap_fluid_frac": 1,
+    "tv_near2_cc": 0,
+    "coc_contact_frac": 0
+  },
+  "patching": {
+    "fluid": {
+      "patched_lists": [
+        "reproduce_geometry_baselines.F_GEOM",
+        "run_geometry_literature_extensions.F_GEOM"
+      ],
+      "predictions_changed": true
+    },
+    "mask": {
+      "patched_lists": [
+        "reproduce_geometry_baselines.F_GEOM",
+        "run_geometry_literature_extensions.F_GEOM"
+      ],
+      "predictions_changed": true
+    },
+    "all": {
+      "patched_lists": [
+        "reproduce_geometry_baselines.F_GEOM",
+        "run_geometry_literature_extensions.F_GEOM"
+      ],
+      "predictions_changed": true
+    }
+  },
+  "seed": 42,
+  "n_boot": 2000
+}

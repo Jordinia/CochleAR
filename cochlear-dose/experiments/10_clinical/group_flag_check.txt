@@ -1,0 +1,26 @@
+Per-group flag check (v2, n = 142). Distance thirds of min_dist: Near < 1.83 mm, Middle < 3.02, Far. n = Near 43, Middle 50, Far 49. Rule fixed before running (see docstring).
+
+Sanity (GCAG plain vs warning_conformal_all.txt): coverage 0.81 (ref 0.81), Near 0.72 (ref 0.72), 4 Gy warning 20/26 caught, 40 flagged (ref 20, 40) -> OK
+
+== Coverage of the 80% line (share of plans at or below it); target 0.80
+  model                              version      All  Near  Middle   Far  worst gap  plan flags  4 Gy warn
+  Gaussian process (19 geo)          plain       0.81  0.70    0.84  0.88      0.102   27 (19%)  22/26 of 42
+  Gaussian process (19 geo)          per-group   0.81  0.79    0.82  0.82      0.020   27 (19%)  22/26 of 49
+  Elastic Net, normalized (19 geo)   plain       0.82  0.72    0.88  0.84      0.080   26 (18%)  19/26 of 38
+  Elastic Net, normalized (19 geo)   per-group   0.81  0.84    0.80  0.80      0.037   27 (19%)  22/26 of 48
+  PointNet: points + 19 geo          plain       0.79  0.72    0.80  0.84      0.079   30 (21%)  18/26 of 37
+  PointNet: points + 19 geo          per-group   0.82  0.81    0.84  0.80      0.040   26 (18%)  19/26 of 43
+  GCAG: points + 19 geo              plain       0.81  0.72    0.84  0.86      0.079   27 (19%)  20/26 of 40
+  GCAG: points + 19 geo              per-group   0.82  0.84    0.82  0.82      0.037   25 (18%)  20/26 of 45
+  U-Net, full dose map               plain       0.81  0.79    0.78  0.86      0.057   27 (19%)  22/26 of 50
+  U-Net, full dose map               per-group   0.83  0.84    0.84  0.82      0.040   24 (17%)  22/26 of 52
+
+== Wilson 95% interval of coverage per group (GCAG)
+  plain      Near 0.72 [0.57, 0.83] | Middle 0.84 [0.71, 0.92] | Far 0.86 [0.73, 0.93]
+  per-group  Near 0.84 [0.70, 0.92] | Middle 0.82 [0.69, 0.90] | Far 0.82 [0.69, 0.90]
+
+== Plan-check flags per group (planned > line), GCAG
+  plain      Near 12/43, Middle 8/50, Far 7/49
+  per-group  Near 7/43, Middle 9/50, Far 9/49
+
+== Verdict: worst-group gap smaller for GCAG: yes; models improved: 5/5; GCAG per-group flag rate 18% -> ADOPT the per-group line

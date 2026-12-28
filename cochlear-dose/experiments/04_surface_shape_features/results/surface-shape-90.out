@@ -1,0 +1,80 @@
+repo commit: e45ea5f
+== Index: 1928 folders, 242 patients; cohort 142
+/home/<user>/aiim-final-project/env-q1q3/lib/python3.11/site-packages/sklearn/gaussian_process/kernels.py:455: ConvergenceWarning: The optimal value found for dimension 0 of parameter k1__k1__constant_value is close to the specified upper bound 20.0. Increasing the bound and calling fit again may find a better value.
+  warnings.warn(
+Wrote /home/<user>/aiim-final-project/checks/surface_shape/surface_shape_features.csv
+Extraction errors: 0
+RTSTRUCT frame used: {'T2': 141, 'T1': 1}
+Surface backend used: {'flux_faces': 142}
+Cohort n=142 | Near: min_dist < 1.834 mm (n=43) | >4 Gy: n=26
+Baseline check G2b: MAE = 0.62627 Gy vs repo v2 0.62627 Gy -> OK
+Baseline check G3: MAE = 0.62413 Gy vs repo v2 0.62413 Gy -> OK
+Diagnostic check: min_dist_mask_mm vs repo min_dist_mm Spearman rho = 0.9673 (n=142)
+
+== Sanity correlations (raw unimputed features) ==
+                feature  n_valid  n_missing  spearman_vs_dmean  spearman_vs_min_dist
+   tv_surf_area_2mm_mm2      142          0             0.3005               -0.8518
+   tv_surf_area_5mm_mm2      142          0             0.3961               -0.9055
+  tv_surf_area_10mm_mm2      142          0             0.5097               -0.6293
+    tv_patch5_mean_curv      124         18            -0.4431                0.3299
+     tv_patch5_max_curv      124         18            -0.0668               -0.2727
+tv_closest_normal_align      142          0            -0.1841                0.6363
+       tv_protrusion_mm      142          0             0.1703               -0.2397
+            tv_solidity      142          0            -0.1484                0.2556
+
+== Results vs baseline (diff < 0 = better, 10,000-draw paired bootstrap) ==
+               run baseline subgroup   n  mae_base  mae_new  diff_new_minus_base   ci_lo  ci_hi  ci_excl_zero_better  wilcoxon_p  predictions_changed  gt4_caught_base  gt4_caught_new
+         G2b + all      G2b      All 142    0.6263   0.6195              -0.0067 -0.0737 0.0609                False      0.7670                 True              NaN             NaN
+         G2b + all      G2b     Near  43    1.0050   0.9821              -0.0228 -0.1934 0.1659                False      0.5780                 True              NaN             NaN
+         G2b + all      G2b    gt4Gy  26    1.2336   1.2602               0.0266 -0.1867 0.2193                False      0.4834                 True             12.0             9.0
+          G3 + all       G3      All 142    0.6241   0.5965              -0.0277 -0.0883 0.0339                False      0.6667                 True              NaN             NaN
+          G3 + all       G3     Near  43    1.0202   0.9149              -0.1053 -0.2704 0.0633                False      0.2618                 True              NaN             NaN
+          G3 + all       G3    gt4Gy  26    1.2038   1.1078              -0.0960 -0.3244 0.1383                False      0.5822                 True              9.0            11.0
+   G2b + area_near      G2b      All 142    0.6263   0.6044              -0.0219 -0.0756 0.0361                False      0.3071                 True              NaN             NaN
+   G2b + area_near      G2b     Near  43    1.0050   0.9613              -0.0437 -0.1863 0.1244                False      0.2274                 True              NaN             NaN
+   G2b + area_near      G2b    gt4Gy  26    1.2336   1.1348              -0.0988 -0.2555 0.0438                False      0.3403                 True             12.0            11.0
+  G2b + curv_near5      G2b      All 142    0.6263   0.6368               0.0106 -0.0192 0.0412                False      0.6890                 True              NaN             NaN
+  G2b + curv_near5      G2b     Near  43    1.0050   0.9910              -0.0140 -0.0655 0.0404                False      0.5863                 True              NaN             NaN
+  G2b + curv_near5      G2b    gt4Gy  26    1.2336   1.2425               0.0089 -0.0698 0.0877                False      0.8417                 True             12.0            10.0
+G2b + normal_align      G2b      All 142    0.6263   0.6262              -0.0001 -0.0147 0.0148                False      0.7748                 True              NaN             NaN
+G2b + normal_align      G2b     Near  43    1.0050   1.0043              -0.0006 -0.0396 0.0397                False      0.9191                 True              NaN             NaN
+G2b + normal_align      G2b    gt4Gy  26    1.2336   1.2251              -0.0086 -0.0590 0.0458                False      0.6171                 True             12.0            11.0
+  G2b + protrusion      G2b      All 142    0.6263   0.6270               0.0008 -0.0117 0.0126                False      0.4043                 True              NaN             NaN
+  G2b + protrusion      G2b     Near  43    1.0050   1.0090               0.0040 -0.0217 0.0287                False      0.4328                 True              NaN             NaN
+  G2b + protrusion      G2b    gt4Gy  26    1.2336   1.2438               0.0102 -0.0216 0.0400                False      0.2079                 True             12.0            11.0
+    G2b + solidity      G2b      All 142    0.6263   0.6127              -0.0136 -0.0518 0.0216                False      0.8954                 True              NaN             NaN
+    G2b + solidity      G2b     Near  43    1.0050   0.9816              -0.0234 -0.1250 0.0581                False      0.8137                 True              NaN             NaN
+    G2b + solidity      G2b    gt4Gy  26    1.2336   1.2233              -0.0103 -0.1706 0.1189                False      0.8228                 True             12.0             9.0
+
+== Per-fold MAE (Gy) ==
+               run baseline  overall_mae  fold_0_mae  fold_1_mae  fold_2_mae  fold_3_mae  fold_4_mae
+        G2b (base)      G2b       0.6263      0.5873      0.6106      0.6861      0.7247      0.5246
+         G3 (base)       G3       0.6241      0.6144      0.5864      0.6726      0.5881      0.6608
+         G2b + all      G2b       0.6195      0.5635      0.6187      0.6846      0.6010      0.6319
+          G3 + all       G3       0.5965      0.5145      0.6116      0.6288      0.5571      0.6725
+   G2b + area_near      G2b       0.6044      0.5301      0.5885      0.6800      0.6150      0.6115
+  G2b + curv_near5      G2b       0.6368      0.5855      0.6077      0.7270      0.7383      0.5286
+G2b + normal_align      G2b       0.6262      0.5890      0.6144      0.6831      0.7290      0.5171
+  G2b + protrusion      G2b       0.6270      0.5818      0.6106      0.6931      0.7274      0.5246
+    G2b + solidity      G2b       0.6127      0.6044      0.6106      0.7057      0.6166      0.5264
+
+== Elastic Net standardized coefficients for new features ==
+               run                 feature  coef_mean  coef_std  n_nonzero_folds
+         G2b + all    tv_surf_area_2mm_mm2     0.0116    0.0123                4
+         G2b + all    tv_surf_area_5mm_mm2     0.0234    0.0127                5
+         G2b + all   tv_surf_area_10mm_mm2     0.0157    0.0046                5
+         G2b + all     tv_patch5_mean_curv     0.0013    0.0029                2
+         G2b + all      tv_patch5_max_curv    -0.0004    0.0008                2
+         G2b + all tv_closest_normal_align     0.0031    0.0042                3
+         G2b + all        tv_protrusion_mm    -0.0042    0.0084                1
+         G2b + all             tv_solidity     0.0014    0.0018                2
+   G2b + area_near    tv_surf_area_2mm_mm2     0.0113    0.0103                5
+   G2b + area_near    tv_surf_area_5mm_mm2     0.0277    0.0048                5
+   G2b + area_near   tv_surf_area_10mm_mm2     0.0144    0.0021                5
+  G2b + curv_near5     tv_patch5_mean_curv    -0.0139    0.0018                5
+  G2b + curv_near5      tv_patch5_max_curv     0.0000    0.0001                1
+G2b + normal_align tv_closest_normal_align     0.0084    0.0032                5
+  G2b + protrusion        tv_protrusion_mm    -0.0126    0.0130                4
+    G2b + solidity             tv_solidity     0.0037    0.0031                3
+
+== DECISION: DROP_GRAPH_APPROACH (qualifying All/Near hits: 0) ==

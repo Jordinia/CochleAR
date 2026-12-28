@@ -1,0 +1,10 @@
+PyTorch 2.16.0+cu132 | device=cuda | arms=['gcag_rerun'] | seeds=5 | n=142 | T1 usable 134, T2 usable 141, point doses 141
+
+== GCAG: points + 19 geo (rerun) ({})
+{"arm": "gcag_rerun", "fold": 0, "seed": 0, "best_epoch": 64, "inner_val_mae_gy": 0.5149, "test_mae_gy": 0.6219, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 7.7}
+{"arm": "gcag_rerun", "fold": 0, "seed": 1, "best_epoch": 136, "inner_val_mae_gy": 0.6176, "test_mae_gy": 0.6178, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 8.4}
+{"arm": "gcag_rerun", "fold": 0, "seed": 2, "best_epoch": 25, "inner_val_mae_gy": 0.4349, "test_mae_gy": 0.6254, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 2.6}
+{"arm": "gcag_rerun", "fold": 0, "seed": 3, "best_epoch": 28, "inner_val_mae_gy": 0.5496, "test_mae_gy": 0.6402, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 2.6}
+{"arm": "gcag_rerun", "fold": 0, "seed": 4, "best_epoch": 76, "inner_val_mae_gy": 0.4741, "test_mae_gy": 0.5584, "gate_gap": NaN, "gate_points": NaN, "n_params": 22933, "sec": 5.1}
+GCAG: points + 19 geo (rerun) (folds [0]): MAE on these folds = 0.56655 Gy
+Parts saved; run --merge-only when all arms are done.

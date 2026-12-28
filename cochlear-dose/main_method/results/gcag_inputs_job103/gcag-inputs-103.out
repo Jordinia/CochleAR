@@ -1,0 +1,28 @@
+SLURM_JOB_ID: 103
+repo commit: e45ea5f | cloud cache: /home/<user>/aiim-final-project/server_checks/pointnet_l0/point_clouds_142.npz
+== Index: 1928 folders, 242 patients; processing 142
+/home/<user>/aiim-final-project/server_checks/gcag_inputs_check.py:227: RuntimeWarning: Mean of empty slice
+  node_mean = np.nanmean(nd, axis=1)
+/home/<user>/aiim-final-project/env-pointnet/lib/python3.11/site-packages/numpy/lib/_nanfunctions_impl.py:1216: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a, func=_nanmedian, keepdims=keepdims,
+
+== Checks
+  rebuilt clouds vs cache: max |diff| 0.0000 mm | mirror flag matches: 142/142
+  vectorised vs job 96 sampler (40 points/patient): max |diff| 1.19e-07
+  T2 at the points vs job 96 cache: max |diff| 5.01e-06 (over 135360 values)
+  cochlea-point doses complete for 141/142; missing: ['VS-SEG-037']
+  mean of the 64 point doses vs native cochlear mean (same plan): r = 0.989, mean diff +0.111 Gy | vs v2 label: r = 0.983
+  spread of dose within the cochlea (max - min of the 64 points): median 3.70 Gy
+  T2 usable: 141/142 | T1 usable: 134/142
+    T2 not used for VS-SEG-133: no T2 series
+    T1 not used for VS-SEG-025: T1 in a different frame of reference
+    T1 not used for VS-SEG-095: no T1 series
+    T1 not used for VS-SEG-131: T1 in a different frame of reference
+    T1 not used for VS-SEG-154: no T1 series
+    T1 not used for VS-SEG-188: no T1 series
+    T1 not used for VS-SEG-199: no T1 series
+    T1 not used for VS-SEG-200: T1 in a different frame of reference
+    T1 not used for VS-SEG-201: T1 in a different frame of reference
+  T2 at the middle of the gap lines, median per patient: Near 0.106 | rest 0.089 (scale: 0 = typical tissue, 1 = inner-ear fluid)
+
+Saved /home/<user>/aiim-final-project/server_checks/gcag_inputs/gcag_inputs_142.npz

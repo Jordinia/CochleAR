@@ -1,0 +1,17 @@
+Smallest true gain (Gy) detected 80% of the time, two-sided alpha 0.05, paired comparison of absolute errors
+MDE = 2.80 x SD(paired difference) / sqrt(n)
+
+pair                                                           All (n=142) SD  MDE | Near (n=43) SD  MDE | Above 4 Gy (n=26) SD  MDE
+PointNet vs Gaussian process (different model families)                  0.309 0.073 |           0.472 0.202 |           0.586 0.322
+GCAG vs PointNet (two similar deep models)                               0.232 0.054 |           0.371 0.158 |           0.402 0.221
+GCAG vs GCAG without geometric bias (one part removed)                   0.125 0.029 |           0.156 0.067 |           0.179 0.098
+U-Net full map vs cochlea average only (same net, other loss)            0.246 0.058 |           0.390 0.167 |           0.337 0.185
+
+Typical (median over the pairs): All 0.056 Gy (range 0.029 to 0.073), Near 0.162 Gy (range 0.067 to 0.202), Above 4 Gy 0.203 Gy (range 0.098 to 0.322)
+As a share of the Gaussian process error: All 9%, Near 16%, Above 4 Gy 17%
+
+Simulation check (PointNet vs Gaussian process pair, All, paired bootstrap 95% CI like our tests):
+  true gain 0.02 Gy: detected in 11% of simulated studies
+  true gain 0.04 Gy: detected in 38% of simulated studies
+  true gain 0.06 Gy: detected in 76% of simulated studies
+  true gain 0.08 Gy: detected in 94% of simulated studies

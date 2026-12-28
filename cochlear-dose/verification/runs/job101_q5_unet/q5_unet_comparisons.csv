@@ -1,0 +1,28 @@
+model,vs,subgroup,n,diff_gy,ci_lo,ci_hi,better
+"U-Net, full dose map","U-Net, cochlea average only",All,142,-0.0032930339471838733,-0.043878439349765125,0.034753051179552956,False
+"U-Net, full dose map","U-Net, cochlea average only",Near,43,-0.04660977714503921,-0.16494688038562616,0.06614382303038306,False
+"U-Net, full dose map","U-Net, cochlea average only",gt4Gy,26,-0.23599131067481185,-0.3660571864619852,-0.11547257974457298,True
+"U-Net, full dose map",Prior only (blur),All,142,-0.10410724336031256,-0.17210775345887933,-0.03559775192582277,True
+"U-Net, full dose map",Prior only (blur),Near,43,-0.07520326387887348,-0.23105340298669869,0.07587357536871436,False
+"U-Net, full dose map",Prior only (blur),gt4Gy,26,-0.11738817927834638,-0.335167110418414,0.09710018822432688,False
+"U-Net, cochlea average only",Prior only (blur),All,142,-0.10104544321419623,-0.1666639509560737,-0.03387497410766042,True
+"U-Net, cochlea average only",Prior only (blur),Near,43,-0.027167838110852004,-0.1876463585626877,0.14113904689915913,False
+"U-Net, cochlea average only",Prior only (blur),gt4Gy,26,0.11752312113253356,-0.10450734719792569,0.32974279857800826,False
+"U-Net, full dose map",Gaussian process (19 geo),All,142,-0.024566158912568605,-0.09449129668896433,0.04474958484784297,False
+"U-Net, full dose map",Gaussian process (19 geo),Near,43,-0.09011934906351642,-0.2799211811858891,0.09853138735425122,False
+"U-Net, full dose map",Gaussian process (19 geo),gt4Gy,26,0.07601201436533424,-0.17076810456573896,0.3334805823599839,False
+"U-Net, full dose map","Elastic Net, normalized (19 geo)",All,142,-0.027108896363051013,-0.0958452189364398,0.0397290480493861,False
+"U-Net, full dose map","Elastic Net, normalized (19 geo)",Near,43,-0.07418903637227404,-0.25796962660625883,0.10490768897028606,False
+"U-Net, full dose map","Elastic Net, normalized (19 geo)",gt4Gy,26,0.046079153854315144,-0.20376251538329077,0.3016949282658499,False
+"U-Net, full dose map",PointNet: points + 19 geo,All,142,0.026240078990679844,-0.04256767400710934,0.0950848188450639,False
+"U-Net, full dose map",PointNet: points + 19 geo,Near,43,0.06134480578394828,-0.12844575023581814,0.2525850764558065,False
+"U-Net, full dose map",PointNet: points + 19 geo,gt4Gy,26,0.15811631237566479,-0.10593556750852309,0.43397984888977736,False
+"U-Net, cochlea average only",Gaussian process (19 geo),All,142,-0.020966834143770107,-0.09486668288256166,0.05370400172664391,False
+"U-Net, cochlea average only",Gaussian process (19 geo),Near,43,-0.042927499294255295,-0.24947880896006994,0.16611376336450623,False
+"U-Net, cochlea average only",Gaussian process (19 geo),gt4Gy,26,0.3108912082806389,0.09961498763809135,0.5487288527974282,False
+"U-Net, cochlea average only","Elastic Net, normalized (19 geo)",All,142,-0.023621400997206096,-0.09405767674480946,0.043622777195716986,False
+"U-Net, cochlea average only","Elastic Net, normalized (19 geo)",Near,43,-0.027751553469753578,-0.2157249185496893,0.15551988323156993,False
+"U-Net, cochlea average only","Elastic Net, normalized (19 geo)",gt4Gy,26,0.2803795963165457,0.09931204042930071,0.48051882581778205,False
+"U-Net, cochlea average only",PointNet: points + 19 geo,All,142,0.029410331534059173,-0.039959297568445455,0.10379745460259662,False
+"U-Net, cochlea average only",PointNet: points + 19 geo,Near,43,0.1106072005769472,-0.08929887017191851,0.32689475214412034,False
+"U-Net, cochlea average only",PointNet: points + 19 geo,gt4Gy,26,0.39496275220702487,0.14826792109757667,0.6802532610727043,False

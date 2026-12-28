@@ -1,0 +1,16 @@
+repo commit: e45ea5f
+== Index: 1928 folders, 242 patients; cohort 142
+wrote /home/<user>/aiim-final-project/checks/aperture/aperture_features.csv
+errors: 0
+frame used: {'T2': 3}
+fluid notes: {'': 2, 'cochlea not brighter than tumour': 1}
+       gap_mask_mm  gap_fluid_frac  gap_fluid_index  tv_near2_cc  coc_contact_frac  region_voxels  coc_voxels
+count        3.000           2.000            2.000        3.000             3.000          3.000       3.000
+mean         2.733           0.075           -0.891        0.005             0.009        159.667     166.000
+std          2.372           0.091            0.715        0.008             0.015         49.963      74.115
+min          0.773           0.011           -1.396        0.000             0.000        102.000      98.000
+25%          1.415           0.043           -1.144        0.000             0.000        144.500     126.500
+50%          2.056           0.075           -0.891        0.000             0.000        187.000     155.000
+75%          3.713           0.107           -0.638        0.008             0.013        188.500     200.000
+max          5.370           0.139           -0.385        0.015             0.026        190.000     245.000
+smoke test: skipping the G2b refit

@@ -1,0 +1,52 @@
+Worsened-plan demonstration (v2, n = 142). Flag = planned above the model's 80% upper bound; 4 Gy rule = planned > 4 Gy. Rule fixed before running (see docstring).
+
+== Alarms on the 142 original plans: 4 Gy rule 26; Median guess 28; Distance + Rx (linear) 29; Gaussian process (19 geo) 27; Elastic Net, normalized (19 geo) 26; PointNet: points + 19 geo 30; GCAG: points + 19 geo 27; U-Net, full dose map 27
+
+-- shift 0.5 mm toward the cochlea: added dose median 0.36 Gy (Near 0.67, Far 0.22)
+   rule                               pushed over 4 Gy (n 5)  still under 4 Gy (n 111)  already over 4 Gy (n 26)   all worsened
+   4 Gy rule                                      1.00 (5/5)             0.00 (0/111)             1.00 (26/26)   0.22
+   Median guess                                   0.80 (4/5)             0.07 (8/111)             1.00 (26/26)   0.27
+   Distance + Rx (linear)                         0.80 (4/5)            0.13 (14/111)             1.00 (26/26)   0.31
+   Gaussian process (19 geo)                      0.80 (4/5)            0.24 (27/111)             0.92 (24/26)   0.39
+   Elastic Net, normalized (19 geo)               1.00 (5/5)            0.21 (23/111)             0.88 (23/26)   0.36
+   PointNet: points + 19 geo                      0.80 (4/5)            0.23 (26/111)             0.92 (24/26)   0.38
+   GCAG: points + 19 geo                          0.80 (4/5)            0.21 (23/111)             0.85 (22/26)   0.35
+   U-Net, full dose map                           0.80 (4/5)            0.20 (22/111)             0.85 (22/26)   0.34
+   still under 4 Gy, Near only (n 23): Median guess 0.00; Distance + Rx 0.00; Gaussian process 0.13; Elastic Net, normalized 0.00; PointNet 0.13; GCAG 0.09; U-Net, full dose map 0.00
+
+-- shift 1.0 mm toward the cochlea: added dose median 0.77 Gy (Near 1.42, Far 0.47)
+   rule                               pushed over 4 Gy (n 24)  still under 4 Gy (n 92)  already over 4 Gy (n 26)   all worsened
+   4 Gy rule                                    1.00 (24/24)              0.00 (0/92)             1.00 (26/26)   0.35
+   Median guess                                 0.88 (21/24)             0.12 (11/92)             1.00 (26/26)   0.41
+   Distance + Rx (linear)                       0.54 (13/24)             0.16 (15/92)             1.00 (26/26)   0.38
+   Gaussian process (19 geo)                    0.67 (16/24)             0.46 (42/92)             1.00 (26/26)   0.59
+   Elastic Net, normalized (19 geo)             0.79 (19/24)             0.49 (45/92)             0.96 (25/26)   0.63
+   PointNet: points + 19 geo                    0.83 (20/24)             0.49 (45/92)             0.96 (25/26)   0.63
+   GCAG: points + 19 geo                        0.83 (20/24)             0.46 (42/92)             0.96 (25/26)   0.61
+   U-Net, full dose map                         0.58 (14/24)             0.47 (43/92)             0.92 (24/26)   0.57
+   still under 4 Gy, Near only (n 11): Median guess 0.00; Distance + Rx 0.00; Gaussian process 0.09; Elastic Net, normalized 0.09; PointNet 0.09; GCAG 0.09; U-Net, full dose map 0.09
+
+-- shift 1.5 mm toward the cochlea: added dose median 1.27 Gy (Near 2.23, Far 0.74)
+   rule                               pushed over 4 Gy (n 53)  still under 4 Gy (n 63)  already over 4 Gy (n 26)   all worsened
+   4 Gy rule                                    1.00 (53/53)              0.00 (0/63)             1.00 (26/26)   0.56
+   Median guess                                 0.96 (51/53)             0.17 (11/63)             1.00 (26/26)   0.62
+   Distance + Rx (linear)                       0.85 (45/53)             0.24 (15/63)             1.00 (26/26)   0.61
+   Gaussian process (19 geo)                    0.94 (50/53)             0.65 (41/63)             1.00 (26/26)   0.82
+   Elastic Net, normalized (19 geo)             0.92 (49/53)             0.65 (41/63)             1.00 (26/26)   0.82
+   PointNet: points + 19 geo                    0.94 (50/53)             0.68 (43/63)             0.96 (25/26)   0.83
+   GCAG: points + 19 geo                        0.94 (50/53)             0.67 (42/63)             0.96 (25/26)   0.82
+   U-Net, full dose map                         0.92 (49/53)             0.63 (40/63)             1.00 (26/26)   0.81
+   still under 4 Gy, Near only (n 7): Median guess 0.00; Distance + Rx 0.00; Gaussian process 0.14; Elastic Net, normalized 0.29; PointNet 0.43; GCAG 0.29; U-Net, full dose map 0.29
+
+-- shift 2.0 mm toward the cochlea: added dose median 1.86 Gy (Near 3.20, Far 1.06)
+   rule                               pushed over 4 Gy (n 78)  still under 4 Gy (n 38)  already over 4 Gy (n 26)   all worsened
+   4 Gy rule                                    1.00 (78/78)              0.00 (0/38)             1.00 (26/26)   0.73
+   Median guess                                 0.99 (77/78)             0.53 (20/38)             1.00 (26/26)   0.87
+   Distance + Rx (linear)                       0.94 (73/78)             0.74 (28/38)             1.00 (26/26)   0.89
+   Gaussian process (19 geo)                    0.95 (74/78)             0.82 (31/38)             1.00 (26/26)   0.92
+   Elastic Net, normalized (19 geo)             0.96 (75/78)             0.76 (29/38)             1.00 (26/26)   0.92
+   PointNet: points + 19 geo                    0.95 (74/78)             0.82 (31/38)             1.00 (26/26)   0.92
+   GCAG: points + 19 geo                        0.95 (74/78)             0.82 (31/38)             0.96 (25/26)   0.92
+   U-Net, full dose map                         0.94 (73/78)             0.92 (35/38)             1.00 (26/26)   0.94
+
+== Verdict (GCAG, 1.0 mm): worsened plans still under 4 Gy flagged 42/92 = 0.46 (need >= 0.30: ok); 4 Gy rule 0/92. Alarms on original plans 27 vs 4 Gy rule 26 (need +/- 3: ok) -> CochleAR adds value over the 4 Gy rule

@@ -1,0 +1,120 @@
+Planted-plan recheck, current vs per-group line (v2, n = 142). Groups: Near < 1.83 mm (n 43), Middle < 3.02 (n 50), Far (n 49). Rule fixed before running (see docstring). Sanity: per-group code with one group = current line: OK
+
+== False alarms on the original 142 plans (planned > line)
+  Median guess                       current  28 | per-group  23
+  Distance + Rx (linear)             current  29 | per-group  24
+  Gaussian process (19 geo)          current  27 | per-group  27
+  Elastic Net, normalized (19 geo)   current  26 | per-group  27
+  PointNet: points + 19 geo          current  30 | per-group  26
+  GCAG: points + 19 geo              current  27 | per-group  25
+  U-Net, full dose map               current  27 | per-group  24
+
+== Detection of planted plans: share flagged, all | Near / Middle / Far | still <= 4 Gy
+-- shift 0.5 mm (planted plans still <= 4 Gy: 111)
+   Median guess                       current    all 0.27 | 0.44 / 0.24 / 0.14 | <= 4 Gy 8/111
+   Median guess                       per-group  all 0.28 | 0.40 / 0.24 / 0.22 | <= 4 Gy 12/111
+   Distance + Rx (linear)             current    all 0.31 | 0.44 / 0.20 / 0.31 | <= 4 Gy 14/111
+   Distance + Rx (linear)             per-group  all 0.30 | 0.37 / 0.26 / 0.29 | <= 4 Gy 16/111
+   Gaussian process (19 geo)          current    all 0.39 | 0.49 / 0.34 / 0.35 | <= 4 Gy 27/111
+   Gaussian process (19 geo)          per-group  all 0.37 | 0.33 / 0.38 / 0.39 | <= 4 Gy 28/111
+   Elastic Net, normalized (19 geo)   current    all 0.36 | 0.40 / 0.40 / 0.29 | <= 4 Gy 23/111
+   Elastic Net, normalized (19 geo)   per-group  all 0.39 | 0.35 / 0.48 / 0.33 | <= 4 Gy 29/111
+   PointNet: points + 19 geo          current    all 0.38 | 0.49 / 0.38 / 0.29 | <= 4 Gy 26/111
+   PointNet: points + 19 geo          per-group  all 0.34 | 0.35 / 0.36 / 0.31 | <= 4 Gy 24/111
+   GCAG: points + 19 geo              current    all 0.35 | 0.42 / 0.34 / 0.29 | <= 4 Gy 23/111
+   GCAG: points + 19 geo              per-group  all 0.37 | 0.33 / 0.42 / 0.35 | <= 4 Gy 27/111
+   U-Net, full dose map               current    all 0.34 | 0.35 / 0.34 / 0.33 | <= 4 Gy 22/111
+   U-Net, full dose map               per-group  all 0.34 | 0.33 / 0.32 / 0.37 | <= 4 Gy 23/111
+-- shift 1.0 mm (planted plans still <= 4 Gy: 92)
+   Median guess                       current    all 0.41 | 0.67 / 0.36 / 0.22 | <= 4 Gy 11/92
+   Median guess                       per-group  all 0.41 | 0.49 / 0.40 / 0.35 | <= 4 Gy 19/92
+   Distance + Rx (linear)             current    all 0.38 | 0.51 / 0.28 / 0.37 | <= 4 Gy 15/92
+   Distance + Rx (linear)             per-group  all 0.41 | 0.47 / 0.40 / 0.37 | <= 4 Gy 20/92
+   Gaussian process (19 geo)          current    all 0.59 | 0.63 / 0.68 / 0.47 | <= 4 Gy 42/92
+   Gaussian process (19 geo)          per-group  all 0.58 | 0.51 / 0.64 / 0.59 | <= 4 Gy 45/92
+   Elastic Net, normalized (19 geo)   current    all 0.63 | 0.67 / 0.72 / 0.49 | <= 4 Gy 45/92
+   Elastic Net, normalized (19 geo)   per-group  all 0.59 | 0.49 / 0.76 / 0.51 | <= 4 Gy 47/92
+   PointNet: points + 19 geo          current    all 0.63 | 0.67 / 0.74 / 0.49 | <= 4 Gy 45/92
+   PointNet: points + 19 geo          per-group  all 0.58 | 0.56 / 0.66 / 0.53 | <= 4 Gy 42/92
+   GCAG: points + 19 geo              current    all 0.61 | 0.65 / 0.72 / 0.47 | <= 4 Gy 42/92
+   GCAG: points + 19 geo              per-group  all 0.60 | 0.53 / 0.72 / 0.53 | <= 4 Gy 45/92
+   U-Net, full dose map               current    all 0.57 | 0.56 / 0.66 / 0.49 | <= 4 Gy 43/92
+   U-Net, full dose map               per-group  all 0.54 | 0.51 / 0.60 / 0.51 | <= 4 Gy 41/92
+-- shift 1.5 mm (planted plans still <= 4 Gy: 63)
+   Median guess                       current    all 0.62 | 0.79 / 0.76 / 0.33 | <= 4 Gy 11/63
+   Median guess                       per-group  all 0.73 | 0.74 / 0.74 / 0.71 | <= 4 Gy 31/63
+   Distance + Rx (linear)             current    all 0.61 | 0.77 / 0.64 / 0.43 | <= 4 Gy 15/63
+   Distance + Rx (linear)             per-group  all 0.65 | 0.74 / 0.78 / 0.43 | <= 4 Gy 18/63
+   Gaussian process (19 geo)          current    all 0.82 | 0.81 / 0.94 / 0.71 | <= 4 Gy 41/63
+   Gaussian process (19 geo)          per-group  all 0.80 | 0.70 / 0.92 / 0.78 | <= 4 Gy 43/63
+   Elastic Net, normalized (19 geo)   current    all 0.82 | 0.84 / 0.92 / 0.69 | <= 4 Gy 41/63
+   Elastic Net, normalized (19 geo)   per-group  all 0.77 | 0.70 / 0.92 / 0.67 | <= 4 Gy 38/63
+   PointNet: points + 19 geo          current    all 0.83 | 0.84 / 0.94 / 0.71 | <= 4 Gy 43/63
+   PointNet: points + 19 geo          per-group  all 0.80 | 0.77 / 0.86 / 0.76 | <= 4 Gy 40/63
+   GCAG: points + 19 geo              current    all 0.82 | 0.81 / 0.94 / 0.71 | <= 4 Gy 42/63
+   GCAG: points + 19 geo              per-group  all 0.84 | 0.74 / 0.96 / 0.80 | <= 4 Gy 45/63
+   U-Net, full dose map               current    all 0.81 | 0.86 / 0.88 / 0.69 | <= 4 Gy 40/63
+   U-Net, full dose map               per-group  all 0.80 | 0.79 / 0.88 / 0.71 | <= 4 Gy 40/63
+-- shift 2.0 mm (planted plans still <= 4 Gy: 38)
+   Median guess                       current    all 0.87 | 0.98 / 1.00 / 0.63 | <= 4 Gy 20/38
+   Median guess                       per-group  all 0.87 | 0.88 / 0.96 / 0.78 | <= 4 Gy 25/38
+   Distance + Rx (linear)             current    all 0.89 | 0.91 / 0.94 / 0.84 | <= 4 Gy 28/38
+   Distance + Rx (linear)             per-group  all 0.88 | 0.84 / 1.00 / 0.80 | <= 4 Gy 28/38
+   Gaussian process (19 geo)          current    all 0.92 | 0.91 / 1.00 / 0.86 | <= 4 Gy 31/38
+   Gaussian process (19 geo)          per-group  all 0.90 | 0.84 / 1.00 / 0.86 | <= 4 Gy 31/38
+   Elastic Net, normalized (19 geo)   current    all 0.92 | 0.93 / 1.00 / 0.82 | <= 4 Gy 29/38
+   Elastic Net, normalized (19 geo)   per-group  all 0.89 | 0.81 / 1.00 / 0.84 | <= 4 Gy 30/38
+   PointNet: points + 19 geo          current    all 0.92 | 0.91 / 1.00 / 0.86 | <= 4 Gy 31/38
+   PointNet: points + 19 geo          per-group  all 0.91 | 0.86 / 1.00 / 0.86 | <= 4 Gy 31/38
+   GCAG: points + 19 geo              current    all 0.92 | 0.88 / 1.00 / 0.86 | <= 4 Gy 31/38
+   GCAG: points + 19 geo              per-group  all 0.89 | 0.81 / 1.00 / 0.86 | <= 4 Gy 31/38
+   U-Net, full dose map               current    all 0.94 | 0.91 / 0.98 / 0.94 | <= 4 Gy 35/38
+   U-Net, full dose map               per-group  all 0.94 | 0.91 / 0.98 / 0.94 | <= 4 Gy 35/38
+-- +0.5 Gy (planted plans still <= 4 Gy: 108)
+   Median guess                       current    all 0.31 | 0.42 / 0.28 / 0.24 | <= 4 Gy 11/108
+   Median guess                       per-group  all 0.32 | 0.30 / 0.26 / 0.41 | <= 4 Gy 18/108
+   Distance + Rx (linear)             current    all 0.33 | 0.37 / 0.24 / 0.39 | <= 4 Gy 16/108
+   Distance + Rx (linear)             per-group  all 0.32 | 0.30 / 0.28 / 0.39 | <= 4 Gy 18/108
+   Gaussian process (19 geo)          current    all 0.46 | 0.37 / 0.44 / 0.57 | <= 4 Gy 37/108
+   Gaussian process (19 geo)          per-group  all 0.47 | 0.28 / 0.46 / 0.65 | <= 4 Gy 41/108
+   Elastic Net, normalized (19 geo)   current    all 0.45 | 0.37 / 0.46 / 0.51 | <= 4 Gy 35/108
+   Elastic Net, normalized (19 geo)   per-group  all 0.44 | 0.26 / 0.50 / 0.53 | <= 4 Gy 37/108
+   PointNet: points + 19 geo          current    all 0.46 | 0.35 / 0.50 / 0.51 | <= 4 Gy 38/108
+   PointNet: points + 19 geo          per-group  all 0.46 | 0.30 / 0.46 / 0.61 | <= 4 Gy 40/108
+   GCAG: points + 19 geo              current    all 0.44 | 0.30 / 0.50 / 0.49 | <= 4 Gy 34/108
+   GCAG: points + 19 geo              per-group  all 0.42 | 0.26 / 0.44 / 0.55 | <= 4 Gy 35/108
+   U-Net, full dose map               current    all 0.45 | 0.30 / 0.44 / 0.59 | <= 4 Gy 37/108
+   U-Net, full dose map               per-group  all 0.43 | 0.28 / 0.40 / 0.59 | <= 4 Gy 35/108
+-- +1.0 Gy (planted plans still <= 4 Gy: 86)
+   Median guess                       current    all 0.52 | 0.56 / 0.52 / 0.49 | <= 4 Gy 19/86
+   Median guess                       per-group  all 0.58 | 0.42 / 0.52 / 0.80 | <= 4 Gy 34/86
+   Distance + Rx (linear)             current    all 0.46 | 0.42 / 0.38 / 0.59 | <= 4 Gy 18/86
+   Distance + Rx (linear)             per-group  all 0.52 | 0.40 / 0.54 / 0.61 | <= 4 Gy 26/86
+   Gaussian process (19 geo)          current    all 0.75 | 0.56 / 0.76 / 0.90 | <= 4 Gy 56/86
+   Gaussian process (19 geo)          per-group  all 0.70 | 0.37 / 0.76 / 0.94 | <= 4 Gy 55/86
+   Elastic Net, normalized (19 geo)   current    all 0.74 | 0.51 / 0.78 / 0.90 | <= 4 Gy 57/86
+   Elastic Net, normalized (19 geo)   per-group  all 0.70 | 0.35 / 0.80 / 0.90 | <= 4 Gy 55/86
+   PointNet: points + 19 geo          current    all 0.77 | 0.58 / 0.82 / 0.88 | <= 4 Gy 57/86
+   PointNet: points + 19 geo          per-group  all 0.70 | 0.40 / 0.76 / 0.90 | <= 4 Gy 54/86
+   GCAG: points + 19 geo              current    all 0.75 | 0.53 / 0.78 / 0.92 | <= 4 Gy 57/86
+   GCAG: points + 19 geo              per-group  all 0.70 | 0.35 / 0.78 / 0.94 | <= 4 Gy 56/86
+   U-Net, full dose map               current    all 0.69 | 0.40 / 0.74 / 0.90 | <= 4 Gy 54/86
+   U-Net, full dose map               per-group  all 0.68 | 0.40 / 0.68 / 0.94 | <= 4 Gy 54/86
+-- +1.5 Gy (planted plans still <= 4 Gy: 40)
+   Median guess                       current    all 0.82 | 0.74 / 0.86 / 0.86 | <= 4 Gy 18/40
+   Median guess                       per-group  all 0.77 | 0.53 / 0.80 / 0.94 | <= 4 Gy 20/40
+   Distance + Rx (linear)             current    all 0.75 | 0.60 / 0.70 / 0.92 | <= 4 Gy 16/40
+   Distance + Rx (linear)             per-group  all 0.77 | 0.53 / 0.82 / 0.92 | <= 4 Gy 20/40
+   Gaussian process (19 geo)          current    all 0.89 | 0.70 / 0.94 / 1.00 | <= 4 Gy 33/40
+   Gaussian process (19 geo)          per-group  all 0.83 | 0.53 / 0.92 / 1.00 | <= 4 Gy 31/40
+   Elastic Net, normalized (19 geo)   current    all 0.88 | 0.67 / 0.96 / 0.98 | <= 4 Gy 33/40
+   Elastic Net, normalized (19 geo)   per-group  all 0.85 | 0.51 / 1.00 / 0.98 | <= 4 Gy 33/40
+   PointNet: points + 19 geo          current    all 0.91 | 0.72 / 0.98 / 1.00 | <= 4 Gy 35/40
+   PointNet: points + 19 geo          per-group  all 0.85 | 0.58 / 0.94 / 1.00 | <= 4 Gy 33/40
+   GCAG: points + 19 geo              current    all 0.87 | 0.63 / 0.94 / 1.00 | <= 4 Gy 33/40
+   GCAG: points + 19 geo              per-group  all 0.85 | 0.53 / 0.96 / 1.00 | <= 4 Gy 32/40
+   U-Net, full dose map               current    all 0.83 | 0.53 / 0.94 / 0.98 | <= 4 Gy 31/40
+   U-Net, full dose map               per-group  all 0.81 | 0.49 / 0.92 / 0.98 | <= 4 Gy 30/40
+
+== Verdict (GCAG, shift 1.0 mm): Near 0.65 -> 0.53 (drop +12 pts, need < 10: NO); all 0.61 -> 0.60 (drop +1 pts, need <= 5: ok); false alarms 27 -> 25 (need +/- 3: ok)
+   -> DON'T keep it as is: go back to the current line or choose fair flags vs catching Near

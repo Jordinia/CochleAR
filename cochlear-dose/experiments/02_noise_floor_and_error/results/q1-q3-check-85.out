@@ -1,0 +1,154 @@
+repo commit: e45ea5f
+Regenerating v2 core ladder with Jordhie's run_core_ladder_on_df ...
+/home/<user>/aiim-final-project/env-q1q3/lib/python3.11/site-packages/sklearn/gaussian_process/kernels.py:455: ConvergenceWarning: The optimal value found for dimension 0 of parameter k1__k1__constant_value is close to the specified upper bound 20.0. Increasing the bound and calling fit again may find a better value.
+  warnings.warn(
+
+=== Check: regenerated v2 G2b MAE 0.6263 Gy vs repo 0.6263 -> OK
+                                      mae_regenerated  mae_repo_v2  abs_diff
+B0_Median                                      0.7584       0.7584       0.0
+B1a_Linear_DistOnly                            0.7865       0.7865       0.0
+B1_Linear_Dist_Rx                              0.7936       0.7936       0.0
+B2_Wang2020_OVH50                              0.7532       0.7532       0.0
+B2b_Wang2020_OVH50_NormRx                      0.7546       0.7546       0.0
+B3_Falloff_Curve                               0.7317       0.7317       0.0
+G1_Ridge_Geom                                  0.6455       0.6455       0.0
+G2_ElasticNet_Geom                             0.6327       0.6327       0.0
+G2b_ElasticNet_NormRx                          0.6263       0.6263       0.0
+G3_GPR_Geom                                    0.6241       0.6241       0.0
+H_Hybrid_Falloff_ElasticNet_CrossFit           0.6344       0.6344       0.0
+
+=== Control: |T2 dose - T1 dose| at same points, mean 0.0067 Gy (should be ~0)
+
+=== Q1a label noise (Gy)
+                            measure  excl_audit_flagged group   n  mean_abs_gy  median_abs_gy  p90_abs_gy  max_abs_gy  floor_mae_est_gy
+                   diff_t2_minus_t1               False   all 142       0.0962         0.0648      0.1948      1.1492            0.0680
+                   diff_t2_minus_t1               False  near  43       0.1399         0.0915      0.2863      1.1492            0.0989
+                   diff_t2_minus_t1               False   mid  55       0.0959         0.0601      0.1946      0.4089            0.0678
+                   diff_t2_minus_t1               False   far  44       0.0540         0.0455      0.1116      0.1573            0.0382
+                   diff_t2_minus_t1                True   all 142       0.0962         0.0648      0.1948      1.1492            0.0680
+                   diff_t2_minus_t1                True  near  43       0.1399         0.0915      0.2863      1.1492            0.0989
+                   diff_t2_minus_t1                True   mid  55       0.0959         0.0601      0.1946      0.4089            0.0678
+                   diff_t2_minus_t1                True   far  44       0.0540         0.0455      0.1116      0.1573            0.0382
+         diff_subvoxel_minus_stored               False   all 142       0.0281         0.0215      0.0585      0.1630            0.0199
+         diff_subvoxel_minus_stored               False  near  43       0.0382         0.0344      0.0775      0.1566            0.0270
+         diff_subvoxel_minus_stored               False   mid  55       0.0299         0.0244      0.0560      0.1630            0.0212
+         diff_subvoxel_minus_stored               False   far  44       0.0160         0.0089      0.0370      0.0633            0.0113
+         diff_subvoxel_minus_stored                True   all 142       0.0281         0.0215      0.0585      0.1630            0.0199
+         diff_subvoxel_minus_stored                True  near  43       0.0382         0.0344      0.0775      0.1566            0.0270
+         diff_subvoxel_minus_stored                True   mid  55       0.0299         0.0244      0.0560      0.1630            0.0212
+         diff_subvoxel_minus_stored                True   far  44       0.0160         0.0089      0.0370      0.0633            0.0113
+diff_t2_dose_minus_t1_dose_same_pts               False   all 142       0.0067         0.0024      0.0138      0.2637            0.0048
+diff_t2_dose_minus_t1_dose_same_pts               False  near  43       0.0093         0.0062      0.0194      0.0439            0.0066
+diff_t2_dose_minus_t1_dose_same_pts               False   mid  55       0.0090         0.0024      0.0130      0.2637            0.0064
+diff_t2_dose_minus_t1_dose_same_pts               False   far  44       0.0014         0.0007      0.0030      0.0107            0.0010
+diff_t2_dose_minus_t1_dose_same_pts                True   all 142       0.0067         0.0024      0.0138      0.2637            0.0048
+diff_t2_dose_minus_t1_dose_same_pts                True  near  43       0.0093         0.0062      0.0194      0.0439            0.0066
+diff_t2_dose_minus_t1_dose_same_pts                True   mid  55       0.0090         0.0024      0.0130      0.2637            0.0064
+diff_t2_dose_minus_t1_dose_same_pts                True   far  44       0.0014         0.0007      0.0030      0.0107            0.0010
+
+=== Q1b geometry twins
+[compact] floor MAE 0.318 Gy (95% CI 0.069 to 0.603), nearest-neighbour version 0.578 Gy, close pairs 501. Compare G2b v2 MAE 0.626 Gy
+[F_GEOM_noRx] floor MAE 0.413 Gy (95% CI 0.047 to 0.846), nearest-neighbour version 0.634 Gy, close pairs 501. Compare G2b v2 MAE 0.626 Gy
+ dist_lo_sd  dist_hi_sd  n_pairs  mean_abs_dose_diff_gy  median_abs_dose_diff_gy    features
+      0.096       0.366      101                  0.672                    0.419     compact
+      0.366       0.469      100                  0.904                    0.625     compact
+      0.469       0.669      300                  0.898                    0.616     compact
+      0.669       0.896      501                  0.908                    0.619     compact
+      0.896       1.410     1502                  0.974                    0.654     compact
+      1.410       2.253     2503                  1.085                    0.756     compact
+      2.253       7.509     5006                  1.244                    0.943     compact
+      0.802       1.761      101                  0.725                    0.541 F_GEOM_noRx
+      1.761       2.012      100                  0.740                    0.518 F_GEOM_noRx
+      2.012       2.424      300                  0.726                    0.530 F_GEOM_noRx
+      2.424       2.864      501                  0.775                    0.522 F_GEOM_noRx
+      2.864       3.737     1502                  0.922                    0.655 F_GEOM_noRx
+      3.737       5.024     2503                  1.069                    0.786 F_GEOM_noRx
+      5.024      17.789     5006                  1.293                    0.975 F_GEOM_noRx
+
+=== Q3 subgroups (cutoffs: dist [1.83 3.02] mm, volume [0.71 2.38] cc)
+      grouping  group   n                                model  mae_gy  mae_ci95_lo  mae_ci95_hi  bias_gy  share_of_model_total_error  delta_vs_G2b_gy  delta_ci95_lo  delta_ci95_hi
+           all    all 142                            B0_Median   0.758        0.634        0.894   -0.279                       1.000            0.132          0.032          0.237
+           all    all 142                    B1_Linear_Dist_Rx   0.794        0.698        0.897   -0.003                       1.000            0.167          0.084          0.245
+           all    all 142                G2b_ElasticNet_NormRx   0.626        0.534        0.719    0.022                       1.000            0.000          0.000          0.000
+           all    all 142                          G3_GPR_Geom   0.624        0.527        0.727    0.007                       1.000           -0.002         -0.049          0.041
+           all    all 142 H_Hybrid_Falloff_ElasticNet_CrossFit   0.634        0.539        0.734    0.021                       1.000            0.008         -0.008          0.028
+  dist_tertile    far  44                            B0_Median   0.490        0.386        0.613    0.235                       0.200            0.088         -0.032          0.216
+  dist_tertile    far  44                    B1_Linear_Dist_Rx   0.573        0.463        0.696    0.036                       0.224            0.172          0.035          0.304
+  dist_tertile    far  44                G2b_ElasticNet_NormRx   0.402        0.322        0.491    0.103                       0.199            0.000          0.000          0.000
+  dist_tertile    far  44                          G3_GPR_Geom   0.361        0.285        0.443    0.077                       0.179           -0.041         -0.098          0.014
+  dist_tertile    far  44 H_Hybrid_Falloff_ElasticNet_CrossFit   0.408        0.330        0.489    0.061                       0.199            0.006         -0.016          0.027
+  dist_tertile    mid  55                            B0_Median   0.658        0.494        0.847   -0.256                       0.336            0.149          0.036          0.268
+  dist_tertile    mid  55                    B1_Linear_Dist_Rx   0.750        0.606        0.896    0.136                       0.366            0.240          0.137          0.341
+  dist_tertile    mid  55                G2b_ElasticNet_NormRx   0.510        0.394        0.642   -0.056                       0.315            0.000          0.000          0.000
+  dist_tertile    mid  55                          G3_GPR_Geom   0.525        0.401        0.662   -0.019                       0.326            0.015         -0.028          0.059
+  dist_tertile    mid  55 H_Hybrid_Falloff_ElasticNet_CrossFit   0.518        0.390        0.664   -0.050                       0.316            0.008         -0.007          0.024
+  dist_tertile   near  43                            B0_Median   1.161        0.871        1.502   -0.835                       0.463            0.156         -0.119          0.421
+  dist_tertile   near  43                    B1_Linear_Dist_Rx   1.075        0.872        1.297   -0.219                       0.410            0.070         -0.126          0.262
+  dist_tertile   near  43                G2b_ElasticNet_NormRx   1.005        0.803        1.220    0.040                       0.486            0.000          0.000          0.000
+  dist_tertile   near  43                          G3_GPR_Geom   1.020        0.786        1.244   -0.031                       0.495            0.015         -0.117          0.121
+  dist_tertile   near  43 H_Hybrid_Falloff_ElasticNet_CrossFit   1.015        0.804        1.239    0.070                       0.485            0.010         -0.033          0.069
+     label_4gy    gt4  26                            B0_Median   2.180        1.902        2.485   -2.180                       0.526            0.946          0.682          1.182
+     label_4gy    gt4  26                    B1_Linear_Dist_Rx   1.595        1.330        1.901   -1.595                       0.368            0.361          0.099          0.600
+     label_4gy    gt4  26                G2b_ElasticNet_NormRx   1.234        0.938        1.535   -1.057                       0.361            0.000          0.000          0.000
+     label_4gy    gt4  26                          G3_GPR_Geom   1.204        0.890        1.533   -1.197                       0.353           -0.030         -0.231          0.134
+     label_4gy    gt4  26 H_Hybrid_Falloff_ElasticNet_CrossFit   1.242        0.945        1.566   -0.993                       0.359            0.009         -0.055          0.098
+     label_4gy    le4 116                            B0_Median   0.440        0.383        0.503    0.147                       0.474           -0.050         -0.136          0.032
+     label_4gy    le4 116                    B1_Linear_Dist_Rx   0.614        0.539        0.691    0.354                       0.632            0.124          0.041          0.201
+     label_4gy    le4 116                G2b_ElasticNet_NormRx   0.490        0.415        0.571    0.264                       0.639            0.000          0.000          0.000
+     label_4gy    le4 116                          G3_GPR_Geom   0.494        0.418        0.575    0.277                       0.647            0.004         -0.029          0.039
+     label_4gy    le4 116 H_Hybrid_Falloff_ElasticNet_CrossFit   0.498        0.419        0.573    0.248                       0.641            0.008         -0.005          0.020
+            rx   12Gy  22                            B0_Median   0.433        0.299        0.595   -0.125                       0.088           -0.128         -0.306          0.046
+            rx   12Gy  22                    B1_Linear_Dist_Rx   0.565        0.386        0.767   -0.025                       0.110            0.004         -0.228          0.225
+            rx   12Gy  22                G2b_ElasticNet_NormRx   0.561        0.389        0.755    0.069                       0.139            0.000          0.000          0.000
+            rx   12Gy  22                          G3_GPR_Geom   0.495        0.329        0.678    0.047                       0.123           -0.067         -0.135          0.006
+            rx   12Gy  22 H_Hybrid_Falloff_ElasticNet_CrossFit   0.582        0.404        0.778    0.027                       0.142            0.021         -0.016          0.055
+            rx   13Gy 120                            B0_Median   0.818        0.672        0.975   -0.308                       0.912            0.180          0.061          0.298
+            rx   13Gy 120                    B1_Linear_Dist_Rx   0.835        0.727        0.952    0.002                       0.890            0.197          0.112          0.284
+            rx   13Gy 120                G2b_ElasticNet_NormRx   0.638        0.531        0.747    0.013                       0.861            0.000          0.000          0.000
+            rx   13Gy 120                          G3_GPR_Geom   0.648        0.541        0.758    0.000                       0.877            0.010         -0.044          0.059
+            rx   13Gy 120 H_Hybrid_Falloff_ElasticNet_CrossFit   0.644        0.539        0.752    0.020                       0.858            0.006         -0.012          0.028
+     t2_family   CISS 124                            B0_Median   0.777        0.646        0.915   -0.282                       0.895            0.177          0.078          0.283
+     t2_family   CISS 124                    B1_Linear_Dist_Rx   0.802        0.699        0.909   -0.009                       0.882            0.201          0.117          0.283
+     t2_family   CISS 124                G2b_ElasticNet_NormRx   0.601        0.506        0.699   -0.036                       0.837            0.000          0.000          0.000
+     t2_family   CISS 124                          G3_GPR_Geom   0.620        0.525        0.719   -0.023                       0.868            0.019         -0.018          0.055
+     t2_family   CISS 124 H_Hybrid_Falloff_ElasticNet_CrossFit   0.608        0.522        0.700   -0.044                       0.837            0.007         -0.006          0.019
+     t2_family    TSE  18                            B0_Median   0.629        0.240        1.139   -0.259                       0.105           -0.174         -0.551          0.242
+     t2_family    TSE  18                    B1_Linear_Dist_Rx   0.739        0.478        1.096    0.039                       0.118           -0.065         -0.365          0.229
+     t2_family    TSE  18                G2b_ElasticNet_NormRx   0.803        0.461        1.187    0.420                       0.163            0.000          0.000          0.000
+     t2_family    TSE  18                          G3_GPR_Geom   0.652        0.301        1.077    0.214                       0.132           -0.151         -0.410          0.034
+     t2_family    TSE  18 H_Hybrid_Falloff_ElasticNet_CrossFit   0.818        0.453        1.246    0.465                       0.163            0.015         -0.073          0.133
+tv_vol_tertile  large  47                            B0_Median   0.791        0.562        1.048   -0.660                       0.345            0.151         -0.084          0.365
+tv_vol_tertile  large  47                    B1_Linear_Dist_Rx   0.773        0.597        0.967   -0.577                       0.322            0.133         -0.047          0.305
+tv_vol_tertile  large  47                G2b_ElasticNet_NormRx   0.640        0.507        0.798    0.010                       0.338            0.000          0.000          0.000
+tv_vol_tertile  large  47                          G3_GPR_Geom   0.632        0.481        0.788   -0.056                       0.335           -0.007         -0.067          0.056
+tv_vol_tertile  large  47 H_Hybrid_Falloff_ElasticNet_CrossFit   0.643        0.508        0.797   -0.008                       0.335            0.003         -0.018          0.024
+tv_vol_tertile medium  48                            B0_Median   0.641        0.466        0.864   -0.105                       0.286            0.057         -0.069          0.182
+tv_vol_tertile medium  48                    B1_Linear_Dist_Rx   0.640        0.498        0.816    0.185                       0.273            0.056         -0.062          0.164
+tv_vol_tertile medium  48                G2b_ElasticNet_NormRx   0.584        0.445        0.747    0.046                       0.315            0.000          0.000          0.000
+tv_vol_tertile medium  48                          G3_GPR_Geom   0.519        0.397        0.660    0.050                       0.281           -0.066         -0.177          0.011
+tv_vol_tertile medium  48 H_Hybrid_Falloff_ElasticNet_CrossFit   0.607        0.454        0.780    0.062                       0.323            0.023         -0.013          0.073
+tv_vol_tertile  small  47                            B0_Median   0.846        0.624        1.095   -0.077                       0.369            0.190          0.019          0.355
+tv_vol_tertile  small  47                    B1_Linear_Dist_Rx   0.971        0.813        1.142    0.380                       0.405            0.315          0.189          0.429
+tv_vol_tertile  small  47                G2b_ElasticNet_NormRx   0.656        0.464        0.858    0.009                       0.346            0.000          0.000          0.000
+tv_vol_tertile  small  47                          G3_GPR_Geom   0.724        0.520        0.948    0.028                       0.384            0.068          0.007          0.135
+tv_vol_tertile  small  47 H_Hybrid_Falloff_ElasticNet_CrossFit   0.654        0.480        0.853    0.008                       0.341           -0.002         -0.024          0.020
+
+=== Q3 worst 15 patients for G2b (v2)
+   patient  fold  rx_gy  co_dmean_gy  min_dist_mm  dth_p50_mm  tv_vol_cc  tv_extent_toward_coch_mm  pred_G2b  abs_err_gy  signed_err_gy dist_tertile t2_family  label_t2_minus_t1_gy
+VS-SEG-012     1   13.0        6.664        1.479       2.541      1.530                    10.411     3.716       2.948         -2.948         near      CISS                 0.213
+VS-SEG-128     4   13.0        6.926       -0.205       1.740      0.481                     8.866     4.219       2.707         -2.707         near       TSE                -1.149
+VS-SEG-050     1   13.0        6.404        2.051       4.437      4.382                    12.893     3.878       2.526         -2.526          mid      CISS                 0.101
+VS-SEG-101     3   13.0        2.422        0.580       2.223      0.196                     8.751     4.844       2.422          2.422         near       TSE                 0.145
+VS-SEG-200     0   13.0        5.274        2.106       3.528      0.599                     7.537     3.099       2.175         -2.175          mid      CISS                -0.057
+VS-SEG-131     3   13.0        4.058        1.160       2.823      1.404                     7.299     6.080       2.022          2.022         near       TSE                -0.203
+VS-SEG-013     0   13.0        5.503        1.160       2.594      0.697                     7.785     3.580       1.923         -1.923         near      CISS                -0.035
+VS-SEG-020     2   13.0        4.883        1.156       3.122      0.381                     5.928     3.033       1.851         -1.851         near      CISS                 0.296
+VS-SEG-199     3   13.0        2.501        1.230       3.556      3.809                    18.980     4.202       1.701          1.701         near      CISS                 0.068
+VS-SEG-141     2   13.0        1.255        1.479       2.986      0.068                     2.955     2.841       1.586          1.586         near      CISS                 0.079
+VS-SEG-030     2   12.0        3.374        1.160       2.370      7.736                    15.809     4.947       1.574          1.574         near      CISS                -0.008
+VS-SEG-198     1   13.0        4.852        1.834       2.906      1.322                    12.371     3.359       1.493         -1.493          mid      CISS                -0.031
+VS-SEG-155     2   13.0        4.626        0.917       2.780      0.255                     5.458     3.153       1.473         -1.473         near      CISS                 0.119
+VS-SEG-163     4   13.0        2.164        1.230       2.871      0.248                     8.277     3.619       1.455          1.455         near      CISS                 0.014
+VS-SEG-007     0   13.0        5.528        2.626       4.060      5.273                    17.524     4.156       1.372         -1.372          mid      CISS                -0.107
+
+Wrote outputs to /home/<user>/aiim-final-project/checks/q1_q3

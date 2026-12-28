@@ -1,0 +1,56 @@
+SLURM_JOB_ID: 106 | arms=gcag_summary_only,gcag_pointdose_only | out=/home/<user>/aiim-final-project/server_checks/gcag_v2_ablation | cloud=/home/<user>/aiim-final-project/server_checks/pointnet_l0/point_clouds_142.npz
+repo commit: e45ea5f
+baseline: /home/<user>/aiim-final-project/server_checks/pointnet_ablation/ablation_oof_predictions.csv | md5 914fc4366c53e2f927162b4d88318928 (job 93 = 914fc4366c53e2f927162b4d88318928)
+baseline PointNet MAE 0.57277 Gy (job 93 = 0.57277)
+zero-gate check: max |improved+MRI - improved| at start = 0.00e+00
+shapes: pred (3,), point doses (3, 64); gate gradients non-zero
+params: job 94 GCAG 22,933 | v2 no extras 22,933 | improved 29,238 | improved + MRI 32,300
+SELFTEST PASSED
+MPS: started (pipe /tmp/mps-pipe-106)
+21:30:54 started gcag_summary_only_f0 (pid 1158713)
+21:30:54 started gcag_summary_only_f1 (pid 1158718)
+21:30:54 started gcag_summary_only_f2 (pid 1158723)
+21:30:54 started gcag_summary_only_f3 (pid 1158728)
+21:30:54 started gcag_summary_only_f4 (pid 1158733)
+21:30:54 started gcag_pointdose_only_f0 (pid 1158738)
+21:30:54 started gcag_pointdose_only_f1 (pid 1158743)
+21:30:54 started gcag_pointdose_only_f2 (pid 1158748)
+21:30:54 started gcag_pointdose_only_f3 (pid 1158753)
+21:30:54 started gcag_pointdose_only_f4 (pid 1158758)
+21:31:24 all workers finished, failed: 0
+trainings: 50, summed training time 3.4 min
+
+== Cochlear mean dose, MAE (Gy) | Near < 1.834 mm (n=43) | >4 Gy n=26
+  GCAG + tumour summary only         All 0.5901 | Near 0.9229 | >4 Gy 1.3071
+  GCAG + cochlea-point doses only    All 0.5771 | Near 0.8958 | >4 Gy 1.2118
+  Gaussian process (19 geo)          All 0.6241 | Near 1.0202 | >4 Gy 1.2038
+  Elastic Net, normalized (19 geo)   All 0.6263 | Near 1.0050 | >4 Gy 1.2336
+  PointNet: points + 19 geo          All 0.5728 | Near 0.8673 | >4 Gy 1.1178
+  single seeds GCAG + tumour summary only: 0.6496, 0.6002, 0.6357, 0.6716, 0.6569
+  single seeds GCAG + cochlea-point doses only: 0.5962, 0.6443, 0.6217, 0.6224, 0.7022
+
+== Paired bootstrap (diff < 0 = first better)
+  GCAG + tumour summary only     vs Gaussian process (19 geo)        All   : -0.034 [-0.078, +0.009]
+  GCAG + tumour summary only     vs Gaussian process (19 geo)        Near  : -0.098 [-0.192, -0.005]
+  GCAG + tumour summary only     vs Gaussian process (19 geo)        gt4Gy : +0.103 [-0.021, +0.220]
+  GCAG + tumour summary only     vs Elastic Net, normalized (19 geo) All   : -0.036 [-0.085, +0.009]
+  GCAG + tumour summary only     vs Elastic Net, normalized (19 geo) Near  : -0.082 [-0.197, +0.020]
+  GCAG + tumour summary only     vs Elastic Net, normalized (19 geo) gt4Gy : +0.074 [-0.106, +0.213]
+  GCAG + tumour summary only     vs PointNet: points + 19 geo        All   : +0.018 [-0.022, +0.061]
+  GCAG + tumour summary only     vs PointNet: points + 19 geo        Near  : +0.057 [-0.045, +0.185]
+  GCAG + tumour summary only     vs PointNet: points + 19 geo        gt4Gy : +0.189 [+0.029, +0.376]
+  GCAG + cochlea-point doses only vs Gaussian process (19 geo)        All   : -0.047 [-0.100, +0.004]
+  GCAG + cochlea-point doses only vs Gaussian process (19 geo)        Near  : -0.123 [-0.258, +0.013]
+  GCAG + cochlea-point doses only vs Gaussian process (19 geo)        gt4Gy : +0.008 [-0.196, +0.200]
+  GCAG + cochlea-point doses only vs Elastic Net, normalized (19 geo) All   : -0.049 [-0.098, -0.001]
+  GCAG + cochlea-point doses only vs Elastic Net, normalized (19 geo) Near  : -0.109 [-0.221, -0.000]
+  GCAG + cochlea-point doses only vs Elastic Net, normalized (19 geo) gt4Gy : -0.021 [-0.167, +0.118]
+  GCAG + cochlea-point doses only vs PointNet: points + 19 geo        All   : +0.004 [-0.037, +0.048]
+  GCAG + cochlea-point doses only vs PointNet: points + 19 geo        Near  : +0.028 [-0.092, +0.152]
+  GCAG + cochlea-point doses only vs PointNet: points + 19 geo        gt4Gy : +0.093 [-0.052, +0.252]
+
+== DECISIONS: {}
+  GCAG + tumour summary only attention vs distance: mean rho -0.375, negative in 90% of patients
+  GCAG + cochlea-point doses only cochlea-point dose error (test patients): mean 0.780 Gy | median 0.590
+  GCAG + cochlea-point doses only attention vs distance: mean rho -0.463, negative in 92% of patients
+MPS: stopped
