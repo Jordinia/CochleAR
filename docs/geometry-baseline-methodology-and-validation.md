@@ -4,7 +4,7 @@
 
 > **Independent Adversarial Audit (December 17, 2026):** See [geometry-baseline-independent-audit-and-acceptance.md](geometry-baseline-independent-audit-and-acceptance.md) for the complete 5-gate adversarial audit covering `242`-patient DICOM lineage, the expanded `51`-check synthetic/IBSI-1/negative-control suite, solver convergence diagnostics, leak-free cross-fitted hybrids, coherent `v2` signed-EDT/IBSI re-extraction, the `VS-SEG-009` zero-voxel stray polygon finding, and the unified Bobby & Lee baseline contract.
 
-This document establishes the scientific validity, measurement provenance, and independent reproduction of the classical and geometry-based baselines for **patient-specific mean cochlear dose prediction** in Gamma Knife radiosurgery for vestibular schwannoma (`CommE5064` Group 4, National Taiwan University). All experiments operate on the curated `n = 142` cohort from the public TCIA `Vestibular-Schwannoma-SEG` archive using frozen 5-fold patient-level splits (`fold` `0..4`) defined in [datasets/patient_feature_inventory_142.csv](../datasets/patient_feature_inventory_142.csv).
+This document establishes the scientific validity, measurement provenance, and independent reproduction of the classical and geometry-based baselines for **patient-specific mean cochlear dose prediction** in Gamma Knife radiosurgery for vestibular schwannoma (`CommE5064` Group 4, National Taiwan University). All experiments operate on the curated `n = 142` cohort from the public TCIA `Vestibular-Schwannoma-SEG` archive using frozen 5-fold patient-level splits (`fold` `0..4`) defined in `datasets/patient_feature_inventory_142.csv` *(archived in git history at `b90a8f1`)*.
 
 The benchmark addresses the operational research question framed around Professor Che Lin's feedback: **can pre-planning tumour–cochlea geometry and prescription dose accurately predict the planned mean cochlear dose, and which geometric representations capture the physical dose falloff best before testing whether neural networks or MRI intensities add signal?** Pending final clinical framing, the primary application is post-planning quality assessment, comparing a completed clinical plan's cochlear mean dose (`co_dmean_gy`) against an anatomy-conditioned expectation computed independently of shot placement. Pre-planning screening at the 4 Gy reference serves as a secondary risk-stratification check.
 
@@ -182,7 +182,7 @@ Exact per-fold fitted constants and feature standardization vectors are exported
 
 ### 5.1 Verification Against Frozen December 16 Artifacts
 
-Re-running all models independently from [patient_feature_inventory_142.csv](../datasets/patient_feature_inventory_142.csv) via [reproduce_geometry_baselines.py](../scripts/reproduce_geometry_baselines.py) reproduced all **`10` core models plus `5` appendix classical models (`30/30` comparisons across both `classical_v2_oof_142.csv` and `dl_master_oof_142.csv`) within `1.54e-13 Gy`** on `MAE`, `RMSE`, `MedAE`, `R^2`, mean bias, and individual Fold `0–4` MAEs ([geometry-baseline-reproduction-comparison.csv](../evaluation/geometry-baseline-reproduction-comparison.csv)).
+Re-running all models independently from `patient_feature_inventory_142.csv` *(archived in git history at `b90a8f1`)* via [reproduce_geometry_baselines.py](../scripts/reproduce_geometry_baselines.py) reproduced all **`10` core models plus `5` appendix classical models (`30/30` comparisons across both `classical_v2_oof_142.csv` and `dl_master_oof_142.csv`) within `1.54e-13 Gy`** on `MAE`, `RMSE`, `MedAE`, `R^2`, mean bias, and individual Fold `0–4` MAEs ([geometry-baseline-reproduction-comparison.csv](../evaluation/geometry-baseline-reproduction-comparison.csv)).
 
 | Reproduced Model | Stored = Repro MAE (Gy) | Bias (Gy) | Fold `0..4` MAEs (Gy) | Max `|Diff|` vs Stored OOF | Exact Match (`<1e-6`) |
 | :--- | :---: | :---: | :---: | :---: | :---: |
@@ -325,7 +325,7 @@ Note `VS-SEG-101` (`0.20 cc`, `0.31 mm` gap, `actual = 2.422 Gy` vs expected `4.
 
 ## 8. Shared Team Benchmark Protocol and Limitations
 
-All executable code, manifest checksums ([geometry-benchmark-manifest.json](../evaluation/geometry-benchmark-manifest.json)), a 5-patient smoke-test fixture spanning all folds ([geometry-baseline-smoke-5patients.csv](../evaluation/geometry-baseline-smoke-5patients.csv)), and step-by-step team rules for Bobby and Lee are documented in [geometry-baseline-reproduction-instructions.md](geometry-baseline-reproduction-instructions.md) and verified interactively in [notebooks/geometry_baseline_reproduction.ipynb](../notebooks/geometry_baseline_reproduction.ipynb).
+All executable code, manifest checksums ([geometry-benchmark-manifest.json](../evaluation/geometry-benchmark-manifest.json)), a 5-patient smoke-test fixture spanning all folds (`geometry-baseline-smoke-5patients.csv`, archived in git history at `b90a8f1`), and step-by-step team rules for Bobby and Lee are documented in [geometry-baseline-reproduction-instructions.md](geometry-baseline-reproduction-instructions.md) and verified interactively in [notebooks/geometry_baseline_reproduction.ipynb](../notebooks/geometry_baseline_reproduction.ipynb).
 
 ### Recommended Shared Baseline Hierarchy
 

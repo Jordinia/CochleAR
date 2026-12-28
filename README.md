@@ -19,6 +19,7 @@ Anatomy-conditioned prediction of mean cochlear radiation dose (`co_dmean_gy`) i
 | `visualization/` | Exploratory, 3D CNN/transfer-learning, and Geometry Baseline figures (`PNG`) plus Mermaid workflow diagrams (`.mmd`) |
 | `docs/` | [**Baseline and Testing Final Result Summary**](docs/baseline-and-testing-final-result-summary.md), [Independent Audit & Acceptance](docs/geometry-baseline-independent-audit-and-acceptance.md), [Methodology & Validation](docs/geometry-baseline-methodology-and-validation.md), [Reproduction Instructions](docs/geometry-baseline-reproduction-instructions.md), and [Dataset SOTA Analysis PDF](docs/VS_SEG_Dataset_Parameters_and_SOTA_Analysis.pdf) |
 | `audit_logs/` | Historical Dec 1 DICOM/RT precheck logs and JSON records |
+| `cochlear-dose/` | `GCAG`, `PointNet`, `PointNet++`, `3D U-Net`, conformal threshold experiments, and trained `.pt` weights (separate env: `cochlear-dose/environment/requirements.txt`) |
 | `webapp/` | [**CochleAR live web prototype**](webapp/README.md) (FastAPI + offline UI, GPU `GCAG` / `PointNet` / `3D U-Net` dose-map overlay, live DICOM `.zip` extraction) |
 
 ---
