@@ -13,7 +13,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
-REPO_SLUG = "Jordinia/GammaKnife_Cochlear_Dose"
+REPO_SLUG = "Jordinia/CochleAR"
 COMMIT_SHA = "5387bb2ac9750de28ccaed31cbf0dfff14114a5d"
 WEIGHTS_ROOT = Path(__file__).resolve().parent / "artifacts" / "weights"
 

@@ -51,7 +51,7 @@ Open `http://127.0.0.1:8765/` in your browser.
 The app loads the 5-fold × 5-seed `.pt` checkpoints (`GCAG`, `PointNet`, and dense `3D U-Net`) on CUDA GPU when available (with automatic CPU fallback):
 
 ```bash
-python webapp/fetch_weights.py        # pulls the 75 .pt files from feat-cochlear-dose into webapp/artifacts/weights/
+python webapp/fetch_weights.py        # pulls the 75 .pt files into webapp/artifacts/weights/
 python webapp/build_artifacts.py      # builds point_clouds_142.npz, unet_cubes_142.npz, previews, and checks OOF parity
 ```
 

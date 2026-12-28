@@ -1,8 +1,8 @@
-# GammaKnife Cochlear Dose Prediction (NTU AIIM Group 4)
+# CochleAR: A Patient-Specific Anatomical Reference for Cochlear Dose
 
-Anatomy-conditioned prediction of mean cochlear radiation dose (`co_dmean_gy`) in Gamma Knife radiosurgery for vestibular schwannoma using the public **TCIA Vestibular-Schwannoma-SEG** dataset (`n = 142` clean cases).
+NTU Artificial Intelligence and Intelligent Medicine (AIIM) Group 4. Predicts patient-specific mean cochlear radiation dose (`co_dmean_gy`) and an anatomy-conditioned 80% upper bound in Gamma Knife radiosurgery for vestibular schwannoma using the public **TCIA Vestibular-Schwannoma-SEG** dataset (`n = 142` cases).
 
-> **Research scope:** Models predict expected historical planned whole-cochlea mean dose from pre-planning MRI geometry and prescription (`rx_gy`). They do not generate deliverable shot/sector parameters, establish optimal sparing, or predict hearing preservation.
+> **Research scope:** Models predict historical planned whole-cochlea mean dose from pre-planning MRI contours and prescription (`rx_gy`). They do not generate deliverable shot parameters, establish optimal sparing, or predict hearing preservation.
 
 ---
 
