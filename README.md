@@ -17,7 +17,7 @@ Anatomy-conditioned prediction of mean cochlear radiation dose (`co_dmean_gy`) i
 | `datasets/` | Canonical 142-patient 19-feature geometry table (`geometry_features_v2_coherent_edt_ibsi_142.csv`), `242`-cohort ledger, and validated feature dictionary |
 | `evaluation/` | Out-of-fold predictions, paired statistics, solver diagnostics, manifest checksums, and literature matrix |
 | `visualization/` | Exploratory, 3D CNN/transfer-learning, and Geometry Baseline figures (`PNG`) plus Mermaid workflow diagrams (`.mmd`) |
-| `docs/` | [**Key Files Index**](docs/README.md), [**Baseline and Testing Final Result Summary**](docs/baseline-and-testing-final-result-summary.md), [Independent Audit & Acceptance](docs/geometry-baseline-independent-audit-and-acceptance.md), [Methodology & Validation](docs/geometry-baseline-methodology-and-validation.md), [Reproduction Instructions](docs/geometry-baseline-reproduction-instructions.md), and [Dataset SOTA Analysis PDF](docs/VS_SEG_Dataset_Parameters_and_SOTA_Analysis.pdf) |
+| `docs/` | [**Baseline and Testing Final Result Summary**](docs/baseline-and-testing-final-result-summary.md), [Independent Audit & Acceptance](docs/geometry-baseline-independent-audit-and-acceptance.md), [Methodology & Validation](docs/geometry-baseline-methodology-and-validation.md), [Reproduction Instructions](docs/geometry-baseline-reproduction-instructions.md), and [Dataset SOTA Analysis PDF](docs/VS_SEG_Dataset_Parameters_and_SOTA_Analysis.pdf) |
 | `audit_logs/` | Historical Dec 1 DICOM/RT precheck logs and JSON records |
 | `webapp/` | [**CochleAR live web prototype**](webapp/README.md) (FastAPI + offline UI, GPU `GCAG` / `PointNet` / `3D U-Net` dose-map overlay, live DICOM `.zip` extraction) |
 
@@ -31,7 +31,7 @@ All final classical baselines, neural benchmarks, and the live web app use [`dat
 
 ## Quickstart: Final Benchmarks
 
-Key final tables in `evaluation/` (see [docs/README.md](docs/README.md) for the full map):
+Key final tables in `evaluation/`:
 - Classical geometry baselines (`datasets/geometry_features_v2_coherent_edt_ibsi_142.csv`): `B0_Median = 0.7584 Gy`, `B1_Linear_Dist_Rx = 0.7936 Gy`, `B2_Wang2020_OVH50 = 0.7532 Gy`, `B3_Falloff_Curve = 0.7317 Gy`, `G2_ElasticNet_Geom = 0.6327 Gy`, `G2b_ElasticNet_NormRx = 0.6263 Gy`, `G3_GPR_Geom = 0.6241 Gy`.
 - Deep learning / transfer learning (`evaluation/dl_master_comparison_142.csv` & `evaluation/hybrid_v2_comparison_142.csv`): see [docs/baseline-and-testing-final-result-summary.md](docs/baseline-and-testing-final-result-summary.md).
 
