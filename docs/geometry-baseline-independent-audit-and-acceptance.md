@@ -55,7 +55,7 @@ All four historical reference artifacts remain bit-for-bit identical to immutabl
 
 ### 2.2 Pinned Environment & Clean-Room Reproduction
 
-Executed with `/home/jordinia/miniconda3/envs/aiim/bin/python`:
+Executed with Python 3.11 (`requirements.txt`):
 
 - **Runtime versions:** Python `3.11.17`, NumPy `2.3.0`, pandas `3.0.6`, SciPy `1.17.1`, scikit-learn `1.9.1`, LightGBM `4.7.0`, pydicom `3.0.2`, SimpleITK `2.5.6`, scikit-image `0.26.0`, matplotlib `3.11.2`, Plastimatch `1.10.0`.
 - **Clean-room Track A (isolated temp `--out-dir`):** Standalone tabular reproduction of `reproduce_geometry_baselines.py` matched all `30` columns across `classical_v2_oof_142.csv` and `dl_master_oof_142.csv` plus all extended columns in `geometry-baseline-oof-142.csv` with `max_diff = 0.000e+00 Gy`.

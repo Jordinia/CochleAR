@@ -26,10 +26,10 @@ Full methodology, literature provenance, and worked examples are documented in [
 
 ## 2. Exact Commands to Reproduce Locally (Track A Tabular vs Track B Full Pipeline)
 
-Run from the Gamma Knife research directory (`research/gamma-knife/`) using the `aiim` Python environment (`/home/jordinia/miniconda3/envs/aiim/bin/python`). Every script accepts configurable `--base-dir`, `--out-dir`, `--data-dir`, and `--cache-dir` flags:
+Run from the repository root using Python 3.11+ with `requirements.txt` installed. Every script accepts configurable `--base-dir`, `--out-dir`, `--data-dir`, and `--cache-dir` flags:
 
 ```bash
-PY=/home/jordinia/miniconda3/envs/aiim/bin/python
+PY=python
 
 # Track A — Standalone Tabular Reproduction (no raw DICOM or NPZ cache required; ~90s):
 # Reproduces 10 core + 6 appendix + 5 audit-sensitivity models, runs shuffled-row invariance

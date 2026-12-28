@@ -29,9 +29,7 @@ WEIGHTS_DIR = ARTIFACTS_DIR / "weights"
 PREVIEW_DIR = ARTIFACTS_DIR / "previews"
 SAMPLES_DIR = Path(__file__).resolve().parent / "sample_uploads"
 
-DEFAULT_DATA_ROOT = Path(
-    os.environ.get("AIIM_GK_DATA_DIR", "/home/jordinia/Documents/Projects/aiim-gamma-knife-research/data")
-)
+DEFAULT_DATA_ROOT = Path(os.environ.get("AIIM_GK_DATA_DIR", str(REPO_ROOT / "data")))
 IDC_ROOT = DEFAULT_DATA_ROOT / "idc" / "vestibular_schwannoma_seg"
 MODMAP_CSV = DEFAULT_DATA_ROOT / "supplementary" / "DirectoryNamesMappingModality.csv"
 

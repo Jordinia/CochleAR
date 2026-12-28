@@ -1,0 +1,14 @@
+# CochleAR web prototype dependencies (Python 3.11+)
+fastapi>=0.115
+uvicorn>=0.30
+python-multipart>=0.0.9
+joblib>=1.4
+numpy>=2.0
+pandas>=2.2
+scipy>=1.14
+scikit-learn>=1.5
+scikit-image>=0.24
+pydicom>=3.0
+pillow>=10.4
+# Install PyTorch (CUDA or CPU build for your machine) to enable GCAG, PointNet, and 3D U-Net dose maps:
+# torch>=2.4

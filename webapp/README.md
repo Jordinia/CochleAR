@@ -35,21 +35,24 @@ The MR crops and contour overlays derive from [TCIA Vestibular-Schwannoma-SEG](h
 ## Run locally
 
 ```bash
-PY=/home/jordinia/miniconda3/envs/aiim/bin/python
-"$PY" webapp/build_artifacts.py
-"$PY" -m uvicorn webapp.app:app --host 0.0.0.0 --port 8765
+pip install -r requirements.txt -r webapp/requirements.txt
+# Optional: install PyTorch (CUDA or CPU build) for GCAG, PointNet, and 3D U-Net dose maps.
+
+python webapp/build_artifacts.py
+python -m uvicorn webapp.app:app --host 127.0.0.1 --port 8765
 ```
 
-Open `http://<server-ip>:8765/` using the network address of the machine running the app.
+Set `AIIM_GK_DATA_DIR` to your local `Vestibular-Schwannoma-SEG` data directory (`<dir>/idc/vestibular_schwannoma_seg` and `<dir>/supplementary/DirectoryNamesMappingModality.csv`) if you want to generate MRI previews, sample ZIPs, point clouds, or U-Net cubes from raw DICOMs.
+
+Open `http://127.0.0.1:8765/` in your browser.
 
 ## Enable GCAG, PointNet, and 3D U-Net checkpoints (GPU-accelerated)
 
-The app loads Bobby's 5-fold × 5-seed `.pt` checkpoints (`GCAG`, `PointNet`, and dense `3D U-Net`) on CUDA GPU when available (with automatic CPU fallback):
+The app loads the 5-fold × 5-seed `.pt` checkpoints (`GCAG`, `PointNet`, and dense `3D U-Net`) on CUDA GPU when available (with automatic CPU fallback):
 
 ```bash
-PY=/home/jordinia/miniconda3/envs/aiim/bin/python
-"$PY" webapp/fetch_weights.py        # pulls the 75 .pt files from feat-cochlear-dose into webapp/artifacts/weights/
-"$PY" webapp/build_artifacts.py      # builds point_clouds_142.npz, unet_cubes_142.npz, previews, and checks OOF parity
+python webapp/fetch_weights.py        # pulls the 75 .pt files from feat-cochlear-dose into webapp/artifacts/weights/
+python webapp/build_artifacts.py      # builds point_clouds_142.npz, unet_cubes_142.npz, previews, and checks OOF parity
 ```
 
 `GCAG` becomes the default model when its 25 checkpoints and `point_clouds_142.npz` are present. Clicking `Dose map (U-Net)` in the Anatomy view bar projects the 3D U-Net predicted axial dose wash (≥1.5 Gy) and `4 Gy` / `Rx` isodose lines onto the T1 MRI slice (research visualization of historical dose, not a deliverable GammaPlan shot plan).
@@ -57,7 +60,7 @@ PY=/home/jordinia/miniconda3/envs/aiim/bin/python
 ## Verify
 
 ```bash
-/home/jordinia/miniconda3/envs/aiim/bin/python webapp/test_webapp.py
+python webapp/test_webapp.py
 ```
 
 ## Endpoints

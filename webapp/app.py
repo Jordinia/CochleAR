@@ -35,9 +35,7 @@ UNET_CUBES_PATH = ARTIFACTS_DIR / "unet_cubes_142.npz"
 PREVIEW_DIR = ARTIFACTS_DIR / "previews"
 STATIC_DIR = WEBAPP_DIR / "static"
 
-DEFAULT_DATA_ROOT = Path(
-    os.environ.get("AIIM_GK_DATA_DIR", "/home/jordinia/Documents/Projects/aiim-gamma-knife-research/data")
-)
+DEFAULT_DATA_ROOT = Path(os.environ.get("AIIM_GK_DATA_DIR", str(REPO_ROOT / "data")))
 IDC_ROOT = DEFAULT_DATA_ROOT / "idc" / "vestibular_schwannoma_seg"
 MODMAP_CSV = DEFAULT_DATA_ROOT / "supplementary" / "DirectoryNamesMappingModality.csv"
 MAX_UPLOAD_BYTES = 200 * 1024 * 1024
