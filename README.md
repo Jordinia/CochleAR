@@ -19,6 +19,7 @@ Anatomy-conditioned prediction of mean cochlear radiation dose (`co_dmean_gy`) i
 | `visualization/` | Exploratory, 3D CNN/transfer-learning, and Geometry Baseline figures (`PNG`) plus Mermaid workflow diagrams (`.mmd`) |
 | `docs/` | [**Baseline and Testing Final Result Summary**](docs/baseline-and-testing-final-result-summary.md), [Independent Audit & Acceptance](docs/geometry-baseline-independent-audit-and-acceptance.md), [Methodology & Validation](docs/geometry-baseline-methodology-and-validation.md), [Reproduction Instructions](docs/geometry-baseline-reproduction-instructions.md), and dataset SOTA PDF |
 | `audit_logs/` | Historical Dec 1 DICOM/RT precheck logs and JSON records |
+| `webapp/` | [**CochleAR live web prototype**](webapp/README.md) (FastAPI + offline UI, GPU `GCAG` / `PointNet` / `3D U-Net` dose-map overlay, live DICOM `.zip` extraction) |
 
 ---
 
@@ -49,3 +50,13 @@ Expected verification benchmarks (`frozen_v1_clean142_20261216`):
 - Coherent spacing-aware `v2` (`datasets/geometry_features_v2_coherent_edt_ibsi_142.csv`): `G3 = 0.6241 Gy`, `G2b = 0.6263 Gy`, `G2 = 0.6327 Gy`.
 
 For full raw-DICOM / Plastimatch validation (Track B) and team comparison rules, see [docs/geometry-baseline-reproduction-instructions.md](docs/geometry-baseline-reproduction-instructions.md) and [docs/geometry-baseline-independent-audit-and-acceptance.md](docs/geometry-baseline-independent-audit-and-acceptance.md).
+
+---
+
+## Live Web Prototype (CochleAR)
+
+Interactive FastAPI research prototype (`webapp/`) running `GCAG`, `PointNet`, `G3`, `G2b`, and an on-demand `3D U-Net` dose-map overlay (`Dose map (U-Net)` tab in the Anatomy viewer). Supports all 142 cohort cases plus de-identified DICOM `.zip` uploads. See [webapp/README.md](webapp/README.md) for setup, GPU checkpoint fetching, and verification.
+
+![CochleAR live web prototype](webapp/docs/screenshot-main.png)
+
+![CochleAR 3D U-Net dose-map overlay](webapp/docs/screenshot-dose-map.png)

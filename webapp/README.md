@@ -2,6 +2,14 @@
 
 This local research demo compares a plan's mean cochlear dose with a historical upper bound and a 4.00 Gy planning reference. The upper bound is exploratory. The models estimate historical planned dose. The cohort has no hearing outcome or replan quality labels for this comparison.
 
+![CochleAR live web prototype showing VS-SEG-008 with GCAG on RTX 3060](docs/screenshot-main.png)
+
+*Default view (`VS-SEG-008`, `GCAG` on RTX 3060): sub-4 Gy plan (`3.55 Gy`) flagged above the `3.25 Gy` historical upper bound.*
+
+![CochleAR 3D U-Net dose-map overlay on VS-SEG-008](docs/screenshot-dose-map.png)
+
+*`Dose map (U-Net)` view inside the Anatomy panel: predicted dose wash (`≥ 1.5 Gy`) with dashed `4 Gy` and solid `Rx` contours overlaid on the axial T1 MRI.*
+
 At the original prescription, each cohort case uses a model that held it out. The bound uses errors from other folds whose training sets overlap. Uploads and edited prescriptions use the average of five models with calibration based on individual fold errors. Coverage for that average remains unverified. The API retains the empirical residual score `p_gt_4gy` for compatibility.
 
 CochleAR uses the selected prediction model for two checks. Before planning, an 80% historical upper bound above 4 Gy triggers a warning. After planning, a mean cochlear dose strictly above that bound reads “Higher than expected for this anatomy.” The badge separately shows whether the dose is above, at or below 4 Gy. Both checks use unrounded values. Tumor coverage and the need to replan remain part of standard plan review.
@@ -32,7 +40,7 @@ PY=/home/jordinia/miniconda3/envs/aiim/bin/python
 "$PY" webapp/build_artifacts.py      # builds point_clouds_142.npz, unet_cubes_142.npz, previews, and checks OOF parity
 ```
 
-`GCAG` becomes the default model when its 25 checkpoints and `point_clouds_142.npz` are present. Selecting `3D U-Net (dose map)` projects its predicted axial dose wash (≥1.5 Gy) and `4 Gy` / `Rx` isodose lines onto the T1 MRI slice (predicted historical dose map only, not a deliverable GammaPlan shot plan).
+`GCAG` becomes the default model when its 25 checkpoints and `point_clouds_142.npz` are present. Clicking `Dose map (U-Net)` in the Anatomy view bar projects the 3D U-Net predicted axial dose wash (≥1.5 Gy) and `4 Gy` / `Rx` isodose lines onto the T1 MRI slice (research visualization of historical dose, not a deliverable GammaPlan shot plan).
 
 ## Verify
 
