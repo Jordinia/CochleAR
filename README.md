@@ -62,3 +62,7 @@ Interactive FastAPI research prototype (`webapp/`) running `GCAG`, `PointNet`, `
 ![CochleAR 3D contours view on VS-SEG-052](webapp/docs/screenshot-3d-contours.png)
 
 ![CochleAR 3D U-Net dose-map overlay on VS-SEG-052](webapp/docs/screenshot-dose-map.png)
+
+![CochleAR flagged below 4 Gy example VS-SEG-008](webapp/docs/screenshot-flagged-below-4gy.png)
+
+![CochleAR flagged above 4 Gy example VS-SEG-012](webapp/docs/screenshot-flagged-above-4gy.png)

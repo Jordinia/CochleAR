@@ -14,6 +14,14 @@ This local research demo compares a plan's mean cochlear dose with a historical 
 
 *`Dose map (U-Net)` view (`VS-SEG-052`, `129.40 ms` on RTX 3060): predicted dose wash (`≥ 1.5 Gy`) with dashed `4 Gy` and solid `Rx` contours overlaid on the axial T1 MRI.*
 
+![CochleAR flagged below 4 Gy example VS-SEG-008](docs/screenshot-flagged-below-4gy.png)
+
+*`VS-SEG-008` (`Higher than expected for this anatomy`, `Below 4 Gy`): `3.55 Gy` planned exceeds the `3.25 Gy` upper bound while staying below `4.00 Gy`.*
+
+![CochleAR flagged above 4 Gy example VS-SEG-012](docs/screenshot-flagged-above-4gy.png)
+
+*`VS-SEG-012` (`Higher than expected for this anatomy`, `Above 4 Gy`): pre-plan warning triggered (`4.87 Gy` bound > `4.00 Gy`) and `6.66 Gy` planned exceeds both references.*
+
 At the original prescription, each cohort case uses a model that held it out. The bound uses errors from other folds whose training sets overlap. Uploads and edited prescriptions use the average of five models with calibration based on individual fold errors. Coverage for that average remains unverified. The API retains the empirical residual score `p_gt_4gy` for compatibility.
 
 CochleAR uses the selected prediction model for two checks. Before planning, an 80% historical upper bound above 4 Gy triggers a warning. After planning, a mean cochlear dose strictly above that bound reads “Higher than expected for this anatomy.” The badge separately shows whether the dose is above, at or below 4 Gy. Both checks use unrounded values. Tumor coverage and the need to replan remain part of standard plan review.
