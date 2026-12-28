@@ -17,7 +17,7 @@ Anatomy-conditioned prediction of mean cochlear radiation dose (`co_dmean_gy`) i
 | `datasets/` | Canonical 142-patient 19-feature geometry table (`geometry_features_v2_coherent_edt_ibsi_142.csv`), `242`-cohort ledger, and validated feature dictionary |
 | `evaluation/` | Out-of-fold predictions, paired statistics, solver diagnostics, manifest checksums, and literature matrix |
 | `visualization/` | Exploratory, 3D CNN/transfer-learning, and Geometry Baseline figures (`PNG`) plus Mermaid workflow diagrams (`.mmd`) |
-| `docs/` | [**Key Files Index**](docs/README.md), [**Baseline and Testing Final Result Summary**](docs/baseline-and-testing-final-result-summary.md), [Independent Audit & Acceptance](docs/geometry-baseline-independent-audit-and-acceptance.md), [Methodology & Validation](docs/geometry-baseline-methodology-and-validation.md), and [Reproduction Instructions](docs/geometry-baseline-reproduction-instructions.md) |
+| `docs/` | [**Key Files Index**](docs/README.md), [**Baseline and Testing Final Result Summary**](docs/baseline-and-testing-final-result-summary.md), [Independent Audit & Acceptance](docs/geometry-baseline-independent-audit-and-acceptance.md), [Methodology & Validation](docs/geometry-baseline-methodology-and-validation.md), [Reproduction Instructions](docs/geometry-baseline-reproduction-instructions.md), and [Dataset SOTA Analysis PDF](docs/VS_SEG_Dataset_Parameters_and_SOTA_Analysis.pdf) |
 | `audit_logs/` | Historical Dec 1 DICOM/RT precheck logs and JSON records |
 | `webapp/` | [**CochleAR live web prototype**](webapp/README.md) (FastAPI + offline UI, GPU `GCAG` / `PointNet` / `3D U-Net` dose-map overlay, live DICOM `.zip` extraction) |
 

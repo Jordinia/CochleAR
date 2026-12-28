@@ -28,4 +28,4 @@ These CSVs are read directly by `scripts/reproduce_geometry_baselines.py`, `scri
 - `evaluation/classical_v2_oof_142.csv`, `evaluation/geometry-dose-validation.csv`, `evaluation/geometry-ovh-retrieval-neighbors-full.csv` (`1.1 MB`), `evaluation/geometry-population-falloff-curves-fold0.csv`
 - `evaluation/geometry-audit-v2-*.csv`, `evaluation/geometry-baseline-*.csv` (audit proof & figure inputs)
 
-*(Superseded `v1` dataset tables, Dec 15 smoke benchmarks, intermediate diagnostic CSVs, and the standalone 5.6 MB PDF have been removed; they remain accessible in git history at `da2e049`.)*
+*(Superseded `v1` dataset tables, Dec 15 smoke benchmarks, and intermediate diagnostic CSVs have been removed; they remain accessible in git history at `da2e049`. Reference PDF [`VS_SEG_Dataset_Parameters_and_SOTA_Analysis.pdf`](VS_SEG_Dataset_Parameters_and_SOTA_Analysis.pdf) is retained.)*
